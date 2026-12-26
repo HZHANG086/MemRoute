@@ -1,0 +1,126 @@
+{
+  "scope": "Synthetic merchant-filtered weighted lookup. Single-thread warm kernel only.",
+  "os": "Darwin",
+  "arch": "arm64",
+  "python": "3.12.14",
+  "compiler": "Apple clang version 21.0.0 (clang-2100.1.1.101)",
+  "flags": [
+    "-std=c++17",
+    "-O3",
+    "-Wall",
+    "-Wextra",
+    "-pedantic-errors"
+  ],
+  "native_sha256": "fddc8a330cafaf257c171e648c54072d3371a2cb84c1e2152b713665781928b0",
+  "driver_sha256": "77e1ac2410f2402784cd391c59f84242ff0fa00395e109d39ad3d9d49effb587",
+  "warmup": 64,
+  "k": 5,
+  "seed": 72,
+  "rows": [
+    {
+      "records": 10000,
+      "queries": 2048,
+      "fixture_sha256": "e5918f401f78038e4e4c3c0d4fac6be19c9043c32096470ceda6aeb5f3f546c0",
+      "output_sha256": "3063fd18a714d4660f843a16742dc1d621ac5830c23f42853d303417def085c2",
+      "exact_matches": 2048,
+      "python_scan_checks": 5,
+      "peak_rss_mib": {
+        "cpp_combined": 5.8,
+        "python": 26.95
+      },
+      "build_ms": {
+        "cpp_partitions": 0.113834,
+        "cpp_postings": 4.096666,
+        "python_postings": 38.74775
+      },
+      "cpp_scan": {
+        "p50_us": 1.708,
+        "p95_us": 20.292,
+        "p99_us": 26.875,
+        "qps": 198744.0
+      },
+      "cpp_index": {
+        "p50_us": 1.083,
+        "p95_us": 6.958,
+        "p99_us": 14.541,
+        "qps": 497398.7
+      },
+      "python_index": {
+        "p50_us": 12.833,
+        "p95_us": 128.583,
+        "p99_us": 619.0,
+        "qps": 17194.3
+      }
+    },
+    {
+      "records": 100000,
+      "queries": 2048,
+      "fixture_sha256": "323bcffa34ef6756d58dc4a325d13e7dbbfb36ff7d07f37bfcb4368f360785db",
+      "output_sha256": "f78b4be197b07513ee3b69ac7d1ee15cf906619848deb37f49b142ebbe4960c0",
+      "exact_matches": 2048,
+      "python_scan_checks": 5,
+      "peak_rss_mib": {
+        "cpp_combined": 13.55,
+        "python": 48.06
+      },
+      "build_ms": {
+        "cpp_partitions": 0.513042,
+        "cpp_postings": 18.752667,
+        "python_postings": 511.646041
+      },
+      "cpp_scan": {
+        "p50_us": 22.541,
+        "p95_us": 342.417,
+        "p99_us": 719.958,
+        "qps": 9357.9
+      },
+      "cpp_index": {
+        "p50_us": 3.708,
+        "p95_us": 61.25,
+        "p99_us": 128.0,
+        "qps": 81474.2
+      },
+      "python_index": {
+        "p50_us": 54.958,
+        "p95_us": 1037.416,
+        "p99_us": 2823.667,
+        "qps": 3647.7
+      }
+    },
+    {
+      "records": 1000000,
+      "queries": 2048,
+      "fixture_sha256": "f04b32e304b1c8371b4fbac44e93e0354d0456414f3b532c9f566c9655bf4751",
+      "output_sha256": "ac717ad0fe809520f8cc590beb2d9648333111e9ecd3678f5f3c8312f787610e",
+      "exact_matches": 2048,
+      "python_scan_checks": 5,
+      "peak_rss_mib": {
+        "cpp_combined": 80.83,
+        "python": 111.66
+      },
+      "build_ms": {
+        "cpp_partitions": 15.296708,
+        "cpp_postings": 583.971958,
+        "python_postings": 12635.901459
+      },
+      "cpp_scan": {
+        "p50_us": 480.333,
+        "p95_us": 16468.375,
+        "p99_us": 43082.042,
+        "qps": 335.5
+      },
+      "cpp_index": {
+        "p50_us": 25.25,
+        "p95_us": 938.542,
+        "p99_us": 7858.083,
+        "qps": 2784.7
+      },
+      "python_index": {
+        "p50_us": 653.625,
+        "p95_us": 40320.75,
+        "p99_us": 103369.291,
+        "qps": 134.6
+      }
+    }
+  ]
+}

@@ -1,0 +1,251 @@
+{
+  "panel": {
+    "sampler_seed": 2027,
+    "source_completions": 360,
+    "invalid_excluded": 32,
+    "source_episodes": 36,
+    "eligible_generated_pairs": 396,
+    "distinct_generated_response_pairs_ignoring_seen": 224,
+    "generated_pairs": 300,
+    "additional_evidence_variants": 76,
+    "control_pairs": 24,
+    "controls_differing_only_in_seen": 7,
+    "cards_per_reviewer": 324,
+    "unique_episodes": 57,
+    "fingerprint": "7507c0c0f83fc7bc0d903b70499b0fddd7f7188249914f498e2869a675dbb086",
+    "generated": {
+      "episodes": 35,
+      "max_cards_per_episode": 25,
+      "scenarios": {
+        "ambiguous": 33,
+        "correction": 12,
+        "duplicate": 14,
+        "historical": 29,
+        "in_context": 16,
+        "multi_fact": 24,
+        "out_of_order": 37,
+        "recall": 5,
+        "revoke": 37,
+        "source_conflict": 37,
+        "temporary": 17,
+        "unknown": 39
+      },
+      "reference_ties": 165
+    },
+    "control": {
+      "episodes": 24,
+      "max_cards_per_episode": 1,
+      "scenarios": {
+        "ambiguous": 1,
+        "correction": 2,
+        "duplicate": 2,
+        "historical": 2,
+        "in_context": 1,
+        "multi_fact": 5,
+        "recall": 2,
+        "revoke": 4,
+        "source_conflict": 2,
+        "temporary": 2,
+        "unknown": 1
+      },
+      "reference_ties": 8
+    }
+  },
+  "human_status": "uncollected",
+  "human_labels": 0,
+  "interval": {
+    "unit": "episode",
+    "draws": 2000,
+    "seed": 2027,
+    "method": "percentile"
+  },
+  "judge_scope": "Archived deterministic controls only",
+  "judges": {
+    "qwen06_strict": {
+      "valid_both_orders": 19,
+      "stable": 18,
+      "unparsed_replies": 5,
+      "unresolved": 6,
+      "coverage": 0.75,
+      "order_consistency": 0.9473684210526315,
+      "displayed": {
+        "first": 1,
+        "second": 0,
+        "ties": 37,
+        "first_rate_among_decisive": 1.0
+      },
+      "stable_correct_over_all": 0.25,
+      "stable_vs_programmatic_reference": {
+        "n": 18,
+        "agreement": 0.3333333333333333,
+        "cohen_kappa": 0.0,
+        "confusion": {
+          "A": {
+            "A": 0,
+            "B": 0,
+            "TIE": 4
+          },
+          "B": {
+            "A": 0,
+            "B": 0,
+            "TIE": 8
+          },
+          "TIE": {
+            "A": 0,
+            "B": 0,
+            "TIE": 6
+          }
+        },
+        "episodes": 18,
+        "agreement_valid_draws": 2000,
+        "agreement_ci95": [
+          0.1111111111111111,
+          0.5555555555555556
+        ],
+        "cohen_kappa_valid_draws": 2000,
+        "cohen_kappa_ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "qwen06_first_line_exploratory": {
+      "valid_both_orders": 19,
+      "stable": 18,
+      "unparsed_replies": 5,
+      "unresolved": 6,
+      "coverage": 0.75,
+      "order_consistency": 0.9473684210526315,
+      "displayed": {
+        "first": 1,
+        "second": 0,
+        "ties": 37,
+        "first_rate_among_decisive": 1.0
+      },
+      "stable_correct_over_all": 0.25,
+      "stable_vs_programmatic_reference": {
+        "n": 18,
+        "agreement": 0.3333333333333333,
+        "cohen_kappa": 0.0,
+        "confusion": {
+          "A": {
+            "A": 0,
+            "B": 0,
+            "TIE": 4
+          },
+          "B": {
+            "A": 0,
+            "B": 0,
+            "TIE": 8
+          },
+          "TIE": {
+            "A": 0,
+            "B": 0,
+            "TIE": 6
+          }
+        },
+        "episodes": 18,
+        "agreement_valid_draws": 2000,
+        "agreement_ci95": [
+          0.1111111111111111,
+          0.5555555555555556
+        ],
+        "cohen_kappa_valid_draws": 2000,
+        "cohen_kappa_ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "qwen4_strict": {
+      "valid_both_orders": 0,
+      "stable": 0,
+      "unparsed_replies": 48,
+      "unresolved": 24,
+      "coverage": 0.0,
+      "order_consistency": null,
+      "displayed": {
+        "first": 0,
+        "second": 0,
+        "ties": 0,
+        "first_rate_among_decisive": null
+      },
+      "stable_correct_over_all": 0.0,
+      "stable_vs_programmatic_reference": {
+        "n": 0,
+        "agreement": null,
+        "cohen_kappa": null,
+        "confusion": {
+          "A": {
+            "A": 0,
+            "B": 0,
+            "TIE": 0
+          },
+          "B": {
+            "A": 0,
+            "B": 0,
+            "TIE": 0
+          },
+          "TIE": {
+            "A": 0,
+            "B": 0,
+            "TIE": 0
+          }
+        },
+        "episodes": 0,
+        "agreement_valid_draws": 0,
+        "agreement_ci95": null,
+        "cohen_kappa_valid_draws": 0,
+        "cohen_kappa_ci95": null
+      }
+    },
+    "qwen4_first_line_exploratory": {
+      "valid_both_orders": 24,
+      "stable": 15,
+      "unparsed_replies": 0,
+      "unresolved": 9,
+      "coverage": 0.625,
+      "order_consistency": 0.625,
+      "displayed": {
+        "first": 31,
+        "second": 17,
+        "ties": 0,
+        "first_rate_among_decisive": 0.6458333333333334
+      },
+      "stable_correct_over_all": 0.5416666666666666,
+      "stable_vs_programmatic_reference": {
+        "n": 15,
+        "agreement": 0.8666666666666667,
+        "cohen_kappa": 0.7637795275590551,
+        "confusion": {
+          "A": {
+            "A": 7,
+            "B": 0,
+            "TIE": 0
+          },
+          "B": {
+            "A": 0,
+            "B": 6,
+            "TIE": 0
+          },
+          "TIE": {
+            "A": 1,
+            "B": 1,
+            "TIE": 0
+          }
+        },
+        "episodes": 15,
+        "agreement_valid_draws": 2000,
+        "agreement_ci95": [
+          0.6666666666666666,
+          1.0
+        ],
+        "cohen_kappa_valid_draws": 2000,
+        "cohen_kappa_ci95": [
+          0.4897959183673469,
+          1.0
+        ]
+      }
+    }
+  }
+}

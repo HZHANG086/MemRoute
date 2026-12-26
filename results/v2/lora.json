@@ -1,0 +1,343 @@
+{
+  "model": "Qwen3-0.6B-4bit",
+  "base_sha256": "392e8d466d56100ada00eb82031fb854297fc9e389b7d303eba3af114e87bce2",
+  "environment": {
+    "mlx": "0.33.0",
+    "mlx-lm": "0.28.3",
+    "transformers": "4.57.3",
+    "numpy": "1.26.4"
+  },
+  "adapter": {
+    "fine_tune_type": "lora",
+    "num_layers": 8,
+    "lora_parameters": {
+      "rank": 8,
+      "scale": 8.0,
+      "dropout": 0.0,
+      "keys": [
+        "self_attn.q_proj",
+        "self_attn.v_proj"
+      ]
+    }
+  },
+  "batch_size": 4,
+  "learning_rate": 0.0002,
+  "seed": 197,
+  "actions": {
+    "A": "answer",
+    "B": "retrieve",
+    "C": "abstain",
+    "D": "clarify"
+  },
+  "scoring": "Greedy next token restricted to A/B/C/D. Unrestricted first-token counts separate.",
+  "split_sizes": {
+    "train": 400,
+    "dev": 80,
+    "test": 192,
+    "swapped": 192
+  },
+  "split_hashes": {
+    "train": "6bfaf7fd625851942889521e1a2f4c4a8a45ec87dc6238454c00d5ff9a3f8820",
+    "dev": "2050ad5ba9a20c41c2d2d4a9360bcd65a79697476c2e320f7c5cff14714a61af",
+    "test": "554d71eed2702891b19f9f299969b40cf684139a02899cd687d84bb051feb858",
+    "swapped": "bfedef23e9ebd7f6aea136bda7234e9e87fc08a3bec8bae87d648b718e057d15"
+  },
+  "dev_checkpoints": [
+    {
+      "step": 50,
+      "n": 80,
+      "correct": 20,
+      "accuracy": 0.25,
+      "macro_f1": 0.1,
+      "confusion_gold_by_prediction": {
+        "A": {
+          "A": 0,
+          "B": 20,
+          "C": 0,
+          "D": 0
+        },
+        "B": {
+          "A": 0,
+          "B": 20,
+          "C": 0,
+          "D": 0
+        },
+        "C": {
+          "A": 0,
+          "B": 20,
+          "C": 0,
+          "D": 0
+        },
+        "D": {
+          "A": 0,
+          "B": 20,
+          "C": 0,
+          "D": 0
+        }
+      },
+      "full_vocab_nll": 1.421590393781662,
+      "greedy_outside_actions": 0,
+      "greedy_correct": 20
+    },
+    {
+      "step": 100,
+      "n": 80,
+      "correct": 44,
+      "accuracy": 0.55,
+      "macro_f1": 0.4595238095238095,
+      "confusion_gold_by_prediction": {
+        "A": {
+          "A": 0,
+          "B": 14,
+          "C": 6,
+          "D": 0
+        },
+        "B": {
+          "A": 0,
+          "B": 20,
+          "C": 0,
+          "D": 0
+        },
+        "C": {
+          "A": 0,
+          "B": 16,
+          "C": 4,
+          "D": 0
+        },
+        "D": {
+          "A": 0,
+          "B": 0,
+          "C": 0,
+          "D": 20
+        }
+      },
+      "full_vocab_nll": 0.8658841406926513,
+      "greedy_outside_actions": 0,
+      "greedy_correct": 44
+    }
+  ],
+  "checkpoints_at": [
+    50,
+    100
+  ],
+  "selection": "lowest development full-vocabulary NLL",
+  "base": {
+    "test": {
+      "n": 192,
+      "correct": 52,
+      "accuracy": 0.2708333333333333,
+      "macro_f1": 0.1590949162503673,
+      "confusion_gold_by_prediction": {
+        "A": {
+          "A": 9,
+          "B": 39,
+          "C": 0,
+          "D": 0
+        },
+        "B": {
+          "A": 5,
+          "B": 43,
+          "C": 0,
+          "D": 0
+        },
+        "C": {
+          "A": 11,
+          "B": 37,
+          "C": 0,
+          "D": 0
+        },
+        "D": {
+          "A": 10,
+          "B": 38,
+          "C": 0,
+          "D": 0
+        }
+      },
+      "full_vocab_nll": 1.6702964979534347,
+      "greedy_outside_actions": 0,
+      "greedy_correct": 52
+    },
+    "swapped": {
+      "n": 192,
+      "correct": 50,
+      "accuracy": 0.2604166666666667,
+      "macro_f1": 0.14735028005170187,
+      "confusion_gold_by_prediction": {
+        "A": {
+          "A": 7,
+          "B": 41,
+          "C": 0,
+          "D": 0
+        },
+        "B": {
+          "A": 5,
+          "B": 43,
+          "C": 0,
+          "D": 0
+        },
+        "C": {
+          "A": 10,
+          "B": 38,
+          "C": 0,
+          "D": 0
+        },
+        "D": {
+          "A": 7,
+          "B": 41,
+          "C": 0,
+          "D": 0
+        }
+      },
+      "full_vocab_nll": 1.6629319017132123,
+      "greedy_outside_actions": 0,
+      "greedy_correct": 50
+    },
+    "paired": {
+      "unchanged": 96,
+      "unchanged_both_correct": 41,
+      "unchanged_changed_prediction": 11,
+      "flipped": 96,
+      "flipped_both_correct": 0,
+      "flipped_changed_prediction": 15
+    }
+  },
+  "trainable_parameters": 327680,
+  "selected_step": 100,
+  "mean_train_nll_per_10_steps": [
+    1.7594120383262635,
+    1.6087042331695556,
+    1.6227145671844483,
+    1.5166303396224976,
+    1.6079396784305573,
+    1.5458853363990783,
+    1.4635354161262513,
+    1.01610808968544,
+    1.247095376253128,
+    0.7693785071372986
+  ],
+  "adapter_sha256": "87b9cc57cd5492066a8cb04fddf2eea958e1c5f43b2fbb0092294156ec418ab5",
+  "lora": {
+    "test": {
+      "n": 192,
+      "correct": 102,
+      "accuracy": 0.53125,
+      "macro_f1": 0.45259740259740255,
+      "confusion_gold_by_prediction": {
+        "A": {
+          "A": 0,
+          "B": 8,
+          "C": 36,
+          "D": 4
+        },
+        "B": {
+          "A": 0,
+          "B": 15,
+          "C": 31,
+          "D": 2
+        },
+        "C": {
+          "A": 0,
+          "B": 6,
+          "C": 39,
+          "D": 3
+        },
+        "D": {
+          "A": 0,
+          "B": 0,
+          "C": 0,
+          "D": 48
+        }
+      },
+      "full_vocab_nll": 0.9613773501478136,
+      "greedy_outside_actions": 0,
+      "greedy_correct": 102
+    },
+    "swapped": {
+      "n": 192,
+      "correct": 106,
+      "accuracy": 0.5520833333333334,
+      "macro_f1": 0.4793204279996733,
+      "confusion_gold_by_prediction": {
+        "A": {
+          "A": 0,
+          "B": 6,
+          "C": 40,
+          "D": 2
+        },
+        "B": {
+          "A": 0,
+          "B": 17,
+          "C": 30,
+          "D": 1
+        },
+        "C": {
+          "A": 0,
+          "B": 6,
+          "C": 41,
+          "D": 1
+        },
+        "D": {
+          "A": 0,
+          "B": 0,
+          "C": 0,
+          "D": 48
+        }
+      },
+      "full_vocab_nll": 0.9639568701580478,
+      "greedy_outside_actions": 0,
+      "greedy_correct": 106
+    },
+    "paired": {
+      "unchanged": 96,
+      "unchanged_both_correct": 54,
+      "unchanged_changed_prediction": 21,
+      "flipped": 96,
+      "flipped_both_correct": 0,
+      "flipped_changed_prediction": 20
+    }
+  },
+  "test_comparison": {
+    "accuracy_delta": 0.2604166666666667,
+    "groups": 48,
+    "bootstrap_draws": 5000,
+    "paired_group_ci95": [
+      0.21875,
+      0.3020833333333333
+    ]
+  },
+  "rule_control": {
+    "n": 192,
+    "correct": 192,
+    "accuracy": 1.0,
+    "macro_f1": 1.0,
+    "confusion_gold_by_prediction": {
+      "A": {
+        "A": 48,
+        "B": 0,
+        "C": 0,
+        "D": 0
+      },
+      "B": {
+        "A": 0,
+        "B": 48,
+        "C": 0,
+        "D": 0
+      },
+      "C": {
+        "A": 0,
+        "B": 0,
+        "C": 48,
+        "D": 0
+      },
+      "D": {
+        "A": 0,
+        "B": 0,
+        "C": 0,
+        "D": 48
+      }
+    }
+  },
+  "mlx_peak_bytes": 1160060198,
+  "elapsed_seconds": 116.41663237498142,
+  "predictions_sha256": "afe005b3d180c0d318605bf83c2575b85d541524b98927fcf1ac0dce40a8940f"
+}

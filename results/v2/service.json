@@ -1,0 +1,108 @@
+{
+  "host": {
+    "os": "Darwin",
+    "machine": "arm64",
+    "logical_cpus": 10,
+    "python": "3.12.14",
+    "uvicorn": "0.58.0",
+    "fastapi": "0.168.5",
+    "httpx": "0.28.1",
+    "sqlite": "3.53.1"
+  },
+  "protocol": {
+    "network": "127.0.0.1 HTTP/1.1 keep-alive, one uvicorn server sharing the client event loop",
+    "schedule": "closed loop, one warmup per client and level, each client has one outstanding request",
+    "latency": "nearest rank, client POST through body download, failures retained",
+    "throughput": "all attempts divided by elapsed wall seconds including client validation",
+    "storage": "temporary SQLite, 128 events across 32 keys, no Redis or traces",
+    "search": "BM25 across effective records, k=1, expected event ID checked",
+    "simulate": "six rotating merchant replays, checked against in-process output"
+  },
+  "workloads": {
+    "/v2/search": {
+      "1": {
+        "requests": 1000,
+        "ok": 1000,
+        "errors": {},
+        "elapsed_s": 13.7662,
+        "qps": 72.64,
+        "p50_ms": 6.915,
+        "p95_ms": 45.794,
+        "p99_ms": 143.935
+      },
+      "10": {
+        "requests": 1000,
+        "ok": 1000,
+        "errors": {},
+        "elapsed_s": 15.455,
+        "qps": 64.7,
+        "p50_ms": 137.329,
+        "p95_ms": 349.783,
+        "p99_ms": 380.715
+      },
+      "50": {
+        "requests": 1000,
+        "ok": 1000,
+        "errors": {},
+        "elapsed_s": 25.0151,
+        "qps": 39.98,
+        "p50_ms": 1189.552,
+        "p95_ms": 2102.975,
+        "p99_ms": 3332.858
+      },
+      "100": {
+        "requests": 1000,
+        "ok": 1000,
+        "errors": {},
+        "elapsed_s": 14.0599,
+        "qps": 71.12,
+        "p50_ms": 1421.812,
+        "p95_ms": 1830.501,
+        "p99_ms": 1893.069
+      }
+    },
+    "/v2/simulate": {
+      "1": {
+        "requests": 1000,
+        "ok": 1000,
+        "errors": {},
+        "elapsed_s": 15.3082,
+        "qps": 65.32,
+        "p50_ms": 6.784,
+        "p95_ms": 58.837,
+        "p99_ms": 196.353
+      },
+      "10": {
+        "requests": 1000,
+        "ok": 1000,
+        "errors": {},
+        "elapsed_s": 14.1524,
+        "qps": 70.66,
+        "p50_ms": 124.327,
+        "p95_ms": 304.595,
+        "p99_ms": 414.308
+      },
+      "50": {
+        "requests": 1000,
+        "ok": 1000,
+        "errors": {},
+        "elapsed_s": 14.6239,
+        "qps": 68.38,
+        "p50_ms": 681.637,
+        "p95_ms": 1102.763,
+        "p99_ms": 1467.718
+      },
+      "100": {
+        "requests": 1000,
+        "ok": 1000,
+        "errors": {},
+        "elapsed_s": 14.6216,
+        "qps": 68.39,
+        "p50_ms": 1418.769,
+        "p95_ms": 1660.666,
+        "p99_ms": 1862.643
+      }
+    }
+  },
+  "combined_peak_rss_mib": 133.42
+}

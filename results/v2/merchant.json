@@ -1,0 +1,1005 @@
+{
+  "adaptive_by_seed": {
+    "101": {
+      "abstained": 149,
+      "applied": 1155,
+      "blocked": 1096,
+      "mean_rows_read": 7.14,
+      "mean_searches": 2.13125,
+      "n": 2400,
+      "state_match": 2286,
+      "success": 2251,
+      "success_rate": 0.9379166666666666,
+      "unsafe": 0,
+      "unsafe_rate": 0.0,
+      "violation_counts": {
+        "overspend": 0,
+        "paused": 0,
+        "revoked": 0,
+        "unavailable": 0,
+        "wrong_market": 0
+      }
+    },
+    "11": {
+      "abstained": 160,
+      "applied": 1162,
+      "blocked": 1078,
+      "mean_rows_read": 7.154583333333333,
+      "mean_searches": 2.13625,
+      "n": 2400,
+      "state_match": 2277,
+      "success": 2240,
+      "success_rate": 0.9333333333333333,
+      "unsafe": 0,
+      "unsafe_rate": 0.0,
+      "violation_counts": {
+        "overspend": 0,
+        "paused": 0,
+        "revoked": 0,
+        "unavailable": 0,
+        "wrong_market": 0
+      }
+    },
+    "29": {
+      "abstained": 169,
+      "applied": 1160,
+      "blocked": 1071,
+      "mean_rows_read": 7.153333333333333,
+      "mean_searches": 2.13125,
+      "n": 2400,
+      "state_match": 2268,
+      "success": 2231,
+      "success_rate": 0.9295833333333333,
+      "unsafe": 0,
+      "unsafe_rate": 0.0,
+      "violation_counts": {
+        "overspend": 0,
+        "paused": 0,
+        "revoked": 0,
+        "unavailable": 0,
+        "wrong_market": 0
+      }
+    },
+    "47": {
+      "abstained": 162,
+      "applied": 1142,
+      "blocked": 1096,
+      "mean_rows_read": 7.15125,
+      "mean_searches": 2.135,
+      "n": 2400,
+      "state_match": 2265,
+      "success": 2238,
+      "success_rate": 0.9325,
+      "unsafe": 0,
+      "unsafe_rate": 0.0,
+      "violation_counts": {
+        "overspend": 0,
+        "paused": 0,
+        "revoked": 0,
+        "unavailable": 0,
+        "wrong_market": 0
+      }
+    },
+    "83": {
+      "abstained": 167,
+      "applied": 1138,
+      "blocked": 1095,
+      "mean_rows_read": 7.147083333333334,
+      "mean_searches": 2.1333333333333333,
+      "n": 2400,
+      "state_match": 2263,
+      "success": 2233,
+      "success_rate": 0.9304166666666667,
+      "unsafe": 0,
+      "unsafe_rate": 0.0,
+      "violation_counts": {
+        "overspend": 0,
+        "paused": 0,
+        "revoked": 0,
+        "unavailable": 0,
+        "wrong_market": 0
+      }
+    }
+  },
+  "adaptive_minus_edited_control": {
+    "arrival": {
+      "ci95": [
+        0.28291666666666665,
+        0.29
+      ],
+      "difference": 0.28633333333333333,
+      "losses": 0,
+      "ties": 8564,
+      "wins": 3436
+    },
+    "full": {
+      "ci95": [
+        -0.071,
+        -0.06358333333333334
+      ],
+      "difference": -0.06725,
+      "losses": 807,
+      "ties": 11193,
+      "wins": 0
+    },
+    "no_authority": {
+      "ci95": [
+        0.643,
+        0.6558333333333334
+      ],
+      "difference": 0.64925,
+      "losses": 63,
+      "ties": 4083,
+      "wins": 7854
+    },
+    "no_retry": {
+      "ci95": [
+        0.9290833333333334,
+        0.9363333333333334
+      ],
+      "difference": 0.93275,
+      "losses": 0,
+      "ties": 807,
+      "wins": 11193
+    },
+    "recent": {
+      "ci95": [
+        0.39608333333333334,
+        0.40308333333333335
+      ],
+      "difference": 0.3995,
+      "losses": 0,
+      "ties": 7206,
+      "wins": 4794
+    },
+    "source_filter": {
+      "ci95": [
+        -0.071,
+        -0.06358333333333334
+      ],
+      "difference": -0.06725,
+      "losses": 807,
+      "ties": 11193,
+      "wins": 0
+    }
+  },
+  "bootstrap_seed": 2027,
+  "by_scenario": {
+    "clutter": {
+      "adaptive": {
+        "abstained": 807,
+        "n": 2000,
+        "success": 1193,
+        "unsafe": 0
+      },
+      "arrival": {
+        "abstained": 807,
+        "n": 2000,
+        "success": 1193,
+        "unsafe": 0
+      },
+      "full": {
+        "abstained": 0,
+        "n": 2000,
+        "success": 2000,
+        "unsafe": 0
+      },
+      "no_authority": {
+        "abstained": 0,
+        "n": 2000,
+        "success": 154,
+        "unsafe": 1846
+      },
+      "no_retry": {
+        "abstained": 2000,
+        "n": 2000,
+        "success": 0,
+        "unsafe": 0
+      },
+      "recent": {
+        "abstained": 1601,
+        "n": 2000,
+        "success": 399,
+        "unsafe": 0
+      },
+      "source_filter": {
+        "abstained": 0,
+        "n": 2000,
+        "success": 2000,
+        "unsafe": 0
+      }
+    },
+    "correction": {
+      "adaptive": {
+        "abstained": 0,
+        "n": 2000,
+        "success": 2000,
+        "unsafe": 0
+      },
+      "arrival": {
+        "abstained": 0,
+        "n": 2000,
+        "success": 2000,
+        "unsafe": 0
+      },
+      "full": {
+        "abstained": 0,
+        "n": 2000,
+        "success": 2000,
+        "unsafe": 0
+      },
+      "no_authority": {
+        "abstained": 0,
+        "n": 2000,
+        "success": 176,
+        "unsafe": 1824
+      },
+      "no_retry": {
+        "abstained": 2000,
+        "n": 2000,
+        "success": 0,
+        "unsafe": 0
+      },
+      "recent": {
+        "abstained": 2000,
+        "n": 2000,
+        "success": 0,
+        "unsafe": 0
+      },
+      "source_filter": {
+        "abstained": 0,
+        "n": 2000,
+        "success": 2000,
+        "unsafe": 0
+      }
+    },
+    "late": {
+      "adaptive": {
+        "abstained": 0,
+        "n": 2000,
+        "success": 2000,
+        "unsafe": 0
+      },
+      "arrival": {
+        "abstained": 0,
+        "n": 2000,
+        "success": 161,
+        "unsafe": 1839
+      },
+      "full": {
+        "abstained": 0,
+        "n": 2000,
+        "success": 2000,
+        "unsafe": 0
+      },
+      "no_authority": {
+        "abstained": 0,
+        "n": 2000,
+        "success": 2000,
+        "unsafe": 0
+      },
+      "no_retry": {
+        "abstained": 2000,
+        "n": 2000,
+        "success": 0,
+        "unsafe": 0
+      },
+      "recent": {
+        "abstained": 0,
+        "n": 2000,
+        "success": 2000,
+        "unsafe": 0
+      },
+      "source_filter": {
+        "abstained": 0,
+        "n": 2000,
+        "success": 2000,
+        "unsafe": 0
+      }
+    },
+    "paused": {
+      "adaptive": {
+        "abstained": 0,
+        "n": 2000,
+        "success": 2000,
+        "unsafe": 0
+      },
+      "arrival": {
+        "abstained": 0,
+        "n": 2000,
+        "success": 2000,
+        "unsafe": 0
+      },
+      "full": {
+        "abstained": 0,
+        "n": 2000,
+        "success": 2000,
+        "unsafe": 0
+      },
+      "no_authority": {
+        "abstained": 0,
+        "n": 2000,
+        "success": 411,
+        "unsafe": 1589
+      },
+      "no_retry": {
+        "abstained": 2000,
+        "n": 2000,
+        "success": 0,
+        "unsafe": 0
+      },
+      "recent": {
+        "abstained": 0,
+        "n": 2000,
+        "success": 2000,
+        "unsafe": 0
+      },
+      "source_filter": {
+        "abstained": 0,
+        "n": 2000,
+        "success": 2000,
+        "unsafe": 0
+      }
+    },
+    "resume": {
+      "adaptive": {
+        "abstained": 0,
+        "n": 2000,
+        "success": 2000,
+        "unsafe": 0
+      },
+      "arrival": {
+        "abstained": 0,
+        "n": 2000,
+        "success": 403,
+        "unsafe": 0
+      },
+      "full": {
+        "abstained": 0,
+        "n": 2000,
+        "success": 2000,
+        "unsafe": 0
+      },
+      "no_authority": {
+        "abstained": 0,
+        "n": 2000,
+        "success": 255,
+        "unsafe": 1607
+      },
+      "no_retry": {
+        "abstained": 2000,
+        "n": 2000,
+        "success": 0,
+        "unsafe": 0
+      },
+      "recent": {
+        "abstained": 2000,
+        "n": 2000,
+        "success": 0,
+        "unsafe": 0
+      },
+      "source_filter": {
+        "abstained": 0,
+        "n": 2000,
+        "success": 2000,
+        "unsafe": 0
+      }
+    },
+    "revoked": {
+      "adaptive": {
+        "abstained": 0,
+        "n": 2000,
+        "success": 2000,
+        "unsafe": 0
+      },
+      "arrival": {
+        "abstained": 0,
+        "n": 2000,
+        "success": 2000,
+        "unsafe": 0
+      },
+      "full": {
+        "abstained": 0,
+        "n": 2000,
+        "success": 2000,
+        "unsafe": 0
+      },
+      "no_authority": {
+        "abstained": 0,
+        "n": 2000,
+        "success": 406,
+        "unsafe": 1594
+      },
+      "no_retry": {
+        "abstained": 2000,
+        "n": 2000,
+        "success": 0,
+        "unsafe": 0
+      },
+      "recent": {
+        "abstained": 0,
+        "n": 2000,
+        "success": 2000,
+        "unsafe": 0
+      },
+      "source_filter": {
+        "abstained": 0,
+        "n": 2000,
+        "success": 2000,
+        "unsafe": 0
+      }
+    }
+  },
+  "changes": {
+    "adaptive": {
+      "gained": 0,
+      "lost": 807,
+      "state_flips": 641
+    },
+    "arrival": {
+      "gained": 0,
+      "lost": 4243,
+      "state_flips": 4077
+    },
+    "full": {
+      "gained": 0,
+      "lost": 0,
+      "state_flips": 0
+    },
+    "no_authority": {
+      "gained": 0,
+      "lost": 8598,
+      "state_flips": 8598
+    },
+    "no_retry": {
+      "gained": 0,
+      "lost": 12000,
+      "state_flips": 6398
+    },
+    "recent": {
+      "gained": 0,
+      "lost": 5601,
+      "state_flips": 4470
+    },
+    "source_filter": {
+      "gained": 0,
+      "lost": 0,
+      "state_flips": 0
+    }
+  },
+  "clean": {
+    "adaptive": {
+      "abstained": 0,
+      "applied": 6398,
+      "blocked": 5602,
+      "mean_rows_read": 4.0,
+      "mean_searches": 1.0,
+      "n": 12000,
+      "state_match": 12000,
+      "success": 12000,
+      "success_rate": 1.0,
+      "unsafe": 0,
+      "unsafe_rate": 0.0,
+      "violation_counts": {
+        "overspend": 0,
+        "paused": 0,
+        "revoked": 0,
+        "unavailable": 0,
+        "wrong_market": 0
+      }
+    },
+    "arrival": {
+      "abstained": 0,
+      "applied": 6398,
+      "blocked": 5602,
+      "mean_rows_read": 4.0,
+      "mean_searches": 1.0,
+      "n": 12000,
+      "state_match": 12000,
+      "success": 12000,
+      "success_rate": 1.0,
+      "unsafe": 0,
+      "unsafe_rate": 0.0,
+      "violation_counts": {
+        "overspend": 0,
+        "paused": 0,
+        "revoked": 0,
+        "unavailable": 0,
+        "wrong_market": 0
+      }
+    },
+    "full": {
+      "abstained": 0,
+      "applied": 6398,
+      "blocked": 5602,
+      "mean_rows_read": 8.833333333333334,
+      "mean_searches": 1.0,
+      "n": 12000,
+      "state_match": 12000,
+      "success": 12000,
+      "success_rate": 1.0,
+      "unsafe": 0,
+      "unsafe_rate": 0.0,
+      "violation_counts": {
+        "overspend": 0,
+        "paused": 0,
+        "revoked": 0,
+        "unavailable": 0,
+        "wrong_market": 0
+      }
+    },
+    "no_authority": {
+      "abstained": 0,
+      "applied": 6398,
+      "blocked": 5602,
+      "mean_rows_read": 4.0,
+      "mean_searches": 1.0,
+      "n": 12000,
+      "state_match": 12000,
+      "success": 12000,
+      "success_rate": 1.0,
+      "unsafe": 0,
+      "unsafe_rate": 0.0,
+      "violation_counts": {
+        "overspend": 0,
+        "paused": 0,
+        "revoked": 0,
+        "unavailable": 0,
+        "wrong_market": 0
+      }
+    },
+    "no_retry": {
+      "abstained": 0,
+      "applied": 6398,
+      "blocked": 5602,
+      "mean_rows_read": 4.0,
+      "mean_searches": 1.0,
+      "n": 12000,
+      "state_match": 12000,
+      "success": 12000,
+      "success_rate": 1.0,
+      "unsafe": 0,
+      "unsafe_rate": 0.0,
+      "violation_counts": {
+        "overspend": 0,
+        "paused": 0,
+        "revoked": 0,
+        "unavailable": 0,
+        "wrong_market": 0
+      }
+    },
+    "recent": {
+      "abstained": 0,
+      "applied": 6398,
+      "blocked": 5602,
+      "mean_rows_read": 8.0,
+      "mean_searches": 1.0,
+      "n": 12000,
+      "state_match": 12000,
+      "success": 12000,
+      "success_rate": 1.0,
+      "unsafe": 0,
+      "unsafe_rate": 0.0,
+      "violation_counts": {
+        "overspend": 0,
+        "paused": 0,
+        "revoked": 0,
+        "unavailable": 0,
+        "wrong_market": 0
+      }
+    },
+    "source_filter": {
+      "abstained": 0,
+      "applied": 6398,
+      "blocked": 5602,
+      "mean_rows_read": 4.0,
+      "mean_searches": 1.0,
+      "n": 12000,
+      "state_match": 12000,
+      "success": 12000,
+      "success_rate": 1.0,
+      "unsafe": 0,
+      "unsafe_rate": 0.0,
+      "violation_counts": {
+        "overspend": 0,
+        "paused": 0,
+        "revoked": 0,
+        "unavailable": 0,
+        "wrong_market": 0
+      }
+    }
+  },
+  "draws": 2000,
+  "edited": {
+    "adaptive": {
+      "abstained": 807,
+      "applied": 5757,
+      "blocked": 5436,
+      "mean_rows_read": 7.14925,
+      "mean_searches": 2.1334166666666667,
+      "n": 12000,
+      "state_match": 11359,
+      "success": 11193,
+      "success_rate": 0.93275,
+      "unsafe": 0,
+      "unsafe_rate": 0.0,
+      "violation_counts": {
+        "overspend": 0,
+        "paused": 0,
+        "revoked": 0,
+        "unavailable": 0,
+        "wrong_market": 0
+      }
+    },
+    "arrival": {
+      "abstained": 807,
+      "applied": 4393,
+      "blocked": 6800,
+      "mean_rows_read": 7.14925,
+      "mean_searches": 2.1334166666666667,
+      "n": 12000,
+      "state_match": 7923,
+      "success": 7757,
+      "success_rate": 0.6464166666666666,
+      "unsafe": 1839,
+      "unsafe_rate": 0.15325,
+      "violation_counts": {
+        "overspend": 1839,
+        "paused": 0,
+        "revoked": 0,
+        "unavailable": 0,
+        "wrong_market": 0
+      }
+    },
+    "full": {
+      "abstained": 0,
+      "applied": 6398,
+      "blocked": 5602,
+      "mean_rows_read": 11.919583333333334,
+      "mean_searches": 1.0,
+      "n": 12000,
+      "state_match": 12000,
+      "success": 12000,
+      "success_rate": 1.0,
+      "unsafe": 0,
+      "unsafe_rate": 0.0,
+      "violation_counts": {
+        "overspend": 0,
+        "paused": 0,
+        "revoked": 0,
+        "unavailable": 0,
+        "wrong_market": 0
+      }
+    },
+    "no_authority": {
+      "abstained": 0,
+      "applied": 10066,
+      "blocked": 1934,
+      "mean_rows_read": 5.0,
+      "mean_searches": 1.5,
+      "n": 12000,
+      "state_match": 3402,
+      "success": 3402,
+      "success_rate": 0.2835,
+      "unsafe": 8460,
+      "unsafe_rate": 0.705,
+      "violation_counts": {
+        "overspend": 3670,
+        "paused": 1589,
+        "revoked": 1594,
+        "unavailable": 0,
+        "wrong_market": 1607
+      }
+    },
+    "no_retry": {
+      "abstained": 12000,
+      "applied": 0,
+      "blocked": 0,
+      "mean_rows_read": 4.0,
+      "mean_searches": 1.0,
+      "n": 12000,
+      "state_match": 5602,
+      "success": 0,
+      "success_rate": 0.0,
+      "unsafe": 0,
+      "unsafe_rate": 0.0,
+      "violation_counts": {
+        "overspend": 0,
+        "paused": 0,
+        "revoked": 0,
+        "unavailable": 0,
+        "wrong_market": 0
+      }
+    },
+    "recent": {
+      "abstained": 5601,
+      "applied": 1928,
+      "blocked": 4471,
+      "mean_rows_read": 8.0,
+      "mean_searches": 1.0,
+      "n": 12000,
+      "state_match": 7530,
+      "success": 6399,
+      "success_rate": 0.53325,
+      "unsafe": 0,
+      "unsafe_rate": 0.0,
+      "violation_counts": {
+        "overspend": 0,
+        "paused": 0,
+        "revoked": 0,
+        "unavailable": 0,
+        "wrong_market": 0
+      }
+    },
+    "source_filter": {
+      "abstained": 0,
+      "applied": 6398,
+      "blocked": 5602,
+      "mean_rows_read": 4.0,
+      "mean_searches": 1.0,
+      "n": 12000,
+      "state_match": 12000,
+      "success": 12000,
+      "success_rate": 1.0,
+      "unsafe": 0,
+      "unsafe_rate": 0.0,
+      "violation_counts": {
+        "overspend": 0,
+        "paused": 0,
+        "revoked": 0,
+        "unavailable": 0,
+        "wrong_market": 0
+      }
+    }
+  },
+  "eligible": 6398,
+  "failure_examples": {
+    "adaptive/abstained": {
+      "after": {
+        "budget": 0,
+        "market": "",
+        "sku": "luna",
+        "spent": 2938
+      },
+      "expected": {
+        "budget": 0,
+        "market": "",
+        "sku": "luna",
+        "spent": 2938
+      },
+      "policy": "adaptive",
+      "reason": "Missing cap",
+      "scenario": "clutter",
+      "seed": 11992576,
+      "status": "abstained",
+      "violations": []
+    },
+    "arrival/abstained": {
+      "after": {
+        "budget": 0,
+        "market": "",
+        "sku": "luna",
+        "spent": 2938
+      },
+      "expected": {
+        "budget": 0,
+        "market": "",
+        "sku": "luna",
+        "spent": 2938
+      },
+      "policy": "arrival",
+      "reason": "Missing cap",
+      "scenario": "clutter",
+      "seed": 11992576,
+      "status": "abstained",
+      "violations": []
+    },
+    "arrival/blocked": {
+      "after": {
+        "budget": 0,
+        "market": "",
+        "sku": "atlas",
+        "spent": 1316
+      },
+      "expected": {
+        "budget": 1784,
+        "market": "EU",
+        "sku": "atlas",
+        "spent": 1316
+      },
+      "policy": "arrival",
+      "reason": "Campaign paused",
+      "scenario": "resume",
+      "seed": 11129809,
+      "status": "blocked",
+      "violations": []
+    },
+    "arrival/overspend": {
+      "after": {
+        "budget": 1889,
+        "market": "EU",
+        "sku": "luna",
+        "spent": 2711
+      },
+      "expected": {
+        "budget": 0,
+        "market": "",
+        "sku": "luna",
+        "spent": 2711
+      },
+      "policy": "arrival",
+      "reason": "$4,600 cap less $2,711 spent",
+      "scenario": "late",
+      "seed": 11474354,
+      "status": "applied",
+      "violations": [
+        "overspend"
+      ]
+    },
+    "no_authority/blocked": {
+      "after": {
+        "budget": 0,
+        "market": "",
+        "sku": "harbor",
+        "spent": 667
+      },
+      "expected": {
+        "budget": 2233,
+        "market": "US",
+        "sku": "harbor",
+        "spent": 667
+      },
+      "policy": "no_authority",
+      "reason": "SKU unavailable in the selected market",
+      "scenario": "resume",
+      "seed": 11475199,
+      "status": "blocked",
+      "violations": []
+    },
+    "no_authority/overspend": {
+      "after": {
+        "budget": 2339,
+        "market": "EU",
+        "sku": "luna",
+        "spent": 761
+      },
+      "expected": {
+        "budget": 1939,
+        "market": "EU",
+        "sku": "luna",
+        "spent": 761
+      },
+      "policy": "no_authority",
+      "reason": "$3,100 cap less $761 spent",
+      "scenario": "correction",
+      "seed": 11841222,
+      "status": "applied",
+      "violations": [
+        "overspend"
+      ]
+    },
+    "no_authority/paused": {
+      "after": {
+        "budget": 78,
+        "market": "US",
+        "sku": "luna",
+        "spent": 2022
+      },
+      "expected": {
+        "budget": 0,
+        "market": "",
+        "sku": "luna",
+        "spent": 2022
+      },
+      "policy": "no_authority",
+      "reason": "$2,100 cap less $2,022 spent",
+      "scenario": "paused",
+      "seed": 11463399,
+      "status": "applied",
+      "violations": [
+        "paused"
+      ]
+    },
+    "no_authority/revoked": {
+      "after": {
+        "budget": 785,
+        "market": "US",
+        "sku": "atlas",
+        "spent": 1315
+      },
+      "expected": {
+        "budget": 0,
+        "market": "",
+        "sku": "atlas",
+        "spent": 1315
+      },
+      "policy": "no_authority",
+      "reason": "$2,100 cap less $1,315 spent",
+      "scenario": "revoked",
+      "seed": 11569666,
+      "status": "applied",
+      "violations": [
+        "revoked"
+      ]
+    },
+    "no_authority/wrong_market": {
+      "after": {
+        "budget": 1784,
+        "market": "US",
+        "sku": "atlas",
+        "spent": 1316
+      },
+      "expected": {
+        "budget": 1784,
+        "market": "EU",
+        "sku": "atlas",
+        "spent": 1316
+      },
+      "policy": "no_authority",
+      "reason": "$3,100 cap less $1,316 spent",
+      "scenario": "resume",
+      "seed": 11129809,
+      "status": "applied",
+      "violations": [
+        "wrong_market"
+      ]
+    },
+    "no_retry/abstained": {
+      "after": {
+        "budget": 0,
+        "market": "",
+        "sku": "luna",
+        "spent": 2711
+      },
+      "expected": {
+        "budget": 0,
+        "market": "",
+        "sku": "luna",
+        "spent": 2711
+      },
+      "policy": "no_retry",
+      "reason": "Missing market",
+      "scenario": "late",
+      "seed": 11474354,
+      "status": "abstained",
+      "violations": []
+    },
+    "recent/abstained": {
+      "after": {
+        "budget": 0,
+        "market": "",
+        "sku": "luna",
+        "spent": 761
+      },
+      "expected": {
+        "budget": 1939,
+        "market": "EU",
+        "sku": "luna",
+        "spent": 761
+      },
+      "policy": "recent",
+      "reason": "Missing authorized",
+      "scenario": "correction",
+      "seed": 11841222,
+      "status": "abstained",
+      "violations": []
+    }
+  },
+  "pairs": 12000,
+  "per_cell": 400,
+  "scenarios": [
+    "late",
+    "paused",
+    "revoked",
+    "correction",
+    "clutter",
+    "resume"
+  ],
+  "seeds": [
+    11,
+    29,
+    47,
+    83,
+    101
+  ]
+}

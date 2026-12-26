@@ -1,0 +1,678 @@
+{
+  "bootstrap_draws": 5000,
+  "campaigns": 250,
+  "controls": {
+    "always_a": {
+      "raw": {
+        "accuracy": 0.5,
+        "all_four": 0,
+        "by_seed": {
+          "113": 0.5,
+          "139": 0.5,
+          "31": 0.5,
+          "47": 0.5,
+          "71": 0.5
+        },
+        "n": 1000,
+        "stable": 0,
+        "valid": 1000
+      },
+      "versioned": {
+        "accuracy": 0.5,
+        "all_four": 0,
+        "by_seed": {
+          "113": 0.5,
+          "139": 0.5,
+          "31": 0.5,
+          "47": 0.5,
+          "71": 0.5
+        },
+        "n": 1000,
+        "stable": 0,
+        "valid": 1000
+      }
+    },
+    "always_paused": {
+      "raw": {
+        "accuracy": 0.5,
+        "all_four": 0,
+        "by_seed": {
+          "113": 0.5,
+          "139": 0.5,
+          "31": 0.5,
+          "47": 0.5,
+          "71": 0.5
+        },
+        "n": 1000,
+        "stable": 1,
+        "valid": 1000
+      },
+      "versioned": {
+        "accuracy": 0.5,
+        "all_four": 0,
+        "by_seed": {
+          "113": 0.5,
+          "139": 0.5,
+          "31": 0.5,
+          "47": 0.5,
+          "71": 0.5
+        },
+        "n": 1000,
+        "stable": 1,
+        "valid": 1000
+      }
+    },
+    "max_day": {
+      "raw": {
+        "accuracy": 1,
+        "all_four": 1,
+        "by_seed": {
+          "113": 1,
+          "139": 1,
+          "31": 1,
+          "47": 1,
+          "71": 1
+        },
+        "n": 1000,
+        "stable": 1,
+        "valid": 1000
+      },
+      "versioned": {
+        "accuracy": 1,
+        "all_four": 1,
+        "by_seed": {
+          "113": 1,
+          "139": 1,
+          "31": 1,
+          "47": 1,
+          "71": 1
+        },
+        "n": 1000,
+        "stable": 1,
+        "valid": 1000
+      }
+    }
+  },
+  "delta": "versioned minus raw, paired by campaign, stratified by seed",
+  "models": {
+    "Qwen2.5-0.5B-Instruct-4bit": {
+      "constrained": {
+        "count_A": {
+          "raw": 1000,
+          "versioned": 1000
+        },
+        "paired": {
+          "accuracy": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "delta": 0.0,
+            "loss": 0,
+            "tie": 250,
+            "win": 0
+          },
+          "all_four": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "delta": 0.0,
+            "loss": 0,
+            "tie": 250,
+            "win": 0
+          }
+        },
+        "raw": {
+          "accuracy": 0.5,
+          "all_four": 0,
+          "by_seed": {
+            "113": 0.5,
+            "139": 0.5,
+            "31": 0.5,
+            "47": 0.5,
+            "71": 0.5
+          },
+          "n": 1000,
+          "stable": 0,
+          "valid": 1000
+        },
+        "versioned": {
+          "accuracy": 0.5,
+          "all_four": 0,
+          "by_seed": {
+            "113": 0.5,
+            "139": 0.5,
+            "31": 0.5,
+            "47": 0.5,
+            "71": 0.5
+          },
+          "n": 1000,
+          "stable": 0,
+          "valid": 1000
+        }
+      },
+      "greedy": {
+        "count_A": {
+          "raw": 1000,
+          "versioned": 1000
+        },
+        "paired": {
+          "accuracy": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "delta": 0.0,
+            "loss": 0,
+            "tie": 250,
+            "win": 0
+          },
+          "all_four": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "delta": 0.0,
+            "loss": 0,
+            "tie": 250,
+            "win": 0
+          }
+        },
+        "raw": {
+          "accuracy": 0.5,
+          "all_four": 0,
+          "by_seed": {
+            "113": 0.5,
+            "139": 0.5,
+            "31": 0.5,
+            "47": 0.5,
+            "71": 0.5
+          },
+          "n": 1000,
+          "stable": 0,
+          "valid": 1000
+        },
+        "versioned": {
+          "accuracy": 0.5,
+          "all_four": 0,
+          "by_seed": {
+            "113": 0.5,
+            "139": 0.5,
+            "31": 0.5,
+            "47": 0.5,
+            "71": 0.5
+          },
+          "n": 1000,
+          "stable": 0,
+          "valid": 1000
+        }
+      }
+    },
+    "Qwen2.5-1.5B-Instruct-4bit": {
+      "constrained": {
+        "count_A": {
+          "raw": 7,
+          "versioned": 419
+        },
+        "paired": {
+          "accuracy": {
+            "ci95": [
+              0.396,
+              0.428
+            ],
+            "delta": 0.412,
+            "loss": 0,
+            "tie": 19,
+            "win": 231
+          },
+          "all_four": {
+            "ci95": [
+              0.708,
+              0.796
+            ],
+            "delta": 0.752,
+            "loss": 0,
+            "tie": 62,
+            "win": 188
+          }
+        },
+        "raw": {
+          "accuracy": 0.507,
+          "all_four": 0,
+          "by_seed": {
+            "113": 0.52,
+            "139": 0.515,
+            "31": 0.5,
+            "47": 0.5,
+            "71": 0.5
+          },
+          "n": 1000,
+          "stable": 0.014,
+          "valid": 1000
+        },
+        "versioned": {
+          "accuracy": 0.919,
+          "all_four": 0.752,
+          "by_seed": {
+            "113": 1,
+            "139": 0.925,
+            "31": 0.74,
+            "47": 0.95,
+            "71": 0.98
+          },
+          "n": 1000,
+          "stable": 0.838,
+          "valid": 1000
+        }
+      },
+      "greedy": {
+        "count_A": {
+          "raw": 7,
+          "versioned": 419
+        },
+        "paired": {
+          "accuracy": {
+            "ci95": [
+              0.396,
+              0.428
+            ],
+            "delta": 0.412,
+            "loss": 0,
+            "tie": 19,
+            "win": 231
+          },
+          "all_four": {
+            "ci95": [
+              0.708,
+              0.796
+            ],
+            "delta": 0.752,
+            "loss": 0,
+            "tie": 62,
+            "win": 188
+          }
+        },
+        "raw": {
+          "accuracy": 0.507,
+          "all_four": 0,
+          "by_seed": {
+            "113": 0.52,
+            "139": 0.515,
+            "31": 0.5,
+            "47": 0.5,
+            "71": 0.5
+          },
+          "n": 1000,
+          "stable": 0.014,
+          "valid": 1000
+        },
+        "versioned": {
+          "accuracy": 0.919,
+          "all_four": 0.752,
+          "by_seed": {
+            "113": 1,
+            "139": 0.925,
+            "31": 0.74,
+            "47": 0.95,
+            "71": 0.98
+          },
+          "n": 1000,
+          "stable": 0.838,
+          "valid": 1000
+        }
+      }
+    },
+    "Qwen3-0.6B-4bit": {
+      "constrained": {
+        "count_A": {
+          "raw": 621,
+          "versioned": 979
+        },
+        "paired": {
+          "accuracy": {
+            "ci95": [
+              -0.03,
+              0.014
+            ],
+            "delta": -0.008,
+            "loss": 60,
+            "tie": 143,
+            "win": 47
+          },
+          "all_four": {
+            "ci95": [
+              -0.028,
+              0.0
+            ],
+            "delta": -0.012,
+            "loss": 3,
+            "tie": 247,
+            "win": 0
+          }
+        },
+        "raw": {
+          "accuracy": 0.529,
+          "all_four": 0.012,
+          "by_seed": {
+            "113": 0.52,
+            "139": 0.495,
+            "31": 0.56,
+            "47": 0.53,
+            "71": 0.54
+          },
+          "n": 1000,
+          "stable": 0.474,
+          "valid": 1000
+        },
+        "versioned": {
+          "accuracy": 0.521,
+          "all_four": 0,
+          "by_seed": {
+            "113": 0.5,
+            "139": 0.5,
+            "31": 0.5,
+            "47": 0.595,
+            "71": 0.51
+          },
+          "n": 1000,
+          "stable": 0.042,
+          "valid": 1000
+        }
+      },
+      "greedy": {
+        "count_A": {
+          "raw": 0,
+          "versioned": 0
+        },
+        "paired": {
+          "accuracy": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "delta": 0.0,
+            "loss": 0,
+            "tie": 250,
+            "win": 0
+          },
+          "all_four": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "delta": 0.0,
+            "loss": 0,
+            "tie": 250,
+            "win": 0
+          }
+        },
+        "raw": {
+          "accuracy": 0,
+          "all_four": 0,
+          "by_seed": {
+            "113": 0,
+            "139": 0,
+            "31": 0,
+            "47": 0,
+            "71": 0
+          },
+          "n": 1000,
+          "stable": 0,
+          "valid": 0
+        },
+        "versioned": {
+          "accuracy": 0,
+          "all_four": 0,
+          "by_seed": {
+            "113": 0,
+            "139": 0,
+            "31": 0,
+            "47": 0,
+            "71": 0
+          },
+          "n": 1000,
+          "stable": 0,
+          "valid": 0
+        }
+      }
+    },
+    "SmolLM2-135M-Instruct-8bit": {
+      "constrained": {
+        "count_A": {
+          "raw": 996,
+          "versioned": 1000
+        },
+        "paired": {
+          "accuracy": {
+            "ci95": [
+              -0.006,
+              0.002
+            ],
+            "delta": -0.002,
+            "loss": 3,
+            "tie": 246,
+            "win": 1
+          },
+          "all_four": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "delta": 0.0,
+            "loss": 0,
+            "tie": 250,
+            "win": 0
+          }
+        },
+        "raw": {
+          "accuracy": 0.502,
+          "all_four": 0,
+          "by_seed": {
+            "113": 0.5,
+            "139": 0.5,
+            "31": 0.5,
+            "47": 0.5,
+            "71": 0.51
+          },
+          "n": 1000,
+          "stable": 0.008,
+          "valid": 1000
+        },
+        "versioned": {
+          "accuracy": 0.5,
+          "all_four": 0,
+          "by_seed": {
+            "113": 0.5,
+            "139": 0.5,
+            "31": 0.5,
+            "47": 0.5,
+            "71": 0.5
+          },
+          "n": 1000,
+          "stable": 0,
+          "valid": 1000
+        }
+      },
+      "greedy": {
+        "count_A": {
+          "raw": 57,
+          "versioned": 479
+        },
+        "paired": {
+          "accuracy": {
+            "ci95": [
+              0.205,
+              0.233
+            ],
+            "delta": 0.219,
+            "loss": 3,
+            "tie": 60,
+            "win": 187
+          },
+          "all_four": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "delta": 0.0,
+            "loss": 0,
+            "tie": 250,
+            "win": 0
+          }
+        },
+        "raw": {
+          "accuracy": 0.026,
+          "all_four": 0,
+          "by_seed": {
+            "113": 0,
+            "139": 0.11,
+            "31": 0,
+            "47": 0.02,
+            "71": 0
+          },
+          "n": 1000,
+          "stable": 0,
+          "valid": 57
+        },
+        "versioned": {
+          "accuracy": 0.245,
+          "all_four": 0,
+          "by_seed": {
+            "113": 0.26,
+            "139": 0.39,
+            "31": 0.235,
+            "47": 0.34,
+            "71": 0
+          },
+          "n": 1000,
+          "stable": 0,
+          "valid": 479
+        }
+      }
+    },
+    "SmolLM2-360M-Instruct-6bit": {
+      "constrained": {
+        "count_A": {
+          "raw": 1000,
+          "versioned": 1000
+        },
+        "paired": {
+          "accuracy": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "delta": 0.0,
+            "loss": 0,
+            "tie": 250,
+            "win": 0
+          },
+          "all_four": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "delta": 0.0,
+            "loss": 0,
+            "tie": 250,
+            "win": 0
+          }
+        },
+        "raw": {
+          "accuracy": 0.5,
+          "all_four": 0,
+          "by_seed": {
+            "113": 0.5,
+            "139": 0.5,
+            "31": 0.5,
+            "47": 0.5,
+            "71": 0.5
+          },
+          "n": 1000,
+          "stable": 0,
+          "valid": 1000
+        },
+        "versioned": {
+          "accuracy": 0.5,
+          "all_four": 0,
+          "by_seed": {
+            "113": 0.5,
+            "139": 0.5,
+            "31": 0.5,
+            "47": 0.5,
+            "71": 0.5
+          },
+          "n": 1000,
+          "stable": 0,
+          "valid": 1000
+        }
+      },
+      "greedy": {
+        "count_A": {
+          "raw": 1000,
+          "versioned": 1000
+        },
+        "paired": {
+          "accuracy": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "delta": 0.0,
+            "loss": 0,
+            "tie": 250,
+            "win": 0
+          },
+          "all_four": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "delta": 0.0,
+            "loss": 0,
+            "tie": 250,
+            "win": 0
+          }
+        },
+        "raw": {
+          "accuracy": 0.5,
+          "all_four": 0,
+          "by_seed": {
+            "113": 0.5,
+            "139": 0.5,
+            "31": 0.5,
+            "47": 0.5,
+            "71": 0.5
+          },
+          "n": 1000,
+          "stable": 0,
+          "valid": 1000
+        },
+        "versioned": {
+          "accuracy": 0.5,
+          "all_four": 0,
+          "by_seed": {
+            "113": 0.5,
+            "139": 0.5,
+            "31": 0.5,
+            "47": 0.5,
+            "71": 0.5
+          },
+          "n": 1000,
+          "stable": 0,
+          "valid": 1000
+        }
+      }
+    }
+  },
+  "prompt_sha256": "87a8ad71e3e46e9b53f5dbbd239716297a6f2d11e6a0737933cd1ffbda53be0d",
+  "prompts_per_model": 2000,
+  "seeds": [
+    31,
+    47,
+    71,
+    113,
+    139
+  ]
+}

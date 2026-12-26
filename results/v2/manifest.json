@@ -1,0 +1,23 @@
+{
+  "release": "2.0.0",
+  "sha256": {
+    "external-msc.json": "8f8abfef8a8069cb218d6b7a1347ed7029e74686719fc24bd0772825e2bd4fc4",
+    "external.json": "3f8374c918a3299e608fb8cd9d2c746088a1c2186cde83e385c5655280a619f1",
+    "index.json": "3949752f9339e57ecd79add040ea6a06a19fa56948b69b3abc12c08ecd6e9572",
+    "lora-predictions.json": "afe005b3d180c0d318605bf83c2575b85d541524b98927fcf1ac0dce40a8940f",
+    "lora.json": "1f3a8014853c5ede8892ffba58cfa00ec19fdbe0a2b489981a04ea601b510cd7",
+    "merchant.json": "4f11ba6c523dfb4450bcbb4e5fb468701c75b8c33d5f9052910e6a055e5ab4d7",
+    "policy.json": "e2d18f06de2a22f492348703c7bb37d33606ae63c24d9fe11e84e8d009a933f3",
+    "public.json": "b85d08ea5c39cd844ae6feed735bf425245349380356662b04bd837722a82764",
+    "reader-Qwen2.5-0.5B-Instruct-4bit.json": "c14458b9d68c0516a323a4e2ab137c972cff4e374b2a44dbea8c05d0ca89424c",
+    "reader-Qwen2.5-1.5B-Instruct-4bit.json": "b459c61c5a943388aa08a53e31d80a3f37c61ffcbf437e3d0407646f18ee8c1d",
+    "reader-Qwen3-0.6B-4bit.json": "f04c20fd60d4121262a761ad4c445fd19487ba44b5c31f29384943d33963b3e9",
+    "reader-SmolLM2-135M-Instruct-8bit.json": "4472420f4ada12de6cd92fb2d7a821d111fe9002c897de53dd06817860d458ff",
+    "reader-SmolLM2-360M-Instruct-6bit.json": "74f8632549ca4538ec41ffb13c0e9b5b3ec83384606c04513bb60a0de0bbf491",
+    "reader-summary.json": "97c4b0ed86e1b2ff9a398d62783acd58cc00d4173f10f81c619ff03f3631e5a8",
+    "review.json": "9032e8da0247cf580fce4a197f1f814a1af32337c568c74b1350807e7c14a294",
+    "service.json": "5de51a4054b22a7e69a75e699e0a5fafad737ed23c7bf3beede7b255fd989569",
+    "train_ranks.json": "67b48b8fe829b059fabc1199b699f20c455f27042cf3997dc8d3f5d21028a6c1",
+    "training.json": "650bda550d8916005a989cf278e08e6da7bef6a008f6c66705f74e57e73be871"
+  }
+}
