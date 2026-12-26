@@ -18,6 +18,7 @@
     "review.json": "9032e8da0247cf580fce4a197f1f814a1af32337c568c74b1350807e7c14a294",
     "service.json": "5de51a4054b22a7e69a75e699e0a5fafad737ed23c7bf3beede7b255fd989569",
     "train_ranks.json": "67b48b8fe829b059fabc1199b699f20c455f27042cf3997dc8d3f5d21028a6c1",
-    "training.json": "650bda550d8916005a989cf278e08e6da7bef6a008f6c66705f74e57e73be871"
+    "training.json": "650bda550d8916005a989cf278e08e6da7bef6a008f6c66705f74e57e73be871",
+    "windows.json": "23e2f4231bcc56111f8f02d1295339ad4efb1a0afeb8c6bf76c2a97031e9a780"
   }
 }
