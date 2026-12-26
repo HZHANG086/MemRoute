@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Playground · MemRoute</title>
+<style>
+__COMMON__
+#cases{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+#cases button{background:none;border:0;font-size:14px;padding-inline:12px;color:var(--meta);gap:8px;font-weight:500}
+#cases button:hover{background:var(--inset);color:var(--ink)}
+#cases button[aria-pressed=true]{background:var(--cue);color:var(--signal);font-weight:600}
+#cases button span{font:12px var(--mono);letter-spacing:-.04em}
+.examples{padding:24px 0 20px;gap:12px}
+#reset{color:var(--meta)}
+.query{display:flex;align-items:center;gap:20px;border-bottom:1px solid var(--rule);padding-bottom:20px}
+.query label{width:100%;min-width:0;display:flex;align-items:center;gap:12px}
+.query label svg{color:var(--meta);width:24px;height:24px}
+#question{font-size:clamp(20px,2.1vw,28px);font-weight:500;letter-spacing:-.03em;color:var(--ink);resize:none;width:100%;min-width:0;display:block;line-height:1.25;border:0;background:transparent;padding:6px 0;overflow-y:hidden;border-radius:3px}
+#question:hover{background:var(--inset)}
+#question:focus{outline:2px solid var(--trace);outline-offset:4px}
+#run{flex-shrink:0;min-height:44px;font-size:14px}
+#run svg{width:14px;height:14px;fill:currentColor}
+#status{font-size:14px;color:var(--meta);margin:16px 0 0}
+#status:empty{display:none}#status[data-error]{color:var(--miss)}
+#status a{margin-left:8px}
+#board{display:grid;grid-template-columns:minmax(0,1fr) clamp(108px,11vw,168px) minmax(340px,32%);row-gap:8px;align-items:stretch;position:relative;margin-top:20px}
+#board>*{min-width:0}
+#historyHead{grid-column:1;grid-row:1}
+#resultHead{grid-column:3;grid-row:1}
+#historyHead,#resultHead{gap:8px;min-height:44px}
+#total{color:var(--meta);font-weight:400;font-size:13px;letter-spacing:0;margin-left:8px}
+#method{background:var(--paper);color:var(--ink);border-color:var(--rule);min-width:108px}
+#log{grid-area:2/1/3/2}
+.records{display:grid;grid-template-columns:48px 64px 1fr 90px;gap:8px;align-items:center}
+.recordHead{font-size:12px;color:var(--meta);padding:8px 12px;border-bottom:1px solid var(--rule);font-weight:500}
+.recordHead span:last-child{text-align:right}
+.event{font-size:14px;line-height:1.45;min-height:56px;border-bottom:1px solid var(--hair);padding:12px;position:relative;color:var(--text);overflow-wrap:anywhere}
+.event code{color:var(--meta);font-size:12px}
+.event .day{color:var(--meta);font-size:13px}
+.state{text-align:right;font-size:12px;color:var(--meta);line-height:1.4}
+.state b{font-weight:500;color:var(--text)}
+[data-op="DELETE"] b{color:var(--miss)}
+.state .reason{display:block;font-size:11px}
+.event.activeRow{outline:2px solid var(--accent,var(--signal));outline-offset:-2px;z-index:2}
+.event.inactive .msg{color:var(--meta)}
+.event[data-link="0"],[data-policy="0"]{--accent:var(--signal);--wash:var(--cue)}
+.event[data-link="1"],[data-policy="1"]{--accent:var(--peer);--wash:var(--peach)}
+.event[data-link="01"]{--accent:var(--signal);--wash:var(--inset)}
+.event[data-link]{background:var(--wash);color:var(--ink)}
+.event[data-link] code{color:var(--accent);font-weight:600}
+.event[data-link] .msg{color:var(--ink);font-weight:500}
+.event .tag{display:none}
+#paths{grid-area:2/2/3/3;position:relative;pointer-events:none}
+#paths svg{position:absolute;inset:0;overflow:visible;width:100%;height:100%}
+#cards{grid-area:2/3/3/4;display:grid;grid-template-rows:1fr 1fr;align-content:start}
+#cards article{position:relative;display:flex;flex-direction:column;justify-content:center;gap:12px;padding:20px 0 20px 20px;min-width:0;border-top:1px solid var(--rule);overflow-wrap:anywhere}
+#cards article:last-child{border-bottom:1px solid var(--rule)}
+#cards .row{gap:8px}
+.policy{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:600}
+.policy::before{content:"";width:9px;height:9px;background:var(--accent);border-radius:50%}
+.action{font:12px var(--mono);color:var(--meta)}
+.answer{font-size:30px;letter-spacing:-.04em;font-weight:600;line-height:1.15}
+.cited{display:flex;align-items:center;gap:8px;min-height:24px;color:var(--meta);font-size:13px}
+.cited svg{color:var(--accent)}
+.refs{display:flex;align-items:center;flex-wrap:wrap;gap:4px;font-size:12px;line-height:1.4}
+.refs span{color:var(--meta);margin-right:4px}
+.refs button{font:12px var(--mono);border:0;border-radius:4px;padding:6px 8px;background:var(--inset);min-height:32px;position:relative}
+.refs button.linked{color:var(--accent);background:var(--wash);font-weight:600}
+.refs button:hover,.refs button.selected{background:var(--wash);color:var(--accent);outline:1px solid var(--accent);outline-offset:-1px}
+.refs .rest{padding:0 4px;min-height:32px;background:transparent;color:var(--meta)}
+#links{margin-top:16px;color:var(--meta);font-size:13px;gap:8px 24px}
+.leg{display:flex;gap:8px;align-items:center}
+.leg span{height:2px;width:24px;background:var(--accent)}
+#links label{display:flex;align-items:center;gap:8px;min-height:40px;cursor:pointer}
+#links input{padding:0;accent-color:var(--signal);min-height:16px;min-width:16px;margin:0}
+.empty{padding-block:64px;color:var(--meta);text-align:center;background:var(--inset);border-radius:6px;grid-column:1/-1}
+dialog{border:1px solid var(--rule);border-radius:10px;padding:24px;color:var(--ink);width:min(740px,94%);max-height:94dvh;background:var(--paper)}
+dialog::backdrop{background:rgba(16,23,42,.28)}
+dialog label{display:block;font-weight:600;margin-top:16px}
+dialog label small{font-weight:400}
+dialog textarea,dialog input{display:block;margin-top:6px;width:100%;font-weight:400}
+#history{font:13px/1.7 var(--mono);min-height:100px;resize:vertical}
+dialog h2{font-size:20px}
+dialog p{padding-top:12px}
+dialog .actions{display:flex;justify-content:flex-end;gap:8px;margin-top:20px}
+#invalid{font-size:13px;color:var(--miss)}#invalid:empty{display:none}
+#guide{max-width:552px}
+#guide b{font-weight:600;color:var(--ink)}
+footer{margin-top:16px}
+@media(min-width:961px){#cards{position:sticky;top:16px;align-self:start;min-height:424px}}
+@media(min-width:961px) and (max-width:1130px){
+ #board{grid-template-columns:minmax(0,1fr) 92px 304px}
+ .records{grid-template-columns:40px 48px 1fr 68px;padding-inline:8px}
+ #cards article{padding-left:16px}
+ .refs button{padding-inline:6px}
+}
+@media(max-width:960px){
+ #board{display:flex;flex-direction:column;gap:8px;margin-top:16px}
+ #paths{display:none}#cards{order:1;grid-template-rows:auto;grid-template-columns:1fr 1fr;gap:20px}
+ #resultHead{order:0}#historyHead{order:2;margin-top:8px}
+ #log{order:3}
+ #cards article{padding:16px 0;border-bottom:1px solid var(--rule);justify-content:flex-start}
+ .answer{font-size:24px}
+ #links{display:none}
+ .examples{padding-top:16px}
+ .event .tag{display:block;font-size:11px;font-weight:500;color:var(--accent)}
+}
+@media(max-width:720px){
+ #reset{margin-left:auto}
+ .examples{align-items:center;gap:4px;padding:12px 0}
+ #cases{flex:1;display:grid;grid-template-columns:repeat(3,1fr)}
+ #cases button{white-space:normal;line-height:1.25;padding:8px 4px;font-size:13px;min-height:48px}
+ #cases button span,#reset span{display:none}
+ .query{gap:8px;padding:4px 0 12px}
+ .query label{gap:4px}.query label svg{display:none}
+ #run{padding-inline:12px}
+ .records{grid-template-columns:44px 1fr 72px;gap:4px 8px;padding:12px 8px}
+ .event code{grid-area:1/1/2/2}.event .day{grid-area:2/1/3/2}
+ .event .msg{grid-area:1/2/3/3}.event .state{grid-area:1/3/3/4}
+ .recordHead{display:none}
+ #cards{gap:16px}
+ #cards article{gap:8px;padding:12px 0}
+ #cards .row{align-items:start;gap:3px;flex-direction:column}
+ .policy{font-size:14px;gap:4px}
+ .answer{font-size:22px}
+ .refs span{width:100%}
+ .refs button{padding:6px;min-height:40px}
+ .cited{font-size:12px;min-height:36px;align-items:flex-start}
+ .cited svg{display:none}
+ .event .day{font-size:12px}.event code{align-self:end}.event .day{align-self:start}
+ #historyHead h2,#resultHead h2{font-size:16px}
+ #total{font-size:12px}
+ dialog{padding:16px}
+}
+@media(max-width:390px){.action{min-height:17px}.answer{font-size:19px}.policy{font-size:13px}.refs{gap:2px}.refs button{padding:4px}#run svg,#total{display:none}}
+</style>
+<header><div class="mast">__MARK__ __NAV__<div class="source">
+<button class="plain" id="help"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 4 3c-1 .5-1 1-1 2m0 3h.01"/></svg>Guide</button></div></div></header>
+<main>
+<div class="row examples">
+<div id="cases" role="group" aria-label="Load example"></div>
+<button id="reset" class="plain" aria-label="Reset example" title="Reset example"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4v6h6M4 10a8 8 0 1 1 1.5 7"/></svg><span>Reset example</span></button>
+</div>
+<div class="query">
+<label><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16V6q0-2 2-2h12q2 0 2 2v9q0 2-2 2H9l-5 4zM8 9h8m-8 4h5"/></svg>
+<textarea id="question" aria-label="Question" title="Edit the question and press Enter to compare" placeholder="Ask about a project…" maxlength="180" rows="1" spellcheck="false"></textarea></label>
+<button id="run" class="primary"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 3l12 7-12 7z"/></svg>Compare</button>
+</div>
+<p id="status" role="status"></p>
+<div id="board">
+<div class="row" id="historyHead"><h2>Memory history<span id="total"></span></h2>
+<button id="edit" class="plain"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l4 4M4 20l5-1L21 7l-4-4L5 15z"/></svg>Edit history</button></div>
+<div class="row" id="resultHead"><h2>Decisions</h2><label class="flex"><small>Compare with</small><select id="method" aria-label="Compare learned router with"></select></label></div>
+<div id="log"></div>
+<div id="paths" aria-hidden="true"><svg id="wires"></svg></div>
+<div id="cards" aria-live="polite"></div>
+</div>
+<div id="links" class="flex">
+<span class="leg" data-policy="0"><span></span>Learned router</span>
+<span class="leg" data-policy="1"><span></span><b id="peer" style="font-weight:400"></b></span>
+<label><input id="showAll" type="checkbox">Show uncited inputs</label>
+</div>
+</main>
+<footer><span>Local playground &nbsp; / &nbsp; __MODE__ retrieval &nbsp; / &nbsp; Rule-based reader</span><span>Edited examples have no reference labels.</span></footer>
+<dialog id="editor" aria-labelledby="editorTitle">
+<form id="change"><div class="row"><h2 id="editorTitle">Edit conversation</h2><button class="plain" type="button" data-close aria-label="Close editor"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14m0-14L5 19"/></svg></button></div>
+<label>History <small>· One record per line</small><textarea id="history" rows="10" spellcheck="false" required></textarea></label>
+<small>Use up to 32 lines of 240 characters each.</small>
+<label>Current context <small>· Optional</small><input id="context" maxlength="240" placeholder="Day 60 · User: For project Rose Park, the owner is Iris."></label>
+<p id="invalid" role="alert"></p>
+<div class="actions"><button type="button" data-close>Cancel</button><button type="submit" class="primary">Apply and compare</button></div></form>
+</dialog>
+<dialog id="guide" aria-labelledby="guideTitle">
+<h2 id="guideTitle">Reading a comparison</h2>
+<p>The trained router chooses whether to search, ask for clarification or use the current context. The second method sees the same conversation. Both use a rule-based reader.</p>
+<p><b>Solid lines</b> connect each answer to its citations. Select a record ID under either answer to locate it. On wide screens, enable “Show uncited inputs” to show uncited inputs as dotted lines.</p>
+<p><b>Edit history</b> to add a correction or a current message. Each row shows the operation at arrival and the status in the versioned store. Flat search can still return older messages.</p>
+<p>Use the English patterns in the examples. For a past date, try “As of day 10, who is the owner for project Rose Park?” To test clarification, ask “Who is the owner?” Unsupported wording can return UNKNOWN.</p>
+<div class="actions"><button class="primary" data-close>Done</button></div>
+</dialog>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+function el(tag,t,cls=""){const n=document.createElement(tag);n.textContent=t;n.className=cls;return n}
+const cases=[
+["Owner withdrawn","Who is the owner for project Rose Park?",[
+"Day 4 · User: For project Rose Park, the owner is Dana.",
+"Day 6 · User: For project Rose Park, the venue is Alder Hall.",
+"Day 8 · User: For project Rose Lake, the owner is Noor.",
+"Day 11 · User: For project Jade Park, the owner is Lena.",
+"Day 15 · User: For project Rose Park, the owner is Dana.",
+"Day 20 · User: For project Rose Park, I moved to Kyoto.",
+"Day 30 · User: Correction. For project Rose Park, we no longer have a confirmed owner."]],
+["Late correction","Where do we meet for project Jade Point?",[
+"Day 1 · User: For project Jade Point, the venue is Pine Hall.",
+"Day 3 · User: For project Rose Point, the venue is Maple Hall.",
+"Day 6 · User: For project Jade Point, the owner is Ravi.",
+"Day 12 · User: For project Jade Point, we meet at Alder Hall.",
+"Day 18 · Guest: For project Jade Point, the venue is Cedar Hall.",
+"Day 8 · User: A delayed note. For project Jade Point, the venue is Elm Hall."]],
+["Temporary visit","Where do I live for project Pearl Bay?",[
+"Day 1 · User: For project Pearl Bay, I moved to Paris.",
+"Day 4 · User: For project Pearl Bay, the venue is Ash Hall.",
+"Day 5 · User: For project Jade Bay, I moved to Berlin.",
+"Day 9 · User: For project Pearl Bay, I now live in Singapore.",
+"Day 13 · User: For project Pearl Bay, I am visiting London for a conference.",
+"Day 15 · Guest: For project Pearl Bay, I moved to Boston."]]];
+const labels={router:"Learned router",bm25:"BM25",adaptive:"Adaptive",full:"Full history",no_versions:"No versions",none:"No memory",hybrid:"Hybrid",dense:"Dense",rerank:"Cross-encoder"};
+for(const [key,label] of Object.entries(labels)){
+ if(key==="router"||("__MODE__"==="lexical"&&["hybrid","dense","rerank"].includes(key)))continue;
+ $("method").add(new Option(label,key));
+}
+let current=0,revision=0,historyLines=[],inline="",last=null,picked=null;
+const stateNames={withdrawn:"Withdrawn",after_cutoff:"After cutoff",lower_authority:"Lower priority",older_effective_day:"Older date",unparsed_kept:"Unparsed",duplicate:"Duplicate",inline_context:"Current"};
+const ops={ADD:"Added",NOOP:"No change",UPDATE:"Updated",DELETE:"Withdrawn",NOW:"Context"};
+const commands={skip:"Skip retrieval",clarify:"Clarify",top3:"Top 3",top5:"Top 5",cross3:"Rerank 3"};
+function svg(tag,attrs,parent){
+ const item=document.createElementNS("http://www.w3.org/2000/svg",tag);
+ for(const [name,value] of Object.entries(attrs))item.setAttribute(name,value);
+ parent.append(item);return item;
+}
+function draw(){
+ const layer=$("wires");layer.replaceChildren();
+ const box=layer.getBoundingClientRect();
+ if(!last||!box.width)return;
+ const routes=[];
+ last.results.forEach((r,i)=>{
+   const card=$("cards").children[i].getBoundingClientRect();
+   const y2=card.top-box.top+card.height/2;
+   for(const id of r.visible){
+     const node=$("event-"+id);if(!node)continue;
+     const cited=r.evidence.includes(id);
+     if(!cited&&!$("showAll").checked&&picked!==id)continue;
+     const rect=node.getBoundingClientRect();
+     const y1=rect.top-box.top+rect.height/2;
+     routes.push({i,id,y1,y2,cited});
+   }
+ });
+ for(const {i,id,y1,y2,cited} of routes.sort((a,b)=>Number(a.cited)-Number(b.cited))){
+   const color=i?"var(--peer)":"var(--signal)",w=box.width;
+   const g=svg("g",{opacity:picked&&picked!==id?".16":cited||picked===id?"1":".48"},layer);
+   const d="M0 "+y1+" C"+w*.52+" "+y1+" "+w*.48+" "+y2+" "+w+" "+y2;
+   if(cited)svg("path",{d,fill:"none",stroke:"var(--paper)","stroke-width":6},g);
+   svg("path",{d,fill:"none",stroke:color,"stroke-dasharray":cited?"none":"3 4","stroke-width":cited?2:1.5},g);
+   for(const [cx,cy] of [[0,y1],[w,y2]])svg("circle",{cx,cy,r:cited?4:3,fill:color,stroke:"white","stroke-width":1.5},g);
+ }
+}
+function mark(id){
+ picked=picked===id?null:id;
+ for(const node of document.querySelectorAll(".event"))node.classList.toggle("activeRow",node.id==="event-"+picked);
+ for(const b of document.querySelectorAll("[data-ref]")){
+   const yes=b.dataset.ref===picked;b.classList.toggle("selected",yes);b.setAttribute("aria-pressed",yes);
+ }
+ if(picked){
+   const target=$("event-"+picked);
+   if(target){target.tabIndex=-1;target.focus({preventScroll:true});target.scrollIntoView({block:"nearest"});}
+ }
+ draw();
+}
+function showHistory(events,results){
+ const header=el("div","","records recordHead");
+ for(const name of ["ID","Date","Message","State"])header.append(el("span",name));
+ const log=$("log");log.replaceChildren(header);
+ $("total").textContent=events.length+(events.length===1?" record":" records");
+ for(const event of events){
+   const row=el("div","","records event"+(event.active?"":" inactive"));
+   row.id="event-"+event.id;
+   const bits=event.text.match(/^(Day \d+) · (User|Guest): (.*)$/i);
+   const day=bits?bits[1]:event.id==="now"?"Now":"—";
+   const text=bits?(bits[2]==="User"?"":bits[2]+" · ")+bits[3]:event.text;
+   const state=el("div","","state");
+   state.dataset.op=event.op;
+   const reason=stateNames[event.reason];
+   state.append(el("b",ops[event.op]||event.op),el("span",
+     !event.active&&reason?reason:event.active?(event.op==="DELETE"?"In effect":"Active"):"Superseded","reason"));
+   row.title=event.text+" · "+event.op+" · "+event.reason.replaceAll("_"," ");
+   const ids=results.flatMap((r,i)=>r.evidence.includes(event.id)?[i]:[]);
+   if(ids.length)row.dataset.link=ids.join("");
+   const msg=el("span",text,"msg");
+   if(ids.length)msg.append(el("span","Cited by "+ids.map(i=>labels[results[i].method]).join(" and "),"tag"));
+   row.append(el("code",event.id),el("span",day,"day"),msg,state);
+   log.append(row);
+ }
+}
+function display(data){
+ last=data;picked=null;
+ const map=new Map(data.timeline.map(x=>[x.id,x.text]));
+ $("peer").textContent=labels[data.results[1].method];
+ $("cards").replaceChildren();
+ data.results.forEach((r,i)=>{
+   const card=el("article","");card.dataset.policy=i;
+   const head=el("div","","row");
+   head.append(el("span",labels[r.method],"policy"),el("span",commands[r.action]||(r.action==="full"?"All records":r.action==="none"?"Skip retrieval":r.rank.length+" retrieved"),"action"));
+   const ans=el("div",r.answer,"answer");
+   const refs=el("div","","refs");
+   const cited=r.evidence.length?"Cites "+r.evidence.join(", "):r.clarify?"Please name the project.":"No citation";
+   const cap=el("div",cited,"cited");
+   if(r.evidence.length===1){
+     const id=r.evidence[0],src=data.timeline.find(e=>e.id===id);
+     const date=src?.text.match(/^Day \d+/)?.[0];
+     if(date)cap.textContent+="  ·  "+date;
+     if(src&&!src.active)cap.textContent+="  ·  Inactive";
+     else if(src?.op==="DELETE")cap.textContent+="  ·  Withdrawn";
+   }
+   refs.append(el("span",r.visible.length?"Visible":"No visible records"));
+   const ids=[...new Set([...r.evidence,...r.visible])];
+   for(const [n,id] of ids.entries()){
+     const b=el("button",id,r.evidence.includes(id)?"linked":"");
+     b.dataset.ref=id;b.setAttribute("aria-pressed","false");
+     b.setAttribute("aria-label","Locate "+id+" for "+labels[r.method]);b.title=map.get(id)||id;
+     b.onclick=()=>mark(id);b.hidden=n>=6;refs.append(b);
+   }
+   if(ids.length>6){
+     const more=el("button","+"+(ids.length-6)+" more","rest");
+     more.onclick=()=>{for(const b of refs.children)b.hidden=false;more.remove();draw()};refs.append(more);
+   }
+   card.append(head,ans,cap,refs);$("cards").append(card);
+ });
+ showHistory(data.timeline,data.results);
+ $("links").hidden=false;draw();
+}
+function pending(message){
+ last=null;picked=null;
+ $("status").textContent=message;delete $("status").dataset.error;
+ $("wires").replaceChildren();$("cards").replaceChildren(el("p","No comparison yet.","empty"));
+ $("log").replaceChildren();$("total").textContent="";$("links").hidden=true;
+ const raw=historyLines.map((text,i)=>({text,id:"e"+String(i+1).padStart(3,"0"),active:true,op:"",reason:""}));
+ if(inline)raw.push({text:inline,id:"now",active:true,op:"",reason:""});
+ showHistory(raw,[]);
+ for(const n of $("log").querySelectorAll(".state"))n.textContent="—";
+}
+async function run(){
+ const id=++revision,q=$("question").value.trim();
+ $("run").disabled=true;
+ pending("Comparing locally…");
+ try{
+   if(!q||q.includes("\n"))throw new Error("Enter a single-line question.");
+   const payload={history:historyLines,context:inline,question:q,method:$("method").value};
+   const res=await fetch("/compare",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});
+   const data=await res.json();if(id!==revision)return;
+   if(!res.ok)throw new Error(data.error);
+   $("status").textContent="";display(data);
+ }catch(e){
+   if(id===revision){$("status").textContent=e.message;$("status").dataset.error="true"}
+ }finally{if(id===revision)$("run").disabled=false}
+}
+function resizeQuestion(){
+ const field=$("question");field.style.height="auto";field.style.height=field.scrollHeight+"px";
+}
+function load(i){
+ current=i;historyLines=cases[i][2].slice();inline="";
+ $("question").value=cases[i][1];resizeQuestion();
+ Array.from($("cases").children).forEach((b,n)=>b.setAttribute("aria-pressed",i===n));
+ run();
+}
+cases.forEach((c,i)=>{
+ const b=el("button","");b.append(el("span",String(i+1).padStart(2,"0")),c[0]);
+ b.onclick=()=>load(i);$("cases").append(b);
+});
+$("edit").onclick=()=>{
+ $("history").value=historyLines.join("\n");$("context").value=inline;
+ $("invalid").textContent="";$("editor").showModal();
+};
+$("change").onsubmit=e=>{
+ e.preventDefault();
+ const lines=$("history").value.split("\n").map(s=>s.trim()).filter(Boolean);
+ if(!lines.length||lines.length>32||lines.some(s=>s.length>240||/[\u0000-\u001F]/.test(s))){
+   $("invalid").textContent="Enter 1–32 records, one per line, up to 240 characters per record. Remove any tabs.";return;
+ }
+ historyLines=lines;inline=$("context").value.trim();$("editor").close();run();
+};
+for(const btn of document.querySelectorAll("[data-close]"))btn.onclick=()=>btn.closest("dialog").close();
+$("help").onclick=()=>$("guide").showModal();
+$("question").oninput=()=>{
+ revision++;$("run").disabled=false;resizeQuestion();pending("Question changed. Press Enter to compare.");
+};
+$("question").onkeydown=e=>{if(e.key==="Enter"&&!e.isComposing){e.preventDefault();if(!$("run").disabled)run()}};
+$("run").onclick=run;$("method").onchange=run;$("reset").onclick=()=>load(current);
+$("showAll").onchange=draw;
+window.addEventListener("resize",()=>{resizeQuestion();draw()});
+const observer=new ResizeObserver(draw);
+for(const name of ["board","cards","log"])observer.observe($(name));
+let scheduled=false;
+window.addEventListener("scroll",()=>{
+ if(scheduled||!last||$("cards").offsetHeight>=$("log").offsetHeight||!$("paths").offsetWidth)return;
+ scheduled=true;requestAnimationFrame(()=>{draw();scheduled=false});
+},{passive:true});
+load(0);
+</script>
+</html>

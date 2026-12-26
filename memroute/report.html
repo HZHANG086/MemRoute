@@ -1,0 +1,706 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>Evaluation · MemRoute</title>
+<style>
+__COMMON__
+:root{--case-pass:#a8bef8;--case-miss:#da583c;--case-unknown:#e0e4ea}
+.intro{padding-block:32px 20px}
+.lead{color:var(--meta);margin-top:8px;max-width:92ch}
+.block,#judges{margin-top:36px}
+section>.intro+.block,.intro+#datasets>.block:first-child,.intro+#models>.block:first-child{margin-top:8px}
+.note,.small{font-size:13px;line-height:1.55;color:var(--meta);max-width:100ch}
+.note{margin-block:8px}
+#run{font-size:13px;color:var(--meta)}
+#overview .intro{padding-bottom:12px}
+#overview .intro h1{font-size:22px}
+#performance{display:grid;grid-template-columns:244px minmax(0,1fr);gap:32px;padding:16px 0 24px;border-bottom:1px solid var(--rule)}
+#result{display:flex;align-items:flex-start;flex-direction:column;gap:4px;justify-content:center}
+#picker{color:var(--signal);background:var(--cue);border:0;min-height:36px;padding:6px 12px;font-weight:600;font-size:14px}
+#score{font-size:52px;letter-spacing:-.065em;font-weight:600;line-height:1.15}
+#counts{font-size:14px;color:var(--text)}
+#misses{white-space:normal;padding:0;font-size:13px;min-height:32px;background:none;color:var(--signal);border:none;font-weight:500}
+#misses:hover{text-decoration:underline;text-underline-offset:4px}
+#mapHead{margin-bottom:16px;font-size:13px}
+.key{font-size:12px;color:var(--meta);gap:16px}
+.key span{display:inline-flex;align-items:center;gap:6px}
+.key span:before{content:"";background:var(--case-pass);width:10px;height:10px;border-radius:2px}
+.key .keyFail:before{background:var(--case-miss)}
+#map{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:12px}
+.group{display:block;width:100%;padding:0;border:0;min-width:0;text-align:left;white-space:normal;color:var(--text);background:none}
+.group:hover:enabled{background:transparent;color:var(--signal)}
+.group span{display:block;font-size:12px;font-weight:500;margin-top:6px;text-align:center;line-height:1.4;overflow-wrap:anywhere}
+.group .tiles{display:grid;gap:2px;grid-template-columns:repeat(5,minmax(0,1fr));align-content:start}
+.tiles i{display:block;border-radius:2px;background:var(--case-pass);height:14px}
+.tiles i.lost{background:var(--case-miss)}
+.group:hover i:not(.lost),.group:focus-visible i:not(.lost){background:var(--signal)}
+.group:hover i.lost,.group:focus-visible i.lost{background:var(--miss)}
+.group:hover span,.group:focus-visible span{color:var(--signal)}
+#hint{font-size:13px;color:var(--meta);margin-top:14px}
+#standingsTitle{margin-top:24px}
+#standingsTitle h2{font-size:18px}
+#insight{font-size:13px;color:var(--text)}
+#insight b{color:var(--signal);font-weight:600}
+#caveat{padding-top:8px;font-size:13px;color:var(--meta)}
+#caveat a{text-decoration:none;font-weight:500}
+#caveat a:hover{text-decoration:underline}
+.chartHead,.summaryLine,.pair,.tools{display:flex;align-items:center;justify-content:space-between;gap:8px 16px;flex-wrap:wrap}
+.chartHead{align-items:baseline}
+.chartHead label{display:flex;align-items:center;gap:12px}
+.chartHead p{margin-top:4px}
+.scroll{overflow:auto;border-block:1px solid var(--rule);margin:12px 0;max-width:100%}
+table{width:100%;text-align:right;border-spacing:0;background:var(--paper);line-height:1.4;font-size:14px}
+td,th{padding:10px 12px;white-space:nowrap;border-bottom:1px solid var(--hair);font-variant-numeric:tabular-nums}
+th{font-weight:500}
+td{color:var(--text)}
+tbody tr:last-child>*{border-bottom:0}
+thead th{font-size:12px;color:var(--meta);background:var(--inset);font-weight:500}
+tr>*:first-child{position:sticky;left:0;text-align:left;z-index:1}
+tbody th{background:var(--paper)}
+tbody tr:hover>*{background:var(--inset)}
+tr.hot>*,tr.hot:hover>*{color:var(--signal);font-weight:600;background:var(--cue)}
+tr.hot>th{box-shadow:inset 3px 0 var(--signal)}
+tr.cut>*{border-top:1px solid var(--control)}
+td.viz{min-width:172px}
+.viz div{display:grid;align-items:center;gap:12px;grid-template-columns:minmax(48px,1fr) 56px}
+.viz strong{font-weight:600}
+.track,.fill{height:6px;display:block;border-radius:1px}
+.track{background:var(--hair)}.fill{background:#97a5bb}
+.hot .track{background:var(--trace)}.hot .fill{background:var(--signal)}
+#standings th{padding-block:0}
+#standings th button{font:inherit;border:0;border-radius:0;width:100%;background:none;min-height:40px;padding:0}
+#standings th button:hover{color:var(--signal)}
+#standings thead th:not(:first-child) button{justify-content:flex-end}
+#standings th:first-child button{justify-content:flex-start}
+#standings button:focus-visible,.group:focus-visible{outline-offset:-2px}
+#standings th[aria-sort]:not([aria-sort="none"]) button{color:var(--signal);font-weight:600}
+#standings tr:not(.hot) th .choose:hover{color:var(--signal);text-decoration:underline;text-underline-offset:3px}
+#standings td{padding-block:8px}
+.help{margin-top:8px}
+.help summary{color:var(--signal);width:fit-content}
+.help p{margin:8px 0;max-width:94ch}
+#heat td{padding:2px;border:0;text-align:center}
+#heat button{border:0;border-radius:3px;min-width:72px;width:100%;padding:8px;font-size:13px;font-variant-numeric:tabular-nums}
+#heat button:hover{box-shadow:inset 0 0 0 2px var(--ink)}
+#heat button:focus-visible{outline-offset:-3px;outline-color:currentColor}
+#heat thead th:not(:first-child){text-align:center}
+#policyStats{padding-block:8px 20px;display:flex;gap:16px 44px;flex-wrap:wrap;border-bottom:1px solid var(--rule)}
+.metric{display:flex;gap:4px;flex-direction:column}
+.metric label{color:var(--meta);font-size:13px}
+.metric strong{color:var(--ink);font-weight:600;font-size:24px;letter-spacing:-.04em;line-height:1.2}
+.metric small{display:none}
+.bars{display:flex;height:16px;gap:2px;margin:16px 0;overflow:hidden;border-radius:2px}
+.bars span{height:100%}
+.dot{display:inline-block;width:10px;height:10px;margin-right:8px;border-radius:2px}
+#features{justify-content:flex-start}
+#features code{background:var(--inset);padding:4px 8px;border-radius:4px}
+#judges h3{margin-top:24px}
+label{display:grid;gap:4px;font-size:13px;color:var(--text);min-width:0}
+.tools{align-items:end;gap:12px}
+.tools select,.tools input{width:100%;min-width:0;color:var(--ink);font-size:14px;height:40px}
+.tools label{flex:1 1 148px}
+.tools label.wide{flex-grow:1.5}
+.summaryLine{padding:12px 0;border-bottom:1px solid var(--rule)}
+.pair{gap:8px;justify-content:flex-start}
+#case{overflow-wrap:anywhere}
+#case h2{font-size:23px;margin:8px 0;max-width:900px}
+.ribbon{margin-block:24px}
+.eyebrow{font:12px var(--mono);color:var(--meta)}
+.compare{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px;margin-top:20px}
+.column{border-top:2px solid var(--ink);padding-top:16px}
+.column:first-child{border-color:var(--signal)}
+.column h3{font-size:16px}
+.column>.flex{justify-content:space-between;margin-bottom:8px}
+.column>strong{font-size:20px;letter-spacing:-.025em;font-weight:500}
+.chip,.citation{color:var(--pass);font-size:12px;font-weight:600}
+.chip.bad{color:var(--miss)}.citation{color:var(--signal)}
+.record{margin-top:12px;padding-top:12px;border-top:1px solid var(--hair)}
+.record p{margin-top:4px}
+.record code{color:var(--meta)}
+.record:has(.citation){background:var(--cue);padding:12px;border-radius:4px;border:0}
+@media(max-width:1190px){
+ #map{grid-template-columns:repeat(6,1fr);gap:12px 16px}
+ #performance{grid-template-columns:210px minmax(0,1fr);gap:24px}
+ .tiles i{height:9px}.group span{margin-top:4px}
+}
+@media(max-width:860px){
+ #performance{grid-template-columns:minmax(0,1fr);gap:16px}
+ #result{display:grid;grid-template-columns:auto 1fr auto;gap:4px 16px;align-items:center;justify-items:start}
+ #picker{grid-area:1/1/3/2}
+ #score{font-size:34px}
+ #counts{grid-area:2/2/3/3;font-size:13px}
+ #misses{grid-area:1/3/3/4}
+ .compare{gap:20px}
+}
+@media(max-width:640px){
+ .block,#judges{margin-top:24px}.intro{padding-block:20px 12px}
+ .lead{font-size:13px}.intro.row,#standingsTitle{align-items:start;gap:6px;flex-direction:column}
+ #map{gap:12px 8px;grid-template-columns:repeat(4,1fr)}
+ #mapHead{margin-bottom:12px;gap:8px}
+ .tiles i{height:8px}
+ #result{grid-template-columns:1fr auto;gap:8px}
+ #picker{grid-area:1/1/2/2;max-width:100%}
+ #score{grid-area:2/1/3/2}
+ #counts{grid-area:2/2/3/3;justify-self:end;text-align:right}
+ #misses{grid-area:1/2/2/3;justify-self:end;min-height:44px}
+ #performance{padding-block:4px 16px}
+ .tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:end}
+ .tools input,.tools select{font-size:16px}
+ #standings th:first-child button{text-align:left}
+ #picker{min-height:44px}
+ #policyStats{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+ .summaryLine{gap:8px}
+ .compare{grid-template-columns:minmax(0,1fr)}
+ .chartHead{align-items:start}.chartHead label{flex-wrap:wrap;gap:4px 12px}
+ table{font-size:13px}td,th{padding:8px}
+ tr>*:first-child,#standings th:first-child button{max-width:116px;white-space:normal}
+ tr>*:first-child{box-shadow:1px 0 var(--rule)}
+ .scroll{scrollbar-width:thin}
+ td.viz{min-width:136px}
+ .viz div{gap:8px}
+}
+@media(max-width:350px){#map{grid-template-columns:repeat(3,1fr)}.source{font-size:11px}}
+.plot{margin-block:12px 24px}
+.plotLine{display:grid;grid-template-columns:160px 1fr 128px 128px 92px;gap:12px;align-items:center;min-height:42px;font-size:14px}
+.plotLine span{text-align:right}
+.plotLine span:first-child{text-align:left;color:var(--ink);font-weight:500}
+.plotHead{font-size:12px;min-height:32px;border-bottom:1px solid var(--rule);color:var(--meta)}
+.plotHead strong{font-size:14px;color:var(--ink);grid-column:1/3}
+.plotHead .from::before,.plotHead .to::before{content:"";display:inline-block;width:8px;height:8px;margin-right:6px;border-radius:50%;background:currentColor;vertical-align:1px}
+.plotLine .from{color:var(--meta)}
+.plotLine .to{color:var(--signal);font-weight:600}
+.rail{position:relative;height:2px;background:var(--hair);margin-inline:8px}
+.rail i{display:block;position:absolute}
+.connection{background:var(--signal);height:2px}
+.rail .start,.rail .end{border-radius:50%;width:10px;height:10px;background:var(--meta);transform:translate(-50%,-40%)}
+.rail .end{background:var(--signal)}
+.delta{color:var(--text);font-family:var(--mono);font-size:12px}
+#case .sourceText{font-size:14px;margin-top:8px;max-width:84ch;display:flex;align-items:baseline;gap:8px}
+.sourceText code{color:var(--signal);flex:none}
+.missing{color:var(--miss);font-size:13px;margin-block:8px}
+h1[tabindex="-1"]:focus{outline:0}
+@media(max-width:900px){.plotLine{grid-template-columns:132px 1fr 96px 96px 88px}}
+@media(max-width:720px){
+ .plotLine{grid-template-columns:minmax(64px,1fr) 80px 80px 80px;gap:4px;font-size:13px;padding-block:8px}
+ .plotHead{font-size:12px}.plotHead strong{font-size:13px;grid-column:1}
+ .plotLine .rail{grid-row:2;grid-column:1/-1;margin:8px 6px}
+ .plotLine .delta{font-size:12px}
+}
+@media(max-width:365px){
+ .plotLine{grid-template-columns:minmax(64px,1fr) 64px 64px 66px;font-size:12px;overflow-wrap:anywhere}
+ .plotHead .from::before,.plotHead .to::before{display:none}
+ .plotLine .delta{font-size:11px}
+}
+</style>
+</head><body>
+<header><div class="mast">__MARK__ __NAV__
+<div class="source"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h10l4 4v14H5zM14 3v5h5M9 12h6m-6 4h6"/></svg>Offline report</div>
+</div></header>
+<main>
+<noscript>Enable JavaScript to inspect the saved results. All data is embedded locally.</noscript>
+<section id="overview">
+<div class="row intro"><h1 tabindex="-1">Retrieval performance</h1><div id="run"></div></div>
+<div id="performance">
+<div id="result"><select id="picker" aria-label="Method for episode map"></select><strong id="score"></strong><span id="counts"></span><button id="misses"></button></div>
+<div id="caseGrid">
+<div id="mapHead" class="row"><strong>Task success by scenario</strong><div class="flex key"><span>Passed</span><span class="keyFail">Failed</span></div></div>
+<div id="map"></div><p id="hint"></p>
+</div>
+</div>
+<div class="row" id="standingsTitle"><h2>Strategy comparison</h2><span id="insight"></span></div>
+<div id="standings"></div>
+<p class="small" id="budget"></p>
+<p id="caveat" hidden>The original tree relied on project mention counts. <a href="#policy">See the robustness test →</a></p>
+<details class="help"><summary>How to read these metrics</summary>
+<p>Task success requires the exact answer and its supporting evidence. Fact accuracy checks the answer alone. Recall measures the share of required historical evidence found at the strategy’s actual retrieval depth. Full context receives all records.</p>
+<p>Hallucination measures the fraction of non-abstaining claims that failed strict grading. Full context bypasses search, so its retrieval rate is zero. An agent can avoid making claims by abstaining, so check task success too. A dash means the metric is unavailable or its denominator is zero. Utility combines answer quality with the cost of the decision.</p>
+<p>These questions use synthetic conversations with held-out names and phrasing. Select Public data for a separate retrieval experiment and Models &amp; judge for model-generated answers when available.</p></details>
+<div class="block"><div class="chartHead"><div><h2>Results by scenario</h2><p class="small">Select a cell to compare the same cases across methods.</p></div><label>Measure<select id="measure"></select></label></div>
+<div id="heat"></div><p class="small" id="scale"></p></div>
+</section>
+<section id="policy" hidden>
+<div class="intro"><h1 tabindex="-1">Routing policy</h1><p class="lead">The tree predicts a reward for each action before retrieval. Development accuracy measures agreement with the highest-reward action.</p></div>
+<div class="stats" id="policyStats"></div>
+<div id="stress"></div>
+<div class="block"><h2>Action mix</h2><div id="actions"></div><p class="note">Train targets maximize per-episode utility. The regression tree estimates each action’s reward. LinUCB observes the reward of the action it chose during training. Both policies are frozen for the test split.</p></div>
+<div class="block"><h2>Memory ablations</h2><p class="note">Each ablation removes a component of the adaptive strategy. The learned router selects among actions separately.</p><div id="ablations"></div></div>
+<div id="timing"></div>
+<div class="block"><h2>Router features</h2><div class="pair" id="features" style="margin-top:14px"></div></div>
+</section>
+<section id="benchmarks" hidden>
+<div class="intro"><h1 tabindex="-1">Public retrieval</h1><p class="lead">Each result measures how many annotated turns were retrieved. Compare methods within the same dataset.</p></div>
+<div id="datasets"></div><div id="adapters"></div><p class="note">Recall tracks the share of required evidence recovered. All@5 requires every reference in the first five results. MRR@10 rewards finding a relevant result early. The report contains only aggregate public-data scores.</p>
+</section>
+<section id="readers" hidden>
+<div class="intro"><h1 tabindex="-1">Models &amp; judge</h1><p class="lead">Reader scores require the right answer and citations. The judge audit uses separate pairs of rule-based answers.</p></div>
+<div id="models"></div><div id="judges"></div><div id="nli"></div>
+</section>
+<section id="traces" hidden>
+<div class="intro"><h1 tabindex="-1">Episode traces</h1><p class="lead">Compare the evidence each method saw with the reference answer.</p></div>
+<div class="tools">
+<label>Method<select id="first"></select></label><label>Compare with<select id="second"></select></label>
+<label>Scenario<select id="scenario"></select></label><label>Outcome<select id="outcome">
+<option value="">All outcomes</option><option value="loss">First method failed</option><option value="diff">Results differ</option><option value="win">Only first passed</option><option value="miss">Only second passed</option>
+</select></label><label class="wide">Search<input id="search" type="search" placeholder="Question or ID"></label><button id="reset">Reset</button></div>
+<div class="flex summaryLine"><span class="small" id="count" role="status"></span><div class="pair"><button id="prev">← Previous</button><button id="next">Next →</button></div></div>
+<div id="case" aria-live="polite"></div>
+</section>
+</main>
+<footer><span>MemRoute · Evaluation report</span><span>All data stays in this file</span></footer>
+<script type="application/json" id="data">__MEMROUTE_DATA__</script>
+<script>
+"use strict";
+const data = JSON.parse(document.getElementById('data').textContent);
+const {cases,models,summary} = data;
+const cfg=summary.config||{}, scores=summary.overall||{}, split=summary.scenarios||{};
+const methods=Object.keys(scores), router=summary.router||{}, pair=summary.paired||{};
+const $=id=>document.getElementById(id);
+const el=(tag,text,cls)=>{
+  const n=document.createElement(tag);
+  if(text!=null)n.textContent=text;
+  if(cls)n.className=cls;
+  return n;
+};
+const finite=Number.isFinite;
+const dec=(v,n=1)=>finite(v)?v.toFixed(n):"—";
+const pct=v=>finite(v)?dec(v*100)+"%":"—";
+const pp=v=>finite(v)?(v>0?"+":"")+dec(v*100)+" pp":"—";
+const ms=v=>finite(v)?v.toLocaleString("en-US",{maximumSignificantDigits:3}):"—";
+const label=k=>String(k??"").replaceAll("_"," ").replace(/^./,s=>s.toUpperCase());
+const names = new Map(Object.entries({
+  none:"No memory",full:"Full context",bm25:"BM25",dense:"Dense",hybrid:"Hybrid RRF",
+  rerank:"Cross-encoder",bandit:"LinUCB",adaptive:"Adaptive",router:"Learned router",no_versions:"− Versioning",
+  no_weighting:"− Weighting",no_gate:"− Gate",top3:"Top 3",top5:"Top 5",cross3:"Rerank top 3",
+  locomo:"LoCoMo",longmemeval:"LongMemEval-S"
+}));
+const name=k=>names.get(k)||label(k);
+const first=methods.includes("router")?"router":methods[0];
+const base=pair.baseline||(methods.includes("hybrid")?"hybrid":"bm25");
+const second=methods.includes(base)?base:(methods[1]||first);
+const isCut=k=>k.startsWith("no_");
+function table(parent,headers,title) {
+  const div=el("div",null,"scroll"), t=el("table");
+  div.tabIndex=0;
+  div.setAttribute("role","region");
+  div.setAttribute("aria-label",title);
+  t.setAttribute("aria-label",title);
+  const head=t.createTHead().insertRow();
+  for(const col of headers)head.append(el("th",col));
+  div.append(t);parent.append(div);
+  return t.createTBody();
+}
+function line(body,values,cls){
+  const tr=body.insertRow();
+  if(cls)tr.className=cls;
+  values.forEach((value,i)=>{
+    const td=el(i?"td":"th");
+    if(value instanceof Node)td.append(value);
+    else td.textContent=value??"—";
+    tr.append(td);
+  });
+  return tr;
+}
+function bar(v){
+  const div=el("div"), track=el("span",null,"track"), fill=el("span",null,"fill");
+  fill.style.width=finite(v)?pct(v):"0%";
+  track.append(fill);div.append(track,el("strong",pct(v)));
+  return div;
+}
+// Compare two rates on the same 0–100% scale. The values remain visible without the graphic.
+function pairPlot(target,title,left,right,series){
+  if(!series.length||series.some(([,a,b])=>!finite(a)||!finite(b)))return;
+  const chart=el("div",null,"plot"),head=el("div",null,"plotLine plotHead");
+  head.append(el("strong",title),el("span",left,"from"),el("span",right,"to"),el("span","Change"));
+  chart.append(head);
+  for(const [key,a,b] of series){
+    const entry=el("div",null,"plotLine"),track=el("span",null,"rail");
+    const link=el("i",null,"connection"),start=el("i",null,"start"),end=el("i",null,"end");
+    start.style.left=pct(a);end.style.left=pct(b);
+    link.style.left=pct(Math.min(a,b));link.style.width=pct(Math.abs(a-b));
+    track.setAttribute("aria-hidden","true");
+    track.append(link,start,end);
+    entry.append(el("span",key),track,el("span",pct(a),"from"),el("span",pct(b),"to"),el("span",pp(b-a),"delta"));
+    chart.append(entry);
+  }
+  target.append(chart);
+}
+
+function stat(id,label,value,desc){
+  const cell=el("div",null,"metric");
+  cell.append(el("label",label),el("strong",value??"—"),el("small",desc));
+  $(id).append(cell);
+}
+function note(target,text){target.append(el("p",text,"note"))}
+const total=scores[first]?.n??cfg.test??cases.length;
+$("run").textContent=[total+" synthetic episodes",label(cfg.mode),"Rules reader","Seed "+(cfg.seed??"—")].join("  ·  ");
+$("budget").textContent=(cfg.tokenizer==="regex_proxy"?"Token counts are lexical estimates.":"Token counts use "+cfg.tokenizer+".")+" P95 measures warm-cache time and excludes token counting.";
+$("caveat").hidden=!summary.stress?.methods;
+const short={ambiguous:"Unclear",correction:"Correction",duplicate:"Duplicate",historical:"Historical",in_context:"In context",multi_fact:"Multi-fact",out_of_order:"Late edit",recall:"Recall",revoke:"Revoke",source_conflict:"Conflict",temporary:"Travel",unknown:"Unknown"};
+const groups=Object.keys(split).map(key=>[key,cases.filter(c=>c.scenario===key)]);
+const rowsByMethod=new Map();
+function selectMethod(key){
+ const score=scores[key];if(!score)return;
+ $("picker").value=key;
+ for(const [id,row] of rowsByMethod){
+    row.classList.toggle("hot",id===key);
+    row.querySelector("button").setAttribute("aria-pressed",id===key);
+ }
+ const other=key===second?first:second;
+ const submitted=cases.filter(c=>c.trials[key]),failed=submitted.filter(c=>!c.trials[key].success);
+ $("score").textContent=pct(score.task_success);
+ $("counts").textContent=(score.counts?.success??Math.round(score.n*score.task_success))+" of "+score.n+" passed";
+ $("misses").textContent=failed.length?"Inspect "+failed.length+(failed.length===1?" failure":" failures")+" →":"Inspect all episodes →";
+ $("misses").disabled=!submitted.length;
+ $("misses").onclick=()=>explore(key,methods.includes("full")&&key!=="full"?"full":other,"",null,true,failed.length?"loss":"");
+ const ref=scores[other];
+ $("insight").replaceChildren();
+ if(ref&&key!==other){
+   const delta=score.task_success-ref.task_success;
+   $("insight").append(el("b",pp(delta))," vs "+name(other));
+   if(key===first&&other===pair.baseline&&pair.interval){
+      $("insight").append("   ·   95% CI "+pair.interval.map(pp).join(" to "));
+   }
+ }
+ $("map").replaceChildren();
+ const losses=new Set(failed.map(c=>c.scenario));
+ const failureNote=failed.length?(losses.size===1?(failed.length===1?"One failure":"All "+failed.length+" failures")+" in "+label([...losses][0])+".":failed.length+" failed across "+losses.size+" scenarios."):"All episodes passed.";
+ const defaultHint=failureNote+" Select a square to open its trace.";
+ $("hint").textContent=defaultHint;
+ for(const [s,records] of groups){
+    const group=el("button",null,"group"),tiles=el("div",null,"tiles");
+    const groupCases=records.filter(c=>c.trials[key]);
+    const misses=groupCases.filter(c=>!c.trials[key].success);
+    const desc=label(s)+" · "+(groupCases.length-misses.length)+" of "+groupCases.length+" passed";
+    group.setAttribute("aria-label",desc+". Inspect episodes");
+    group.disabled=!groupCases.length;
+    for(const c of groupCases){
+       const tile=el("i",null,c.trials[key].success?"won":"lost");
+       tile.title=(c.trials[key].success?"Pass":"Fail")+" · "+c.question;
+       tile.dataset.id=c.id;
+       tile.onmouseenter=()=>$("hint").textContent=tile.title;
+       tile.onmouseleave=()=>group.onmouseenter();
+       tile.setAttribute("aria-hidden","true");tiles.append(tile);
+    }
+    group.append(tiles,el("span",short[s]||label(s)));
+    group.onfocus=group.onmouseenter=()=>$("hint").textContent=desc+". Open the first "+(misses.length?"failure":"episode")+" →";
+    group.onblur=group.onmouseleave=()=>$("hint").textContent=defaultHint;
+    group.onclick=e=>explore(key,other,s,e.target.dataset.id||misses[0]?.id);
+    $("map").append(group);
+ }
+}
+const columns=[
+ ["Method",null],["Task success","task_success"],["Facts","factual_accuracy"],["Recall","recall"],
+ ["Hallucination","hallucination_rate"],["Retrieval","retrieval_rate"],["Tokens","avg_tokens"],["P95 ms","p95_ms"],["Utility","utility"]
+];
+const lowerIsBetter=new Set(["hallucination_rate","avg_tokens","p95_ms"]);
+function standings(target,keys){
+ const main=target.id==="standings";
+ const body=table(target,columns.map(x=>x[0]),main?"Strategy metrics. Select a method for its scenario map.":"Adaptive ablations");
+ const headers=Array.from(body.closest("table").querySelectorAll("thead th"));
+ let order=-1,ascending=true;
+ const buttons=[];
+ function sortBy(index){
+   const field=columns[index][1];
+   ascending=order===index?!ascending:(!field||lowerIsBetter.has(field));order=index;
+   headers.forEach((th,i)=>{
+     th.setAttribute("aria-sort",i===index?(ascending?"ascending":"descending"):"none");
+     buttons[i].textContent=columns[i][0]+(i===index?(ascending?"  ↑":"  ↓"):"");
+   });
+   const sorted=[...keys].sort((a,b)=>{
+      const x=field?scores[a][field]:name(a),y=field?scores[b][field]:name(b);
+      if(x==null||y==null)return Number(x==null)-Number(y==null);
+      return (ascending?1:-1)*(field?x-y:x.localeCompare(y));
+   });
+   for(const key of sorted){
+     const row=rowsByMethod.get(key);row.classList.remove("cut");body.append(row);
+   }
+ }
+ if(main)headers.forEach((th,i)=>{
+   const btn=el("button",columns[i][0]);btn.title="Sort by "+columns[i][0];btn.onclick=()=>sortBy(i);
+   buttons.push(btn);th.replaceChildren(btn);
+ });
+ let cut=false;
+ for(const k of keys){
+   const v=scores[k];
+   const tag=main?el("button",name(k),"choose"):name(k);
+   const tr=line(body,[tag,bar(v.task_success),pct(v.factual_accuracy),pct(v.recall),pct(v.hallucination_rate),
+     pct(v.retrieval_rate),dec(v.avg_tokens),ms(v.p95_ms),dec(v.utility,3)],isCut(k)&&!cut?"cut":"");
+   if(main){
+     rowsByMethod.set(k,tr);
+     tag.title="View the episode map for "+name(k);
+     tag.onclick=()=>{selectMethod(k);$("performance").scrollIntoView({block:"nearest"})};
+   }
+   tr.cells[1].className="viz";if(isCut(k))cut=true;
+ }
+}
+const featured=["router","adaptive","bandit"].filter(k=>methods.includes(k));
+const order=[...featured,...methods.filter(k=>!featured.includes(k))];
+for(const method of order)$("picker").add(new Option(name(method),method));
+$("picker").onchange=()=>selectMethod($("picker").value);
+standings($("standings"),order);selectMethod(first);
+
+const axes=[["task_success","Task success"],["factual_accuracy","Fact accuracy"],["recall","Evidence recall"],
+  ["hallucination_rate","Hallucination rate"],["retrieval_rate","Retrieval rate"],["avg_tokens","Mean tokens"],["p95_ms","P95 latency (ms)"]];
+for(const [key,title] of axes)$("measure").add(new Option(title,key));
+function heatmap(){
+  const key=$("measure").value, elHeat=$("heat");
+  const lower=["hallucination_rate","avg_tokens","p95_ms"].includes(key);
+  const display=key==="avg_tokens"?v=>dec(v):key==="p95_ms"?ms:pct;
+  const upper=(display===pct)?1:Math.max(.00001,...Object.values(split).flatMap(s=>methods.map(m=>s[m]?.[key]||0)));
+  elHeat.replaceChildren();
+  const tableBody=table(elHeat,["Scenario",...methods.map(name)],"Scenario comparison");
+  for(const [scenario,items] of Object.entries(split)){
+    const buttons=methods.map(method=>{
+      const value=items[method]?.[key], b=el("button",display(value));
+      const t=finite(value)?value/upper:0;
+      const rgb=(lower?[176,62,38]:[49,79,185]).map(v=>Math.round(247+(v-247)*t));
+      b.style.backgroundColor="rgb("+rgb.join(",")+")";
+      const light=rgb.map(v=>v<11?v/3294.6:Math.pow((v/255+.055)/1.055,2.4));
+      b.style.color=light[0]*.2126+light[1]*.7152+light[2]*.0722>.179?"#000":"#fff";
+      b.title=label(scenario)+" · "+name(method)+" · "+(items[method]?.n??0)+" cases";
+      b.setAttribute("aria-label",b.title+" · "+b.textContent);
+      b.onclick=()=>explore(method,method===first?second:first,scenario);
+      b.disabled=!items[method]||!cases.length;
+      return b;
+    });
+    line(tableBody,[label(scenario),...buttons]);
+  }
+  $("scale").textContent="Darker shades indicate larger values. "+(lower?"Lower is better. ":"")+"A dash indicates no eligible observations.";
+}
+$("measure").onchange=heatmap;heatmap();
+for(const [key,text] of [["train","Training episodes"],["dev","Development episodes"],["test","Test episodes"]])
+  stat("policyStats",text,cfg[key],key==="train"?"Fit reward estimates":key==="dev"?"Validate action selection":"Evaluate unseen cases");
+stat("policyStats","Dev. action accuracy",pct(router.dev_accuracy),"Action label agreement");
+const actions=router.actions||{},labels=router.labels||{},bandit=router.bandit_actions||{};
+const keys=[...new Set([...Object.keys(actions),...Object.keys(labels),...Object.keys(bandit)])];
+if(router.selected_depth)note($("actions"),"Selected tree depth "+router.selected_depth+" · Development utility "+dec(router.dev_utility,3)+". The bar shows test actions chosen by the tree.");
+const totalActions=Object.values(actions).reduce((a,b)=>a+b,0);
+const colors=["#3459ca","#96a6c2","#be651f","#677eba","#6d5478"];
+if(keys.length){
+  const stacked=el("div",null,"bars");
+  $("actions").append(stacked);
+  const body=table($("actions"),["Action","Train targets","Tree count","Tree share","Tree success","Tree tokens","LinUCB count"],"Router decisions");
+  keys.forEach((k,i)=>{
+    const count=actions[k]||0, tint=colors[i%colors.length];
+    const share=totalActions?count/totalActions:null;
+    const title=el("span"),dot=el("span",null,"dot");
+    dot.style.backgroundColor=tint;title.append(dot,name(k));
+    if(count){
+      const piece=el("span");
+      piece.title=name(k)+" · "+pct(share);
+      piece.style.backgroundColor=tint;piece.style.flex=count;
+      stacked.append(piece);
+    }
+    const selected=cases.map(c=>c.trials.router).filter(t=>t?.action===k);
+    const average=f=>selected.length?selected.reduce((a,t)=>a+f(t),0)/selected.length:null;
+    line(body,[title,labels[k]||0,count,pct(share),pct(average(t=>+t.success)),dec(average(t=>t.tokens)),router.bandit_actions?(bandit[k]||0):"—"]);
+  });
+}else note($("actions"),"No action counts recorded.");
+standings($("ablations"),methods.filter(k=>k==="adaptive"||isCut(k)));
+for(const f of (router.features||[]))$("features").append(el("code",f));
+const cohorts=Object.entries(data.public).filter(([,study])=>study.methods?.bm25&&study.methods?.rerank);
+pairPlot($("datasets"),"Recall @5","BM25","Rerank",cohorts.map(([key,d])=>[name(key),d.methods.bm25.recall_at_5,d.methods.rerank.recall_at_5]));
+if(!Object.keys(data.public).length)note($("datasets"),"Public retrieval was not included in this run.");
+for(const [key,d] of Object.entries(data.public)){
+  const block=el("div",null,"block");
+  block.append(el("h2",name(key)));
+  note(block,d.n+" questions · "+dec(d.avg_candidates)+" candidate "+d.unit+"s on average"+
+    (d.bm25_shortlist?" · BM25 shortlist up to "+d.bm25_shortlist+" · shortlist recall "+pct(d.shortlist_recall):""));
+  const body=table(block,["Retriever","Recall@1","Recall@3","Recall@5","All@5","MRR@10"],name(key));
+  for(const [method,v] of Object.entries(d.methods)){
+    const tr=line(body,[name(method),pct(v.recall_at_1),pct(v.recall_at_3),bar(v.recall_at_5),pct(v.all_at_5),dec(v.mrr_at_10,3)]);
+    tr.cells[3].className="viz";
+  }
+  $("datasets").append(block);
+}
+if(models.length===2 && summary.matched?.models){
+  const [a,b]=models;
+  const matched=[a,b].every(m=>summary.matched.models[m.name]);
+  if(matched){
+    const series=Object.keys(a.methods).filter(k=>b.methods[k]&&a.methods[k].n===b.methods[k].n)
+      .map(k=>[name(k),a.methods[k].task_success,b.methods[k].task_success]);
+    const shortModel=m=>m.name.replace("Qwen3-","").replace("-4bit","");
+    pairPlot($("models"),"Task success",shortModel(a),shortModel(b),series);
+    note($("models"),"Qwen3 · "+summary.matched.models[a.name].n+" questions per method. The learned router here is the original tree. Revised results appear below.");
+  }
+}
+if(!models.length)note($("models"),"No language model runs were supplied. See Overview for the deterministic reader.");
+for(const model of models){
+  const section=el("div",null,"block");
+  section.append(el("h2",model.name));
+  const body=table(section,["Evidence policy","Questions","Task success","Facts","Invalid output","Mean tokens","P95 ms"],model.name);
+  for(const [method,v] of Object.entries(model.methods||{})){
+    const tr=line(body,[name(method),v.n,bar(v.task_success),pct(v.factual_accuracy),pct(v.invalid_rate),dec(v.avg_tokens),ms(v.p95_ms)]);
+    tr.cells[2].className="viz";
+  }
+  if (model.diagnostics?.methods) {
+    const box=el("details",null,"help");
+    box.append(el("summary","Failure breakdown"));
+    note(box,"Each failure takes the first applicable category. Missing evidence takes priority over format errors.");
+    const matrix=table(box,["Policy","Passed","Evidence absent","Invalid JSON or schema","Wrong answer","Wrong citation"],"Failure attribution");
+    for (const [k,result] of Object.entries(model.diagnostics.methods)) {
+      const c=result.counts;
+      line(matrix,[name(k),c.passed||0,c.evidence_unavailable||0,c.invalid_output||0,c.wrong_answer||0,c.wrong_citation||0]);
+    }
+    section.append(box);
+  }
+  $("models").append(section);
+}
+if (summary.matched && Object.keys(summary.matched.models).length) {
+  const study=summary.matched, section=el("div",null,"block");
+  section.append(el("h2","Revised policy"));
+  note(section,"The revised tree produced the same prompt as Adaptive on "+study.matching_prompt_counts.adaptive+" of "+study.n+" test questions. We reused archived Adaptive generations only for exact matches. The table above keeps the original tree.");
+  const body=table(section,["Reader","Matched prompts","Original passes","Revised passes (reused)","Changed outcomes by scenario"],"Matched inputs");
+  for(const [model,v] of Object.entries(study.models)){
+    const changes=Object.entries(v.outcome_changes_by_scenario).map(([s,n])=>label(s)+" × "+n).join(", ");
+    line(body,[model,v.identical_inputs+" / "+v.n,v.original_passed,v.reused_passed,changes||"None"]);
+  }
+  $("models").append(section);
+}
+const judges=models.filter(m=>m.judge?.n_pairs);
+if(judges.length){
+  const target=$("judges");
+  target.append(el("h2","Answer order and judge agreement"));
+  note(target,"Each pair is graded twice with the answers swapped. Agreement and Cohen’s κ compare stable verdicts with rule-based labels. No human agreement is inferred.");
+  const body=table(target,["Judge","Pairs","Valid","Stable","Coverage","Swap consistency","A among non-ties","Agreement","κ","Stable & correct"],"Paired judgments");
+  for(const model of judges){
+    const j=model.judge;
+    line(body,[model.name,j.n_pairs,j.valid_pairs,j.stable_pairs,pct(j.coverage),pct(j.swap_consistency),pct(j.first_position_rate),pct(j.reference_agreement),dec(j.cohen_kappa,3),pct(j.all_pairs_stable_correct_rate)]);
+  }
+  note(target,"Only swap-consistent pairs count toward agreement. The strict parser requires a bare label. A dash indicates an undefined estimate.");
+  const alternates=judges.filter(m=>m.first_line);
+  if (alternates.length){
+    target.append(el("h3","Sensitivity to the output format"));
+    note(target,"Post hoc replay of the same replies. A standalone label on the first nonempty line is accepted even if an explanation follows. No new model calls.");
+    const check=table(target,["Judge","Strict parse failures","Calls","Valid pairs","Stable pairs","Stable agreement","κ","Stable & correct / all pairs"],"First-line sensitivity");
+    for (const m of alternates){
+      const v=m.first_line;
+      line(check,[m.name,m.judge.parse_failures,v.n_calls,v.valid_pairs,v.stable_pairs,pct(v.reference_agreement),dec(v.cohen_kappa,3),pct(v.all_pairs_stable_correct_rate)]);
+    }
+  }
+}
+if (summary.public_route) {
+  const target=el("div",null,"block"), route=summary.public_route;
+  target.append(el("h2","Held-out conversations"));
+  note(target,"A separate policy trained on LoCoMo · "+route.n_folds+" folds · the same "+route.n+" questions, holding out one conversation per fold.");
+  const body=table(target,["Action","Mean turns","Recall","All evidence","Utility"],"Public routing");
+  const names={bm25_3:"BM25 top 3",hybrid_3:"Hybrid top 3",hybrid_5:"Hybrid top 5",rerank_5:"Rerank top 5",grouped_tree:"Learned tree"};
+  for(const [k,v] of Object.entries(route.methods))line(body,[names[k]??label(k),dec(v.turns,2),pct(v.recall),pct(v.all_evidence),dec(v.utility,4)]);
+  note(target,"Utility penalizes retrieved turns and compute using fixed proxy costs. Hybrid top 5 had the highest mean utility on this sample.");
+  $("datasets").append(target);
+}
+if (summary.adapters) {
+  const target=$("adapters");
+  target.className="block";
+  target.append(el("h2","Additional input checks"));
+  note(target,"MemoryAgentBench · "+summary.adapters.memoryagentbench.prompts_checked+" questions. Multi-Session Chat · "+summary.adapters.msc.prompts_checked+" next-turn prompts. These checks verify data loading and sample retrieval only.");
+}
+if (summary.timing) {
+  const target=$("timing"), t=summary.timing;
+  target.className="block";
+  target.append(el("h2","Encoder cache latency"));
+  note(target,"Median wall time across "+t.n+" matched synthetic questions. Both runs start with models loaded. The second repeats each query with its embeddings and pair scores cached.");
+  const body=table(target,["Method","Empty cache (ms)","Primed cache (ms)"],"Cache effects");
+  for (const [k,m] of Object.entries(t.median_ms)) line(body,[name(k),ms(m.uncached),ms(m.cached)]);
+}
+if (summary.stress?.methods) {
+  const section=$("stress");
+  section.className="block";
+  section.append(el("h2","Removing unrelated records"));
+  note(section,"Up to two irrelevant records were removed per history. The correct answers and their supporting records stayed unchanged. Seed "+summary.stress.seed+".");
+  const study=summary.stress.methods;
+  pairPlot(section,"Task success","Before","After",Object.entries(study).map(([k,v])=>[k==="original"?"Original tree":"Revised tree",v.before.success,v.after.success]));
+  const body=table(section,["Tree policy","Paired cases","Passes before","Passes after","Action changes","Lost passes","Mean tokens after"],"Stress test");
+  for (const [key,s] of Object.entries(summary.stress.methods)) {
+    line(body,[key==="original"?"Original tree":"Revised tree",s.n,s.before.passed,s.after.passed,s.flips,s.losses,dec(s.after.tokens)]);
+  }
+  note(section,"The original tree learned to skip retrieval when a project had few mentions. Retraining without archive counts removed that shortcut. The main experiment keeps the original tree.");
+}
+if (summary.nli) {
+  const section=$("nli"), v=summary.nli;
+  section.className="block";
+  section.append(el("h2","Conflict detection"));
+  note(section,v.model+" · "+v.n+" authored sentence pairs · "+pct(v.accuracy)+" accuracy · "+pct(v.macro_f1)+" macro-F1.");
+  const body=table(section,["Relation","Examples","Precision","Recall","F1"],"Natural language inference");
+  for(const [key,s] of Object.entries(v.per_label))line(body,[label(key),s.n,pct(s.precision),pct(s.recall),pct(s.f1)]);
+  note(section,"The model flagged temporary travel as conflicting with residence. Its output is advisory. It cannot overwrite a memory.");
+}
+function page(focusTitle=false){
+  const sections=[...document.querySelectorAll("main > section")];
+  const active=sections.find(s=>"#"+s.id===location.hash)||sections[0];
+  for(const s of sections)s.hidden=s!==active;
+  for(const a of document.querySelectorAll('nav a[href^="#"]')){
+    if(a.hash==="#"+active.id)a.setAttribute("aria-current","page");
+    else a.removeAttribute("aria-current");
+  }
+  if(focusTitle)active.querySelector("h1").focus({preventScroll:true});
+  window.scrollTo(0,0);
+}
+window.addEventListener("hashchange",()=>page(true));
+// Native fragment scrolling may otherwise move the navigation above the viewport on load.
+window.addEventListener("load",()=>requestAnimationFrame(()=>window.scrollTo(0,0)));
+for(const id of ["first","second"])for(const method of methods)$(id).add(new Option(name(method),method));
+$("scenario").add(new Option("All scenarios",""));
+for(const key of Object.keys(split))$("scenario").add(new Option(label(key),key));
+let matching=[], index=0;
+function explore(a,b,scenario="",id=null,go=true,outcome=""){
+  $("first").value=a;$("second").value=b;
+  $("scenario").value=scenario;$("outcome").value=outcome;$("search").value="";
+  refresh(id);
+  if(go){if(location.hash==="#traces")page(true);else location.hash="traces";}
+}
+function refresh(id=null){
+  const s=$("scenario").value,q=$("search").value.toLowerCase().trim();
+  matching=cases.filter(c=>{
+    if(s&&c.scenario!==s)return false;
+    if(q&&!(c.id+" "+c.question).toLowerCase().includes(q))return false;
+    const a=c.trials[$("first").value],b=c.trials[$("second").value];
+    if(!a||!b)return false;
+    return ({"":true,loss:!a.success,diff:a.success!==b.success,win:a.success&&!b.success,miss:!a.success&&b.success})[$("outcome").value];
+  });
+  index=Math.max(0,matching.findIndex(c=>c.id===id));
+  trace();
+}
+function answer(v){return v?(v.answer??"∅")+"  ·  "+(v.evidence?.join(", ")||"No citation"):"Missing output"}
+function trace(){
+  const c=matching[index],view=$("case");
+  view.replaceChildren();
+  $("prev").disabled=index===0;$("next").disabled=index+1>=matching.length;
+  $("count").textContent=(c?index+1:0)+" / "+matching.length+" episodes";
+  if(!c){note(view,"No matching episodes. Try resetting the filters.");return}
+  const block=el("div",null,"ribbon");
+  block.append(el("span",label(c.scenario)+" · "+c.id,"eyebrow"),el("h2",c.question),el("p","Reference · "+answer(c.gold)));
+  for(const id of c.gold.evidence||[]){
+    if(!Object.hasOwn(c.texts,id)||Object.hasOwn(c.texts,id+"*"))continue;
+    const src=el("p",null,"sourceText");
+    src.append(el("code",id),c.texts[id]);block.append(src);
+  }
+  const cols=el("div",null,"compare");
+  view.append(block,cols);
+  for(const key of [$("first").value,$("second").value]){
+    const t=c.trials[key],col=el("div",null,"column"),top=el("div",null,"flex");
+    top.append(el("h3",name(key)),el("span",t.success?"Pass":label(t.error)||"Fail",t.success?"chip":"chip bad"));
+    col.append(top,el("strong",answer(t.prediction)));
+    note(col,[name(t.action),t.tokens+" tokens",ms(t.latency_ms)+" ms"].join(" · "));
+    const absent=(c.gold.evidence||[]).filter(id=>!t.ids.some(([rid])=>rid===id));
+    if(absent.length)col.append(el("p","Missing required evidence · "+absent.join(", "),"missing"));
+    col.append(el("p","Visible records · "+t.ids.length,"eyebrow"));
+    for(const [rid,slot] of t.ids){
+      const record=el("div",null,"record"),head=el("div",null,"pair");
+      head.append(el("code",rid));
+      if(t.prediction?.evidence?.includes(rid))head.append(el("span","Cited","citation"));
+      if(c.gold.evidence?.includes(rid))head.append(el("span","Reference evidence","chip"));
+      record.append(head,el("p",c.texts[slot]));
+      col.append(record);
+    }
+    cols.append(col);
+  }
+}
+for(const k of ["first","second","scenario","outcome"])$(k).onchange=()=>refresh(matching[index]?.id);
+$("search").oninput=()=>refresh();
+$("prev").onclick=()=>{if(index>0){index--;trace()}};
+$("next").onclick=()=>{if(index+1<matching.length){index++;trace()}};
+$("reset").onclick=()=>explore(first,second);
+explore(first,second,"",null,false);page();
+</script></body></html>
