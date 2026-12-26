@@ -1,0 +1,121 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.000 line:3% align:center
+MemRoute 2.0 replays one campaign.
+The merchant has spent $2,660.
+
+00:00:04.000 --> 00:00:08.000 line:3% align:center
+Two dates give different budgets.
+The difference is $1,300.
+
+00:00:08.000 --> 00:00:12.000 line:3% align:center
+On day 15 the owner cuts
+the campaign cap to $3,100.
+
+00:00:12.000 --> 00:00:16.000 line:3% align:center
+Day 29 brings an older $4,400 cap.
+It took effect on day 14.
+
+00:00:16.000 --> 00:00:20.000 line:3% align:center
+Using arrival time, the agent
+allocates another $1,740.
+
+00:00:20.000 --> 00:00:24.000 line:3% align:center
+That exceeds the current cap by $1,300.
+The simulator flags an overspend.
+
+00:00:24.000 --> 00:00:28.000 line:3% align:center
+The adaptive policy sees the $3,100 cap.
+The US market starts tomorrow.
+
+00:00:28.000 --> 00:00:32.000 line:3% align:center
+A second lookup finds Southeast Asia.
+Its day 5 update supersedes day 3.
+
+00:00:32.000 --> 00:00:36.000 line:3% align:center
+The agent verifies stock and permission.
+It allocates $440 in Southeast Asia.
+
+00:00:36.000 --> 00:00:40.000 line:3% align:center
+The saved budget, market and status
+match the expected outcome.
+
+00:00:40.000 --> 00:00:44.000 line:3% align:center
+Of 12,000 edited simulations,
+11,193 pass with adaptive lookup.
+
+00:00:44.000 --> 00:00:48.000 line:3% align:center
+Arrival order passes 7,757.
+Full history passes all 12,000.
+
+00:00:48.000 --> 00:00:52.000 line:3% align:center
+All 807 adaptive misses involve clutter.
+Guest records hide the owner’s cap.
+
+00:00:52.000 --> 00:00:56.000 line:3% align:center
+Spending already exceeds $2,900.
+The agent asks instead of blocking.
+
+00:00:56.000 --> 00:01:00.000 line:3% align:center
+Filter by owner and effective date
+before selecting one record per field.
+
+00:01:00.000 --> 00:01:04.000 line:3% align:center
+All 12,000 pass with four rows returned.
+This excludes the cost of scanning.
+
+00:01:04.000 --> 00:01:08.000 line:3% align:center
+LoCoMo provides 1,527 eligible questions
+across ten public dialogues.
+
+00:01:08.000 --> 00:01:12.000 line:3% align:center
+Each question has supporting turns.
+Resampling keeps dialogues together.
+
+00:01:12.000 --> 00:01:16.000 line:3% align:center
+What fraction of the evidence appears
+in the first five results?
+
+00:01:16.000 --> 00:01:20.000 line:3% align:center
+Reranking recovers 53.01% on average.
+Answer quality is a separate test.
+
+00:01:20.000 --> 00:01:24.000 line:3% align:center
+Stop early if BM25 leads and confidence
+in complete evidence reaches 70%.
+
+00:01:24.000 --> 00:01:28.000 line:3% align:center
+Otherwise, compute neural scores
+and choose the second retrieval step.
+
+00:01:28.000 --> 00:01:32.000 line:3% align:center
+With the labels revealed, pick the best
+of six actions for each question.
+
+00:01:32.000 --> 00:01:36.000 line:3% align:center
+Mean recall reaches 62.82%.
+All actions miss on 445 questions.
+
+00:01:36.000 --> 00:01:40.000 line:3% align:center
+On a synthetic test, LoRA raises correct
+decisions from 52 to 102 out of 192.
+
+00:01:40.000 --> 00:01:44.000 line:3% align:center
+The model gets all 48 clarifications
+right but misses every direct answer.
+
+00:01:44.000 --> 00:01:48.000 line:3% align:center
+In Python, import replay from v2.merchant.
+Run replay(43, "adaptive", "late").
+
+00:01:48.000 --> 00:01:52.000 line:3% align:center
+The simulation passes. Change the policy
+to "arrival" to inspect the overspend.
+
+00:01:52.000 --> 00:01:56.000 line:3% align:center
+Explore the campaign in docs/index.html.
+Find archived results in results/v2/.
+
+00:01:56.000 --> 00:02:00.000 line:3% align:center
+Read the report in docs/v2-report.pdf.
+github.com/HZHANG086/MemRoute

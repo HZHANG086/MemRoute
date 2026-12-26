@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f9f9f6">
+<meta name="description" content="Replay a simulated merchant agent’s decisions and explore evidence retrieval on LoCoMo and LongMemEval-S. A reproducible experiment in AI agent memory.">
+<title>MemRoute 2.0 · Agent memory experiments</title>
+<link rel="icon" href="mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="v2-demo.css">
+<script defer src="v2-demo.data.js"></script>
+<script defer src="v2-demo.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to experiments</a>
+<header>
+  <div class="wrap mast">
+    <a href="#main" class="brand"><img src="mark.svg" width="28" height="28" alt="">MemRoute <span>2.0</span></a>
+    <nav aria-label="Experiments"><a href="#replay">Agent replay</a><a href="#retrieval">Leaderboard</a></nav>
+    <div class="sources">
+      <a href="memroute-demo.mp4" aria-label="Video · 2 minute walkthrough">Video <span class="file">2 min</span></a>
+      <a href="v2-report.pdf">Report <span class="file">PDF</span></a>
+      <a href="https://github.com/HZHANG086/MemRoute">GitHub <span aria-hidden="true">↗</span></a>
+    </div>
+  </div>
+</header>
+<main id="main" class="wrap">
+  <div class="intro">
+    <div>
+      <h1>Which memory should <br>an agent <em>trust?</em></h1>
+      <p>Replay a merchant’s changing instructions and follow the agent’s decisions. Then compare how well six retrieval strategies recover evidence from conversations.</p>
+    </div>
+    <svg class="diagram" aria-hidden="true" viewBox="0 0 450 174" fill="none">
+      <defs>
+        <pattern id="grid" patternUnits="userSpaceOnUse" width="12" height="12"><circle cx="6" cy="6" r=".8" fill="#cfd2d9"/></pattern>
+        <g id="dot"><circle r="5" fill="#f9f9f6" stroke="currentColor" stroke-width="2.5"/></g>
+      </defs>
+      <rect y="7" width="450" height="151" fill="url(#grid)"/>
+      <g stroke="#b4bac4" stroke-width="2.4" stroke-linecap="round">
+        <path d="M16 54H88C129 54 114 102 156 102H208C249 102 234 54 275 54H348"/>
+        <path d="M16 102H54C88 102 86 138 120 138H214C247 138 245 102 282 102H420"/>
+        <path d="M76 54H195C230 54 235 18 267 18H302"/>
+      </g>
+      <g color="#969eae">
+        <use href="#dot" x="16" y="54"/><use href="#dot" x="76" y="54"/>
+        <use href="#dot" x="174" y="54"/><use href="#dot" x="302" y="18"/>
+        <use href="#dot" x="348" y="54"/><use href="#dot" x="174" y="138"/>
+      </g>
+      <g color="#3454cb">
+        <path stroke="currentColor" stroke-width="3.6" stroke-linecap="round" d="M16 138H42C89 138 72 102 117 102H205C249 102 234 54 275 54H294C340 54 326 102 368 102H421"/>
+        <use href="#dot" x="16" y="138"/><use href="#dot" x="115" y="102"/>
+        <use href="#dot" x="205" y="102"/><use href="#dot" x="292" y="54"/>
+        <circle cx="421" cy="102" r="10" stroke="currentColor" stroke-width="1.2" fill="#f9f9f6"/>
+        <circle cx="421" cy="102" r="5.5" fill="currentColor"/>
+      </g>
+      <g fill="#3454cb" font-size="12" font-weight="500">
+        <text x="8" y="169">History</text><text x="145" y="91">Retrieve</text>
+        <text x="265" y="41">Verify</text><text x="408" y="128">Act</text>
+      </g>
+    </svg>
+  </div>
+  <noscript><p>Enable JavaScript to explore the recorded traces and sort results. See the <a href="v2-report.pdf">technical report</a> for both experiments.</p></noscript>
+  <section id="replay" aria-labelledby="replay-heading">
+    <div class="section-bar">
+      <h2 id="replay-heading"><span class="number">01</span> Merchant replay</h2>
+      <span class="note">Recorded simulation · 30 days</span>
+    </div>
+    <div id="lab" hidden>
+      <div class="controls">
+        <label for="case">Scenario</label>
+        <select id="case"></select>
+        <span class="spacer"></span>
+        <label for="policy">Agent policy</label>
+        <select id="policy"></select>
+      </div>
+      <div id="replay-view"></div>
+    </div>
+    <p class="fineprint">The replay uses a recorded example. Totals show the selected policy across the scenario’s test cases. A pass requires both the correct action and final state. No real accounts are connected. <a href="https://github.com/HZHANG086/MemRoute/blob/main/docs/v2-merchant.md">Simulation protocol ↗</a></p>
+  </section>
+  <section id="retrieval" aria-labelledby="retrieval-heading">
+    <div class="section-bar">
+      <h2 id="retrieval-heading"><span class="number">02</span> Evidence retrieval</h2>
+      <div class="switch" role="group" aria-label="Evaluation dataset">
+        <button type="button" data-set="locomo" aria-pressed="true">LoCoMo</button>
+        <button type="button" data-set="longmemeval" aria-pressed="false">LongMemEval-S</button>
+      </div>
+    </div>
+    <p class="scope" id="scope"></p>
+    <div class="board" role="region" tabindex="0" aria-label="Sortable leaderboard. Scroll horizontally to see more metrics.">
+      <table>
+        <caption class="sr" id="caption">Public evidence retrieval</caption>
+        <thead><tr>
+          <th scope="col"><button data-key="name">Method</button></th>
+          <th scope="col" aria-sort="descending"><button data-key="recall">Recall</button></th>
+          <th scope="col"><button data-key="all_evidence">All evidence</button></th>
+          <th scope="col"><button data-key="ndcg">nDCG</button></th>
+          <th scope="col"><button data-key="rr">MRR</button></th>
+          <th scope="col"><button data-key="tokens">Tokens</button></th>
+        </tr></thead>
+        <tbody id="ranking"></tbody>
+      </table>
+    </div>
+    <p id="contrast"></p>
+    <p class="fineprint">Each method returns three or five turns. Scores use that cutoff and measure retrieval only. A higher rank in this table does not establish a statistically significant gain. <a href="https://github.com/HZHANG086/MemRoute/blob/main/docs/v2-public.md">Sampling and uncertainty ↗</a></p>
+    <details class="guide">
+      <summary>How to read the leaderboard</summary>
+      <p>Each question has equal weight. <strong>Recall</strong> measures the fraction of annotated evidence turns recovered. <strong>All evidence</strong> counts questions where every required turn was returned. <strong>nDCG</strong> rewards relevant turns higher in the list. <strong>MRR</strong> uses the reciprocal rank of the first relevant turn. Both ranking scores range from zero to one. <strong>Tokens</strong> is the mean length of retrieved turns using cl100k_base, excluding the question and any model response.</p>
+      <p>BM25 ranks by word overlap. Dense uses embedding similarity. Hybrid combines the two rankings by reciprocal rank fusion. Rerank applies a cross-encoder to the first ten hybrid results. On LongMemEval-S, a query-matched window supplies the neural scores. The sparse ranker and token counts use complete turns. The public retrieval study and the simulated merchant task use different data and scoring rules.</p>
+    </details>
+  </section>
+  <p id="announce" role="status" class="sr"></p>
+</main>
+<footer class="wrap">
+  <span>MemRoute 2.0</span>
+  <a href="v2-report.pdf">Technical report</a>
+  <a href="https://github.com/HZHANG086/MemRoute/blob/main/docs/v2-zh.md" lang="zh-CN">中文指南</a>
+  <a href="https://github.com/HZHANG086/MemRoute">Source code ↗</a>
+</footer>
+</body>
+</html>
