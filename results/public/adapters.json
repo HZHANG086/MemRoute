@@ -1,0 +1,24 @@
+{
+  "scope": "Adapter input alignment and BM25 candidate-list smoke checks only",
+  "evidence_metrics": null,
+  "memoryagentbench": {
+    "source_rows": 8,
+    "prompts_checked": 800,
+    "history_unit": "120-word chunks",
+    "min_history_items": 37,
+    "max_history_items": 1527,
+    "bm25_candidate_list_checks": 8,
+    "split": "Conflict_Resolution (all rows)",
+    "input_sha256": "24d5c3f09ce0ce15625cb9f8a98f44f0d864ca6c94d7b4ad04eb697ca3a5ff45"
+  },
+  "msc": {
+    "source_rows": 12,
+    "prompts_checked": 72,
+    "history_unit": "dialogue turns",
+    "min_history_items": 44,
+    "max_history_items": 62,
+    "bm25_candidate_list_checks": 12,
+    "split": "session_5/test (first 12 dialogues)",
+    "input_sha256": "e640e37cf4317cd09fc02a4cd57ef130a185f23635f4003b0cee341ffcb45e60"
+  }
+}
