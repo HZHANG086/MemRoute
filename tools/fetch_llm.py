@@ -1,4 +1,4 @@
-"""Fetch only Qwen tokenizer/config data and SafeTensors, pinned to a model revision."""
+"""Fetch tokenizer/config data and SafeTensors, pinned to a model revision."""
 
 import argparse
 import concurrent.futures
@@ -97,11 +97,18 @@ def fetch(name):
         if valid(final):
             return
         if info["size"] > 100_000_000:
-            ranged(f"https://huggingface.co/{repo}/resolve/main/{file}", info["size"], tmp)
-            if not valid(tmp):
-                raise ValueError(f"{file} differs from pinned revision")
-            tmp.replace(final)
-            return
+            for rev in (commit, "main"):
+                # Never resume chunks from a different revision.
+                part = tmp.with_name(tmp.name + "-" + rev + ".download")
+                try:
+                    ranged(f"https://huggingface.co/{repo}/resolve/{rev}/{file}", info["size"], part)
+                except ValueError:
+                    continue
+                if valid(part):
+                    part.replace(final)
+                    return
+                part.unlink()
+            raise ValueError(f"Unable to validate {file} at {commit}")
         for rev in [commit, "main"]:
             try:
                 subprocess.run(
