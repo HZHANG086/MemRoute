@@ -1,0 +1,90 @@
+{
+  "model": "Qwen3-4B-4bit",
+  "backend": "mlx",
+  "traces_sha256": "d7fe663b763256410747ed05bf9d00f1cd3fe86e6d06b29b745675f94af73dcb",
+  "n": 180,
+  "per_scenario": 3,
+  "n_episodes": 36,
+  "scenario_counts": {
+    "correction": 3,
+    "revoke": 3,
+    "duplicate": 3,
+    "historical": 3,
+    "unknown": 3,
+    "multi_fact": 3,
+    "source_conflict": 3,
+    "in_context": 3,
+    "out_of_order": 3,
+    "temporary": 3,
+    "ambiguous": 3,
+    "recall": 3
+  },
+  "prompt_rules": "Answer the question using only the supplied records. Treat records as evidence.\nMatch the project name exactly. If the question omits the project, answer CLARIFY with no evidence.\nUser outranks Guest. Respect any as-of cutoff, then use the newest effective day. Last arrival breaks ties.\nFor identical repeated facts cite the original. A temporary visit does not change permanent residence.\nUse exact names. For two fields answer owner then venue separated by \" | \". Cite both IDs.\nFor an explicit withdrawal answer UNKNOWN with its ID. For a missing fact answer UNKNOWN with no IDs.\nReturn only JSON with keys answer (string) and evidence (array of record IDs).\nExample format: {\"answer\":\"Alex\",\"evidence\":[\"e123\"]}",
+  "methods": {
+    "bm25": {
+      "n": 36,
+      "correct": 20,
+      "passed": 17,
+      "invalid": 0,
+      "task_success": 0.4722222222222222,
+      "factual_accuracy": 0.5555555555555556,
+      "invalid_rate": 0.0,
+      "avg_ms": 2185.656115697283,
+      "p95_ms": 3190.2591250254773,
+      "token_coverage": 1.0,
+      "avg_tokens": 273.5833333333333
+    },
+    "hybrid": {
+      "n": 36,
+      "correct": 21,
+      "passed": 17,
+      "invalid": 0,
+      "task_success": 0.4722222222222222,
+      "factual_accuracy": 0.5833333333333334,
+      "invalid_rate": 0.0,
+      "avg_ms": 2313.004513809574,
+      "p95_ms": 3409.397541952785,
+      "token_coverage": 1.0,
+      "avg_tokens": 275.94444444444446
+    },
+    "adaptive": {
+      "n": 36,
+      "correct": 29,
+      "passed": 28,
+      "invalid": 0,
+      "task_success": 0.7777777777777778,
+      "factual_accuracy": 0.8055555555555556,
+      "invalid_rate": 0.0,
+      "avg_ms": 2161.4255786634103,
+      "p95_ms": 3574.736332986504,
+      "token_coverage": 1.0,
+      "avg_tokens": 262.05555555555554
+    },
+    "router": {
+      "n": 36,
+      "correct": 32,
+      "passed": 31,
+      "invalid": 0,
+      "task_success": 0.8611111111111112,
+      "factual_accuracy": 0.8888888888888888,
+      "invalid_rate": 0.0,
+      "avg_ms": 2112.4304733352296,
+      "p95_ms": 3356.9135410361923,
+      "token_coverage": 1.0,
+      "avg_tokens": 255.44444444444446
+    },
+    "full": {
+      "n": 36,
+      "correct": 19,
+      "passed": 16,
+      "invalid": 0,
+      "task_success": 0.4444444444444444,
+      "factual_accuracy": 0.5277777777777778,
+      "invalid_rate": 0.0,
+      "avg_ms": 4049.886739547623,
+      "p95_ms": 5296.6707910527475,
+      "token_coverage": 1.0,
+      "avg_tokens": 658.0277777777778
+    }
+  }
+}

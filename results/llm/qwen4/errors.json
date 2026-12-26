@@ -1,0 +1,78 @@
+{
+  "methods": {
+    "bm25": {
+      "n": 36,
+      "counts": {
+        "passed": 17,
+        "evidence_unavailable": 7,
+        "wrong_citation": 3,
+        "wrong_answer": 9
+      },
+      "sufficient": 29,
+      "success_if_sufficient": 0.5862068965517241
+    },
+    "hybrid": {
+      "n": 36,
+      "counts": {
+        "passed": 17,
+        "evidence_unavailable": 3,
+        "wrong_citation": 4,
+        "wrong_answer": 12
+      },
+      "sufficient": 33,
+      "success_if_sufficient": 0.5151515151515151
+    },
+    "adaptive": {
+      "n": 36,
+      "counts": {
+        "passed": 28,
+        "evidence_unavailable": 2,
+        "wrong_answer": 6
+      },
+      "sufficient": 34,
+      "success_if_sufficient": 0.8235294117647058
+    },
+    "router": {
+      "n": 36,
+      "counts": {
+        "passed": 31,
+        "evidence_unavailable": 2,
+        "wrong_answer": 3
+      },
+      "sufficient": 34,
+      "success_if_sufficient": 0.9117647058823529
+    },
+    "full": {
+      "n": 36,
+      "counts": {
+        "passed": 16,
+        "wrong_answer": 17,
+        "wrong_citation": 3
+      },
+      "sufficient": 36,
+      "success_if_sufficient": 0.4444444444444444
+    }
+  },
+  "router_vs": {
+    "bm25": {
+      "wins": 14,
+      "losses": 0,
+      "ties": 22
+    },
+    "hybrid": {
+      "wins": 15,
+      "losses": 1,
+      "ties": 20
+    },
+    "adaptive": {
+      "wins": 3,
+      "losses": 0,
+      "ties": 33
+    },
+    "full": {
+      "wins": 15,
+      "losses": 0,
+      "ties": 21
+    }
+  }
+}
