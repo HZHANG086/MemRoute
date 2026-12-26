@@ -1,0 +1,7 @@
+# Reference platform Python 3.12. Keep local MLX inference in a separate environment.
+numpy==1.26.4
+scikit-learn==1.6.1
+onnxruntime==1.20.1
+tokenizers==0.21.4
+faiss-cpu==1.9.0.post1
+tiktoken==0.11.0
