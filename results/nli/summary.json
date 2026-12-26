@@ -1,0 +1,216 @@
+{
+  "model": "Xenova/mobilebert-uncased-mnli",
+  "revision": "8b0ea66ab7b190bba77418ba03b67d69cfc9a1ee",
+  "groups": 12,
+  "authority": "advisory_only",
+  "n": 36,
+  "accuracy": 0.8611111111111112,
+  "macro_f1": 0.8548094373865699,
+  "per_label": {
+    "entailment": {
+      "n": 12,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "neutral": {
+      "n": 12,
+      "precision": 1.0,
+      "recall": 0.5833333333333334,
+      "f1": 0.7368421052631579
+    },
+    "contradiction": {
+      "n": 12,
+      "precision": 0.7058823529411765,
+      "recall": 1.0,
+      "f1": 0.8275862068965517
+    }
+  },
+  "confusion": {
+    "entailment": {
+      "entailment": 12,
+      "neutral": 0,
+      "contradiction": 0
+    },
+    "neutral": {
+      "entailment": 0,
+      "neutral": 7,
+      "contradiction": 5
+    },
+    "contradiction": {
+      "entailment": 0,
+      "neutral": 0,
+      "contradiction": 12
+    }
+  },
+  "topics": {
+    "authority": {
+      "n": 9,
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_label": {
+        "entailment": {
+          "n": 3,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "neutral": {
+          "n": 3,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "contradiction": {
+          "n": 3,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        }
+      },
+      "confusion": {
+        "entailment": {
+          "entailment": 3,
+          "neutral": 0,
+          "contradiction": 0
+        },
+        "neutral": {
+          "entailment": 0,
+          "neutral": 3,
+          "contradiction": 0
+        },
+        "contradiction": {
+          "entailment": 0,
+          "neutral": 0,
+          "contradiction": 3
+        }
+      }
+    },
+    "revision": {
+      "n": 9,
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_label": {
+        "entailment": {
+          "n": 3,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "neutral": {
+          "n": 3,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "contradiction": {
+          "n": 3,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        }
+      },
+      "confusion": {
+        "entailment": {
+          "entailment": 3,
+          "neutral": 0,
+          "contradiction": 0
+        },
+        "neutral": {
+          "entailment": 0,
+          "neutral": 3,
+          "contradiction": 0
+        },
+        "contradiction": {
+          "entailment": 0,
+          "neutral": 0,
+          "contradiction": 3
+        }
+      }
+    },
+    "travel": {
+      "n": 9,
+      "accuracy": 0.6666666666666666,
+      "macro_f1": 0.5555555555555555,
+      "per_label": {
+        "entailment": {
+          "n": 3,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "neutral": {
+          "n": 3,
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "contradiction": {
+          "n": 3,
+          "precision": 0.5,
+          "recall": 1.0,
+          "f1": 0.6666666666666666
+        }
+      },
+      "confusion": {
+        "entailment": {
+          "entailment": 3,
+          "neutral": 0,
+          "contradiction": 0
+        },
+        "neutral": {
+          "entailment": 0,
+          "neutral": 0,
+          "contradiction": 3
+        },
+        "contradiction": {
+          "entailment": 0,
+          "neutral": 0,
+          "contradiction": 3
+        }
+      }
+    },
+    "withdrawal": {
+      "n": 9,
+      "accuracy": 0.7777777777777778,
+      "macro_f1": 0.75,
+      "per_label": {
+        "entailment": {
+          "n": 3,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "neutral": {
+          "n": 3,
+          "precision": 1.0,
+          "recall": 0.3333333333333333,
+          "f1": 0.5
+        },
+        "contradiction": {
+          "n": 3,
+          "precision": 0.6,
+          "recall": 1.0,
+          "f1": 0.75
+        }
+      },
+      "confusion": {
+        "entailment": {
+          "entailment": 3,
+          "neutral": 0,
+          "contradiction": 0
+        },
+        "neutral": {
+          "entailment": 0,
+          "neutral": 1,
+          "contradiction": 2
+        },
+        "contradiction": {
+          "entailment": 0,
+          "neutral": 0,
+          "contradiction": 3
+        }
+      }
+    }
+  }
+}
