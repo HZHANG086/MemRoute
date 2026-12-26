@@ -1,0 +1,13 @@
+**
+!Dockerfile
+!requirements-serve.txt
+!memroute/
+memroute/**
+!memroute/__init__.py
+!memroute/search.py
+!v2/
+v2/**
+!v2/__init__.py
+!v2/merchant.py
+!v2/serve.py
+!v2/serve_store.py

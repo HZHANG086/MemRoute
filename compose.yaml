@@ -1,0 +1,45 @@
+# Local development. Only the FastAPI port is published, on IPv4 loopback.
+services:
+  api:
+    build: .
+    ports:
+      - "127.0.0.1:8877:8877"
+    environment:
+      MR_STORE: postgres
+      PGHOST: db
+      PGDATABASE: memroute
+      PGUSER: memroute
+      PGPASSWORD: "${MR_PG_PASSWORD:?Set a local MR_PG_PASSWORD}"
+      MR_REDIS_URL: redis://cache:6379/0
+      MR_TRACE: "${MR_TRACE:-0}"
+    depends_on:
+      db:
+        condition: service_healthy
+      cache:
+        condition: service_healthy
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: memroute
+      POSTGRES_PASSWORD: "${MR_PG_PASSWORD:?Set a local MR_PG_PASSWORD}"
+      POSTGRES_DB: memroute
+    volumes:
+      - archive:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "memroute", "-d", "memroute"]
+      interval: 3s
+      timeout: 3s
+      retries: 15
+  cache:
+    image: redis:7-alpine
+    command: ["redis-server", "--save", "", "--appendonly", "no", "--maxmemory", "64mb", "--maxmemory-policy", "allkeys-lru"]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 3s
+      timeout: 3s
+      retries: 10
+volumes:
+  archive:
