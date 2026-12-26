@@ -1,0 +1,52 @@
+{
+  "n_generated": 120,
+  "seed": 91,
+  "methods": {
+    "original": {
+      "n": 110,
+      "before": {
+        "success": 0.9454545454545454,
+        "passed": 104,
+        "tokens": 236.84545454545454,
+        "actions": {
+          "top3": 90,
+          "skip": 20
+        }
+      },
+      "after": {
+        "success": 0.36363636363636365,
+        "passed": 40,
+        "tokens": 194.1,
+        "actions": {
+          "top3": 20,
+          "skip": 90
+        }
+      },
+      "flips": 70,
+      "losses": 64
+    },
+    "query_only": {
+      "n": 110,
+      "before": {
+        "success": 0.9454545454545454,
+        "passed": 104,
+        "tokens": 242.56363636363636,
+        "actions": {
+          "top3": 100,
+          "skip": 10
+        }
+      },
+      "after": {
+        "success": 0.9818181818181818,
+        "passed": 108,
+        "tokens": 242.7,
+        "actions": {
+          "top3": 100,
+          "skip": 10
+        }
+      },
+      "flips": 0,
+      "losses": 0
+    }
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "n": 180,
+  "traces_sha256": "d7fe663b763256410747ed05bf9d00f1cd3fe86e6d06b29b745675f94af73dcb",
+  "policy_sha256": "38721059a8a30513c4d976d8a426ac776ae229cb705e4689acd4c03f70bf7919",
+  "matching_prompt_counts": {
+    "router": 165,
+    "adaptive": 180
+  },
+  "models": {
+    "Qwen3-0.6B-4bit": {
+      "n": 36,
+      "identical_inputs": 36,
+      "predictions_sha256": "b9b2b843790f677fc46ba2a791f8a91746d68f24e2f0a6d020f0a114988bb709",
+      "original_passed": 15,
+      "reused_passed": 12,
+      "outcome_changes_by_scenario": {
+        "unknown": 3
+      }
+    },
+    "Qwen3-4B-4bit": {
+      "n": 36,
+      "identical_inputs": 36,
+      "predictions_sha256": "ddf9a45c6c8208ff91c99e1fe9b511fbce9b5f48b0e58908555ee41b55656d0f",
+      "original_passed": 31,
+      "reused_passed": 28,
+      "outcome_changes_by_scenario": {
+        "unknown": 3
+      }
+    }
+  },
+  "source": "Exact prompt matches to archived adaptive generations. No new model calls."
+}
