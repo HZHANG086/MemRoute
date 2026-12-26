@@ -1,10 +1,11 @@
-name: MemRoute offline tests
+name: MemRoute tests
 on: [push, pull_request]
 permissions:
   contents: read
 jobs:
   tests:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -13,5 +14,23 @@ jobs:
       - run: python -m pip install -r requirements.txt
       - run: python -m membench.native build
       - run: python -m unittest discover -v
+      - run: python -m v2
+      - run: python -m v2.verify
       - run: python -m memroute run --mode lexical --tokenizer regex_proxy --train 72 --dev 24 --test 24
       - run: python -m memroute report
+  service:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -r requirements-serve.txt
+      - run: python -m unittest tests.test_v2_service -v
+      - name: Verify the disposable Postgres and Redis deployment
+        run: |
+          export MR_PG_PASSWORD="$(openssl rand -hex 20)"
+          trap 'docker compose down -v' EXIT
+          docker compose up --build --wait --wait-timeout 150
+          python -m v2.check_stack
