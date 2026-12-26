@@ -1,0 +1,3612 @@
+{
+  "config": {
+    "seed": 42,
+    "mode": "neural",
+    "train": 360,
+    "dev": 96,
+    "test": 180,
+    "k": 3,
+    "tokenizer": "cl100k_base",
+    "repeats": 3,
+    "sha256": "064b8fd8a678e39ad444d4622f246393d490a41b8c0d756f3ba85b4abd5a50db"
+  },
+  "overall": {
+    "none": {
+      "n": 180,
+      "task_success": 0.25,
+      "factual_accuracy": 0.3333333333333333,
+      "recall": 0.0,
+      "hallucination_rate": 0.0,
+      "retrieval_rate": 0.0,
+      "avg_tokens": 181.95,
+      "avg_input_tokens": 172.47222222222223,
+      "avg_output_tokens": 9.477777777777778,
+      "p95_ms": 0.015166,
+      "utility": 0.17722,
+      "errors": {
+        "missing_answer": 120,
+        "citation": 15
+      },
+      "counts": {
+        "hits": 0,
+        "needed": 150,
+        "claim": 15,
+        "unsupported": 0,
+        "correct": 60,
+        "success": 45
+      }
+    },
+    "full": {
+      "n": 180,
+      "task_success": 1.0,
+      "factual_accuracy": 1.0,
+      "recall": 1.0,
+      "hallucination_rate": 0.0,
+      "retrieval_rate": 0.0,
+      "avg_tokens": 586.4611111111111,
+      "avg_input_tokens": 574.0611111111111,
+      "avg_output_tokens": 12.4,
+      "p95_ms": 0.023792,
+      "utility": 0.7654155555555555,
+      "errors": {},
+      "counts": {
+        "hits": 150,
+        "needed": 150,
+        "claim": 135,
+        "unsupported": 0,
+        "correct": 180,
+        "success": 180
+      }
+    },
+    "bm25": {
+      "n": 180,
+      "task_success": 0.8,
+      "factual_accuracy": 0.8,
+      "recall": 0.76,
+      "hallucination_rate": 0.2348993288590604,
+      "retrieval_rate": 1.0,
+      "avg_tokens": 247.2888888888889,
+      "avg_input_tokens": 235.13333333333333,
+      "avg_output_tokens": 12.155555555555555,
+      "p95_ms": 0.178,
+      "utility": 0.6424733333333333,
+      "errors": {
+        "revoked_or_unknown": 15,
+        "missing_evidence": 20,
+        "missing_answer": 1
+      },
+      "counts": {
+        "hits": 114,
+        "needed": 150,
+        "claim": 149,
+        "unsupported": 35,
+        "correct": 144,
+        "success": 144
+      }
+    },
+    "dense": {
+      "n": 180,
+      "task_success": 0.9444444444444444,
+      "factual_accuracy": 0.9444444444444444,
+      "recall": 0.9333333333333333,
+      "hallucination_rate": 0.058823529411764705,
+      "retrieval_rate": 1.0,
+      "avg_tokens": 249.72222222222223,
+      "avg_input_tokens": 237.34444444444443,
+      "avg_output_tokens": 12.377777777777778,
+      "p95_ms": 0.082375,
+      "utility": 0.8234444444444444,
+      "errors": {
+        "missing_evidence": 5,
+        "missing_answer": 2,
+        "revoked_or_unknown": 3
+      },
+      "counts": {
+        "hits": 140,
+        "needed": 150,
+        "claim": 136,
+        "unsupported": 8,
+        "correct": 170,
+        "success": 170
+      }
+    },
+    "hybrid": {
+      "n": 180,
+      "task_success": 0.9055555555555556,
+      "factual_accuracy": 0.9055555555555556,
+      "recall": 0.8866666666666667,
+      "hallucination_rate": 0.11333333333333333,
+      "retrieval_rate": 1.0,
+      "avg_tokens": 249.12222222222223,
+      "avg_input_tokens": 236.63333333333333,
+      "avg_output_tokens": 12.488888888888889,
+      "p95_ms": 0.254667,
+      "utility": 0.7722955555555555,
+      "errors": {
+        "revoked_or_unknown": 15,
+        "missing_evidence": 2
+      },
+      "counts": {
+        "hits": 133,
+        "needed": 150,
+        "claim": 150,
+        "unsupported": 17,
+        "correct": 163,
+        "success": 163
+      }
+    },
+    "rerank": {
+      "n": 180,
+      "task_success": 0.8388888888888889,
+      "factual_accuracy": 0.8388888888888889,
+      "recall": 0.8066666666666666,
+      "hallucination_rate": 0.19333333333333333,
+      "retrieval_rate": 1.0,
+      "avg_tokens": 249.36666666666667,
+      "avg_input_tokens": 237.1611111111111,
+      "avg_output_tokens": 12.205555555555556,
+      "p95_ms": 0.299791,
+      "utility": 0.6538644444444445,
+      "errors": {
+        "revoked_or_unknown": 15,
+        "missing_evidence": 14
+      },
+      "counts": {
+        "hits": 121,
+        "needed": 150,
+        "claim": 150,
+        "unsupported": 29,
+        "correct": 151,
+        "success": 151
+      }
+    },
+    "adaptive": {
+      "n": 180,
+      "task_success": 0.9555555555555556,
+      "factual_accuracy": 1.0,
+      "recall": 0.9466666666666667,
+      "hallucination_rate": 0.0,
+      "retrieval_rate": 0.8333333333333334,
+      "avg_tokens": 237.4111111111111,
+      "avg_input_tokens": 225.1,
+      "avg_output_tokens": 12.311111111111112,
+      "p95_ms": 0.30475,
+      "utility": 0.8522577777777778,
+      "errors": {
+        "citation": 8
+      },
+      "counts": {
+        "hits": 142,
+        "needed": 150,
+        "claim": 135,
+        "unsupported": 0,
+        "correct": 180,
+        "success": 172
+      }
+    },
+    "router": {
+      "n": 180,
+      "task_success": 0.9555555555555556,
+      "factual_accuracy": 1.0,
+      "recall": 0.9466666666666667,
+      "hallucination_rate": 0.0,
+      "retrieval_rate": 0.75,
+      "avg_tokens": 232.0611111111111,
+      "avg_input_tokens": 219.75,
+      "avg_output_tokens": 12.311111111111112,
+      "p95_ms": 0.315708,
+      "utility": 0.855231111111111,
+      "errors": {
+        "citation": 8
+      },
+      "counts": {
+        "hits": 142,
+        "needed": 150,
+        "claim": 135,
+        "unsupported": 0,
+        "correct": 180,
+        "success": 172
+      }
+    },
+    "bandit": {
+      "n": 180,
+      "task_success": 1.0,
+      "factual_accuracy": 1.0,
+      "recall": 1.0,
+      "hallucination_rate": 0.0,
+      "retrieval_rate": 0.8944444444444445,
+      "avg_tokens": 257.6777777777778,
+      "avg_input_tokens": 245.27777777777777,
+      "avg_output_tokens": 12.4,
+      "p95_ms": 0.331416,
+      "utility": 0.8856511111111111,
+      "errors": {},
+      "counts": {
+        "hits": 150,
+        "needed": 150,
+        "claim": 135,
+        "unsupported": 0,
+        "correct": 180,
+        "success": 180
+      }
+    },
+    "no_versions": {
+      "n": 180,
+      "task_success": 0.9222222222222223,
+      "factual_accuracy": 0.9222222222222223,
+      "recall": 0.9066666666666666,
+      "hallucination_rate": 0.09722222222222222,
+      "retrieval_rate": 0.8333333333333334,
+      "avg_tokens": 238.0,
+      "avg_input_tokens": 225.59444444444443,
+      "avg_output_tokens": 12.405555555555555,
+      "p95_ms": 0.338375,
+      "utility": 0.7992444444444444,
+      "errors": {
+        "revoked_or_unknown": 9,
+        "missing_evidence": 5
+      },
+      "counts": {
+        "hits": 136,
+        "needed": 150,
+        "claim": 144,
+        "unsupported": 14,
+        "correct": 166,
+        "success": 166
+      }
+    },
+    "no_weighting": {
+      "n": 180,
+      "task_success": 0.9277777777777778,
+      "factual_accuracy": 1.0,
+      "recall": 0.9133333333333333,
+      "hallucination_rate": 0.0,
+      "retrieval_rate": 0.8333333333333334,
+      "avg_tokens": 237.4388888888889,
+      "avg_input_tokens": 225.18333333333334,
+      "avg_output_tokens": 12.255555555555556,
+      "p95_ms": 0.263208,
+      "utility": 0.8244688888888889,
+      "errors": {
+        "citation": 13
+      },
+      "counts": {
+        "hits": 137,
+        "needed": 150,
+        "claim": 135,
+        "unsupported": 0,
+        "correct": 180,
+        "success": 167
+      }
+    },
+    "no_gate": {
+      "n": 180,
+      "task_success": 0.9555555555555556,
+      "factual_accuracy": 1.0,
+      "recall": 0.9466666666666667,
+      "hallucination_rate": 0.0,
+      "retrieval_rate": 1.0,
+      "avg_tokens": 248.11666666666667,
+      "avg_input_tokens": 235.80555555555554,
+      "avg_output_tokens": 12.311111111111112,
+      "p95_ms": 0.311167,
+      "utility": 0.8463088888888889,
+      "errors": {
+        "citation": 8
+      },
+      "counts": {
+        "hits": 142,
+        "needed": 150,
+        "claim": 135,
+        "unsupported": 0,
+        "correct": 180,
+        "success": 172
+      }
+    }
+  },
+  "router": {
+    "features": [
+      "ambiguous",
+      "asks_owner",
+      "asks_residence",
+      "asks_venue",
+      "asks_visit",
+      "change_mentions",
+      "field_count",
+      "guest_mentions",
+      "historical",
+      "inline_coverage",
+      "length",
+      "mentions",
+      "question_words"
+    ],
+    "dev_accuracy": 0.9895833333333334,
+    "labels": {
+      "top3": 270,
+      "skip": 60,
+      "clarify": 30
+    },
+    "dev_utilities": {
+      "2": 0.8847125,
+      "3": 0.887525,
+      "4": 0.8903958333333333,
+      "6": 0.8903958333333333
+    },
+    "selected_depth": 4,
+    "dev_utility": 0.8903958333333333,
+    "actions": {
+      "top3": 135,
+      "skip": 30,
+      "clarify": 15
+    },
+    "bandit_actions": {
+      "top5": 66,
+      "top3": 83,
+      "skip": 11,
+      "clarify": 8,
+      "cross3": 12
+    }
+  },
+  "scenarios": {
+    "ambiguous": {
+      "none": {
+        "n": 15,
+        "task_success": 1.0,
+        "factual_accuracy": 1.0,
+        "recall": null,
+        "hallucination_rate": null,
+        "retrieval_rate": 0.0,
+        "avg_tokens": 176.93333333333334,
+        "avg_input_tokens": 165.93333333333334,
+        "avg_output_tokens": 11.0,
+        "p95_ms": 0.005292,
+        "utility": 0.9292266666666666,
+        "errors": {},
+        "counts": {
+          "hits": 0,
+          "needed": 0,
+          "claim": 0,
+          "unsupported": 0,
+          "correct": 15,
+          "success": 15
+        }
+      },
+      "full": {
+        "n": 15,
+        "task_success": 1.0,
+        "factual_accuracy": 1.0,
+        "recall": null,
+        "hallucination_rate": null,
+        "retrieval_rate": 0.0,
+        "avg_tokens": 565.2,
+        "avg_input_tokens": 554.2,
+        "avg_output_tokens": 11.0,
+        "p95_ms": 0.008208,
+        "utility": 0.7739199999999999,
+        "errors": {},
+        "counts": {
+          "hits": 0,
+          "needed": 0,
+          "claim": 0,
+          "unsupported": 0,
+          "correct": 15,
+          "success": 15
+        }
+      },
+      "bm25": {
+        "n": 15,
+        "task_success": 1.0,
+        "factual_accuracy": 1.0,
+        "recall": null,
+        "hallucination_rate": null,
+        "retrieval_rate": 1.0,
+        "avg_tokens": 237.46666666666667,
+        "avg_input_tokens": 226.46666666666667,
+        "avg_output_tokens": 11.0,
+        "p95_ms": 0.173083,
+        "utility": 0.8950133333333333,
+        "errors": {},
+        "counts": {
+          "hits": 0,
+          "needed": 0,
+          "claim": 0,
+          "unsupported": 0,
+          "correct": 15,
+          "success": 15
+        }
+      },
+      "dense": {
+        "n": 15,
+        "task_success": 1.0,
+        "factual_accuracy": 1.0,
+        "recall": null,
+        "hallucination_rate": null,
+        "retrieval_rate": 1.0,
+        "avg_tokens": 239.93333333333334,
+        "avg_input_tokens": 228.93333333333334,
+        "avg_output_tokens": 11.0,
+        "p95_ms": 0.092041,
+        "utility": 0.8940266666666666,
+        "errors": {},
+        "counts": {
+          "hits": 0,
+          "needed": 0,
+          "claim": 0,
+          "unsupported": 0,
+          "correct": 15,
+          "success": 15
+        }
+      },
+      "hybrid": {
+        "n": 15,
+        "task_success": 1.0,
+        "factual_accuracy": 1.0,
+        "recall": null,
+        "hallucination_rate": null,
+        "retrieval_rate": 1.0,
+        "avg_tokens": 239.8,
+        "avg_input_tokens": 228.8,
+        "avg_output_tokens": 11.0,
+        "p95_ms": 0.20275,
+        "utility": 0.89408,
+        "errors": {},
+        "counts": {
+          "hits": 0,
+          "needed": 0,
+          "claim": 0,
+          "unsupported": 0,
+          "correct": 15,
+          "success": 15
+        }
+      },
+      "rerank": {
+        "n": 15,
+        "task_success": 1.0,
+        "factual_accuracy": 1.0,
+        "recall": null,
+        "hallucination_rate": null,
+        "retrieval_rate": 1.0,
+        "avg_tokens": 239.86666666666667,
+        "avg_input_tokens": 228.86666666666667,
+        "avg_output_tokens": 11.0,
+        "p95_ms": 0.285291,
+        "utility": 0.8590533333333333,
+        "errors": {},
+        "counts": {
+          "hits": 0,
+          "needed": 0,
+          "claim": 0,
+          "unsupported": 0,
+          "correct": 15,
+          "success": 15
+        }
+      },
+      "adaptive": {
+        "n": 15,
+        "task_success": 1.0,
+        "factual_accuracy": 1.0,
+        "recall": null,
+        "hallucination_rate": null,
+        "retrieval_rate": 0.0,
+        "avg_tokens": 176.93333333333334,
+        "avg_input_tokens": 165.93333333333334,
+        "avg_output_tokens": 11.0,
+        "p95_ms": 0.007416,
+        "utility": 0.9292266666666666,
+        "errors": {},
+        "counts": {
+          "hits": 0,
+          "needed": 0,
+          "claim": 0,
+          "unsupported": 0,
+          "correct": 15,
+          "success": 15
+        }
+      },
+      "router": {
+        "n": 15,
+        "task_success": 1.0,
+        "factual_accuracy": 1.0,
+        "recall": null,
+        "hallucination_rate": null,
+        "retrieval_rate": 0.0,
+        "avg_tokens": 176.93333333333334,
+        "avg_input_tokens": 165.93333333333334,
+        "avg_output_tokens": 11.0,
+        "p95_ms": 0.012917,
+        "utility": 0.9292266666666666,
+        "errors": {},
+        "counts": {
+          "hits": 0,
+          "needed": 0,
+          "claim": 0,
+          "unsupported": 0,
+          "correct": 15,
+          "success": 15
+        }
+      },
+      "bandit": {
+        "n": 15,
+        "task_success": 1.0,
+        "factual_accuracy": 1.0,
+        "recall": null,
+        "hallucination_rate": null,
+        "retrieval_rate": 0.4666666666666667,
+        "avg_tokens": 225.73333333333332,
+        "avg_input_tokens": 214.73333333333332,
+        "avg_output_tokens": 11.0,
+        "p95_ms": 0.331416,
+        "utility": 0.9027066666666667,
+        "errors": {},
+        "counts": {
+          "hits": 0,
+          "needed": 0,
+          "claim": 0,
+          "unsupported": 0,
+          "correct": 15,
+          "success": 15
+        }
+      },
+      "no_versions": {
+        "n": 15,
+        "task_success": 1.0,
+        "factual_accuracy": 1.0,
+        "recall": null,
+        "hallucination_rate": null,
+        "retrieval_rate": 0.0,
+        "avg_tokens": 176.93333333333334,
+        "avg_input_tokens": 165.93333333333334,
+        "avg_output_tokens": 11.0,
+        "p95_ms": 0.010625,
+        "utility": 0.9292266666666666,
+        "errors": {},
+        "counts": {
+          "hits": 0,
+          "needed": 0,
+          "claim": 0,
+          "unsupported": 0,
+          "correct": 15,
+          "success": 15
+        }
+      },
+      "no_weighting": {
+        "n": 15,
+        "task_success": 1.0,
+        "factual_accuracy": 1.0,
+        "recall": null,
+        "hallucination_rate": null,
+        "retrieval_rate": 0.0,
+        "avg_tokens": 176.93333333333334,
+        "avg_input_tokens": 165.93333333333334,
+        "avg_output_tokens": 11.0,
+        "p95_ms": 0.009334,
+        "utility": 0.9292266666666666,
+        "errors": {},
+        "counts": {
+          "hits": 0,
+          "needed": 0,
+          "claim": 0,
+          "unsupported": 0,
+          "correct": 15,
+          "success": 15
+        }
+      },
+      "no_gate": {
+        "n": 15,
+        "task_success": 1.0,
+        "factual_accuracy": 1.0,
+        "recall": null,
+        "hallucination_rate": null,
+        "retrieval_rate": 1.0,
+        "avg_tokens": 239.66666666666666,
+        "avg_input_tokens": 228.66666666666666,
+        "avg_output_tokens": 11.0,
+        "p95_ms": 0.267417,
+        "utility": 0.8941333333333333,
+        "errors": {},
+        "counts": {
+          "hits": 0,
+          "needed": 0,
+          "claim": 0,
+          "unsupported": 0,
+          "correct": 15,
+          "success": 15
+        }
+      }
+    },
+    "correction": {
+      "none": {
+        "n": 15,
+        "task_success": 0.0,
+        "factual_accuracy": 0.0,
+        "recall": 0.0,
+        "hallucination_rate": null,
+        "retrieval_rate": 0.0,
+        "avg_tokens": 178.8,
+        "avg_input_tokens": 169.8,
+        "avg_output_tokens": 9.0,
+        "p95_ms": 0.0125,
+        "utility": -0.07152,
+        "errors": {
+          "missing_answer": 15
+        },
+        "counts": {
+          "hits": 0,
+          "needed": 15,
+          "claim": 0,
+          "unsupported": 0,
+          "correct": 0,
+          "success": 0
+        }
+      },
+      "full": {
+        "n": 15,
+        "task_success": 1.0,
+        "factual_accuracy": 1.0,
+        "recall": 1.0,
+        "hallucination_rate": 0.0,
+        "retrieval_rate": 0.0,
+        "avg_tokens": 597.2666666666667,
+        "avg_input_tokens": 584.8,
+        "avg_output_tokens": 12.466666666666667,
+        "p95_ms": 0.022667,
+        "utility": 0.7610933333333333,
+        "errors": {},
+        "counts": {
+          "hits": 15,
+          "needed": 15,
+          "claim": 15,
+          "unsupported": 0,
+          "correct": 15,
+          "success": 15
+        }
+      },
+      "bm25": {
+        "n": 15,
+        "task_success": 0.9333333333333333,
+        "factual_accuracy": 0.9333333333333333,
+        "recall": 0.9333333333333333,
+        "hallucination_rate": 0.06666666666666667,
+        "retrieval_rate": 1.0,
+        "avg_tokens": 245.53333333333333,
+        "avg_input_tokens": 233.13333333333333,
+        "avg_output_tokens": 12.4,
+        "p95_ms": 0.149625,
+        "utility": 0.8084533333333334,
+        "errors": {
+          "missing_evidence": 1
+        },
+        "counts": {
+          "hits": 14,
+          "needed": 15,
+          "claim": 15,
+          "unsupported": 1,
+          "correct": 14,
+          "success": 14
+        }
+      },
+      "dense": {
+        "n": 15,
+        "task_success": 1.0,
+        "factual_accuracy": 1.0,
+        "recall": 1.0,
+        "hallucination_rate": 0.0,
+        "retrieval_rate": 1.0,
+        "avg_tokens": 246.73333333333332,
+        "avg_input_tokens": 234.26666666666668,
+        "avg_output_tokens": 12.466666666666667,
+        "p95_ms": 0.09175,
+        "utility": 0.8913066666666667,
+        "errors": {},
+        "counts": {
+          "hits": 15,
+          "needed": 15,
+          "claim": 15,
+          "unsupported": 0,
+          "correct": 15,
+          "success": 15
+        }
+      },
+      "hybrid": {
+        "n": 15,
+        "task_success": 1.0,
+        "factual_accuracy": 1.0,
+        "recall": 1.0,
+        "hallucination_rate": 0.0,
+        "retrieval_rate": 1.0,
+        "avg_tokens": 246.0,
+        "avg_input_tokens": 233.53333333333333,
+        "avg_output_tokens": 12.466666666666667,
+        "p95_ms": 0.395834,
+        "utility": 0.8916,
+        "errors": {},
+        "counts": {
+          "hits": 15,
+          "needed": 15,
+          "claim": 15,
+          "unsupported": 0,
+          "correct": 15,
+          "success": 15
+        }
+      },
+      "rerank": {
+        "n": 15,
+        "task_success": 1.0,
+        "factual_accuracy": 1.0,
+        "recall": 1.0,
+        "hallucination_rate": 0.0,
+        "retrieval_rate": 1.0,
+        "avg_tokens": 246.46666666666667,
+        "avg_input_tokens": 234.0,
+        "avg_output_tokens": 12.466666666666667,
+        "p95_ms": 0.237958,
+        "utility": 0.8564133333333334,
+        "errors": {},
+        "counts": {
+          "hits": 15,
+          "needed": 15,
+          "claim": 15,
+          "unsupported": 0,
+          "correct": 15,
+          "success": 15
+        }
+      },
+      "adaptive": {
+        "n": 15,
+        "task_success": 1.0,
+        "factual_accuracy": 1.0,
+        "recall": 1.0,
+        "hallucination_rate": 0.0,
+        "retrieval_rate": 1.0,
+        "avg_tokens": 245.93333333333334,
+        "avg_input_tokens": 233.46666666666667,
+        "avg_output_tokens": 12.466666666666667,
+        "p95_ms": 0.298125,
+        "utility": 0.8916266666666667,
+        "errors": {},
+        "counts": {
+          "hits": 15,
+          "needed": 15,
+          "claim": 15,
+          "unsupported": 0,
+          "correct": 15,
+          "success": 15
+        }
+      },
+      "router": {
+        "n": 15,
+        "task_success": 1.0,
+        "factual_accuracy": 1.0,
+        "recall": 1.0,
+        "hallucination_rate": 0.0,
+        "retrieval_rate": 1.0,
+        "avg_tokens": 245.93333333333334,
+        "avg_input_tokens": 233.46666666666667,
+        "avg_output_tokens": 12.466666666666667,
+        "p95_ms": 0.347333,
+        "utility": 0.8916266666666667,
+        "errors": {},
+        "counts": {
+          "hits": 15,
+          "needed": 15,
+          "claim": 15,
+          "unsupported": 0,
+          "correct": 15,
+          "success": 15
+        }
+      },
+      "bandit": {
+        "n": 15,
+        "task_success": 1.0,
+        "factual_accuracy": 1.0,
+        "recall": 1.0,
+        "hallucination_rate": 0.0,
+        "retrieval_rate": 1.0,
+        "avg_tokens": 261.0,
+        "avg_input_tokens": 248.53333333333333,
+        "avg_output_tokens": 12.466666666666667,
+        "p95_ms": 0.398625,
+        "utility": 0.8809333333333333,
+        "errors": {},
+        "counts": {
+          "hits": 15,
+          "needed": 15,
+          "claim": 15,
+          "unsupported": 0,
+          "correct": 15,
+          "success": 15
+        }
+      },
+      "no_versions": {
+        "n": 15,
+        "task_success": 1.0,
+        "factual_accuracy": 1.0,
+        "recall": 1.0,
+        "hallucination_rate": 0.0,
+        "retrieval_rate": 1.0,
+        "avg_tokens": 245.86666666666667,
+        "avg_input_tokens": 233.4,
+        "avg_output_tokens": 12.466666666666667,
+        "p95_ms": 0.303125,
+        "utility": 0.8916533333333333,
+        "errors": {},
+        "counts": {
+          "hits": 15,
+          "needed": 15,
+          "claim": 15,
+          "unsupported": 0,
+          "correct": 15,
+          "success": 15
+        }
+      },
+      "no_weighting": {
+        "n": 15,
+        "task_success": 1.0,
+        "factual_accuracy": 1.0,
+        "recall": 1.0,
+        "hallucination_rate": 0.0,
+        "retrieval_rate": 1.0,
+        "avg_tokens": 246.13333333333333,
+        "avg_input_tokens": 233.66666666666666,
+        "avg_output_tokens": 12.466666666666667,
+        "p95_ms": 0.269,
+        "utility": 0.8915466666666666,
+        "errors": {},
+        "counts": {
+          "hits": 15,
+          "needed": 15,
+          "claim": 15,
+          "unsupported": 0,
+          "correct": 15,
+          "success": 15
+        }
+      },
+      "no_gate": {
+        "n": 15,
+        "task_success": 1.0,
+        "factual_accuracy": 1.0,
+        "recall": 1.0,
+        "hallucination_rate": 0.0,
+        "retrieval_rate": 1.0,
+        "avg_tokens": 245.93333333333334,
+        "avg_input_tokens": 233.46666666666667,
+        "avg_output_tokens": 12.466666666666667,
+        "p95_ms": 0.407375,
+        "utility": 0.8916266666666667,
+        "errors": {},
+        "counts": {
+          "hits": 15,
+          "needed": 15,
+          "claim": 15,
+          "unsupported": 0,
+          "correct": 15,
+          "success": 15
+        }
+      }
+    },
+    "duplicate": {
+      "none": {
+        "n": 15,
+        "task_success": 0.0,
+        "factual_accuracy": 0.0,
+        "recall": 0.0,
+        "hallucination_rate": null,
+        "retrieval_rate": 0.0,
+        "avg_tokens": 179.2,
+        "avg_input_tokens": 170.2,
+        "avg_output_tokens": 9.0,
+        "p95_ms": 0.011792,
+        "utility": -0.07168000000000001,
+        "errors": {
+          "missing_answer": 15
+        },
+        "counts": {
+          "hits": 0,
+          "needed": 15,
+          "claim": 0,
+          "unsupported": 0,
+          "correct": 0,
+          "success": 0
+        }
+      },
+      "full": {
+        "n": 15,
+        "task_success": 1.0,
+        "factual_accuracy": 1.0,
+        "recall": 1.0,
+        "hallucination_rate": 0.0,
+        "retrieval_rate": 0.0,
+        "avg_tokens": 572.0666666666667,
+        "avg_input_tokens": 559.2666666666667,
+        "avg_output_tokens": 12.8,
+        "p95_ms": 0.023333,
+        "utility": 0.7711733333333334,
+        "errors": {},
+        "counts": {
+          "hits": 15,
+          "needed": 15,
+          "claim": 15,
+          "unsupported": 0,
+          "correct": 15,
+          "success": 15
+        }
+      },
+      "bm25": {
+        "n": 15,
+        "task_success": 1.0,
+        "factual_accuracy": 1.0,
+        "recall": 1.0,
+        "hallucination_rate": 0.0,
+        "retrieval_rate": 1.0,
+        "avg_tokens": 248.86666666666667,
+        "avg_input_tokens": 236.06666666666666,
+        "avg_output_tokens": 12.8,
+        "p95_ms": 0.181292,
+        "utility": 0.8904533333333333,
+        "errors": {},
+        "counts": {
+          "hits": 15,
+          "needed": 15,
+          "claim": 15,
+          "unsupported": 0,
+          "correct": 15,
+          "success": 15
+        }
+      },
+      "dense": {
+        "n": 15,
+        "task_success": 1.0,
+        "factual_accuracy": 1.0,
+        "recall": 1.0,
+        "hallucination_rate": 0.0,
+        "retrieval_rate": 1.0,
+        "avg_tokens": 251.0,
+        "avg_input_tokens": 238.2,
+        "avg_output_tokens": 12.8,
+        "p95_ms": 0.080417,
+        "utility": 0.8896,
+        "errors": {},
+        "counts": {
+          "hits": 15,
+          "needed": 15,
+          "claim": 15,
+          "unsupported": 0,
+          "correct": 15,
+          "success": 15
+        }
+      },
+      "hybrid": {
+        "n": 15,
+        "task_success": 1.0,
+        "factual_accuracy": 1.0,
+        "recall": 1.0,
+        "hallucination_rate": 0.0,
+        "retrieval_rate": 1.0,
+        "avg_tokens": 250.26666666666668,
+        "avg_input_tokens": 237.46666666666667,
+        "avg_output_tokens": 12.8,
+        "p95_ms": 0.256041,
+        "utility": 0.8898933333333333,
+        "errors": {},
+        "counts": {
+          "hits": 15,
+          "needed": 15,
+          "claim": 15,
+          "unsupported": 0,
+          "correct": 15,
+          "success": 15
+        }
+      },
+      "rerank": {
+        "n": 15,
+        "task_success": 1.0,
+        "factual_accuracy": 1.0,
+        "recall": 1.0,
+        "hallucination_rate": 0.0,
+        "retrieval_rate": 1.0,
+        "avg_tokens": 251.0,
+        "avg_input_tokens": 238.2,
+        "avg_output_tokens": 12.8,
+        "p95_ms": 0.299791,
+        "utility": 0.8546,
+        "errors": {},
+        "counts": {
+          "hits": 15,
+          "needed": 15,
+          "claim": 15,
+          "unsupported": 0,
+          "correct": 15,
+          "success": 15
+        }
+      },
+      "adaptive": {
+        "n": 15,
+        "task_success": 1.0,
+        "factual_accuracy": 1.0,
+        "recall": 1.0,
+        "hallucination_rate": 0.0,
+        "retrieval_rate": 1.0,
+        "avg_tokens": 245.66666666666666,
+        "avg_input_tokens": 232.86666666666667,
+        "avg_output_tokens": 12.8,
+        "p95_ms": 0.474292,
+        "utility": 0.8917333333333334,
+        "errors": {},
+        "counts": {
+          "hits": 15,
+          "needed": 15,
+          "claim": 15,
+          "unsupported": 0,
+          "correct": 15,
+          "success": 15
+        }
+      },
+      "router": {
+        "n": 15,
+        "task_success": 1.0,
+        "factual_accuracy": 1.0,
+        "recall": 1.0,
+        "hallucination_rate": 0.0,
+        "retrieval_rate": 1.0,
+        "avg_tokens": 245.66666666666666,
+        "avg_input_tokens": 232.86666666666667,
+        "avg_output_tokens": 12.8,
+        "p95_ms": 0.324125,
+        "utility": 0.8917333333333334,
+        "errors": {},
+        "counts": {
+          "hits": 15,
+          "needed": 15,
+          "claim": 15,
+          "unsupported": 0,
+          "correct": 15,
+          "success": 15
+        }
+      },
+      "bandit": {
+        "n": 15,
+        "task_success": 1.0,
+        "factual_accuracy": 1.0,
+        "recall": 1.0,
+        "hallucination_rate": 0.0,
+        "retrieval_rate": 1.0,
+        "avg_tokens": 272.4,
+        "avg_input_tokens": 259.6,
+        "avg_output_tokens": 12.8,
+        "p95_ms": 0.4395,
+        "utility": 0.8810399999999999,
+        "errors": {},
+        "counts": {
+          "hits": 15,
+          "needed": 15,
+          "claim": 15,
+          "unsupported": 0,
+          "correct": 15,
+          "success": 15
+        }
+      },
+      "no_versions": {
+        "n": 15,
+        "task_success": 1.0,
+        "factual_accuracy": 1.0,
+        "recall": 1.0,
+        "hallucination_rate": 0.0,
+        "retrieval_rate": 1.0,
+        "avg_tokens": 250.26666666666668,
+        "avg_input_tokens": 237.46666666666667,
+        "avg_output_tokens": 12.8,
+        "p95_ms": 0.348584,
+        "utility": 0.8898933333333333,
+        "errors": {},
+        "counts": {
+          "hits": 15,
+          "needed": 15,
+          "claim": 15,
+          "unsupported": 0,
+          "correct": 15,
+          "success": 15
+        }
+      },
+      "no_weighting": {
+        "n": 15,
+        "task_success": 1.0,
+        "factual_accuracy": 1.0,
+        "recall": 1.0,
+        "hallucination_rate": 0.0,
+        "retrieval_rate": 1.0,
+        "avg_tokens": 246.4,
+        "avg_input_tokens": 233.6,
+        "avg_output_tokens": 12.8,
+        "p95_ms": 0.300333,
+        "utility": 0.89144,
+        "errors": {},
+        "counts": {
+          "hits": 15,
+          "needed": 15,
+          "claim": 15,
+          "unsupported": 0,
+          "correct": 15,
+          "success": 15
+        }
+      },
+      "no_gate": {
+        "n": 15,
+        "task_success": 1.0,
+        "factual_accuracy": 1.0,
+        "recall": 1.0,
+        "hallucination_rate": 0.0,
+        "retrieval_rate": 1.0,
+        "avg_tokens": 245.66666666666666,
+        "avg_input_tokens": 232.86666666666667,
+        "avg_output_tokens": 12.8,
+        "p95_ms": 0.28275,
+        "utility": 0.8917333333333334,
+        "errors": {},
+        "counts": {
+          "hits": 15,
+          "needed": 15,
+          "claim": 15,
+          "unsupported": 0,
+          "correct": 15,
+          "success": 15
+        }
+      }
+    },
+    "historical": {
+      "none": {
+        "n": 15,
+        "task_success": 0.0,
+        "factual_accuracy": 0.0,
+        "recall": 0.0,
+        "hallucination_rate": null,
+        "retrieval_rate": 0.0,
+        "avg_tokens": 185.33333333333334,
+        "avg_input_tokens": 176.33333333333334,
+        "avg_output_tokens": 9.0,
+        "p95_ms": 0.019167,
+        "utility": -0.07413333333333334,
+        "errors": {
+          "missing_answer": 15
+        },
+        "counts": {
+          "hits": 0,
+          "needed": 15,
+          "claim": 0,
+          "unsupported": 0,
+          "correct": 0,
+          "success": 0
+        }
+      },
+      "full": {
+        "n": 15,
+        "task_success": 1.0,
+        "factual_accuracy": 1.0,
+        "recall": 1.0,
+        "hallucination_rate": 0.0,
+        "retrieval_rate": 0.0,
+        "avg_tokens": 654.8666666666667,
+        "avg_input_tokens": 642.2,
+        "avg_output_tokens": 12.666666666666666,
+        "p95_ms": 0.029,
+        "utility": 0.7380533333333333,
+        "errors": {},
+        "counts": {
+          "hits": 15,
+          "needed": 15,
+          "claim": 15,
+          "unsupported": 0,
+          "correct": 15,
+          "success": 15
+        }
+      },
+      "bm25": {
+        "n": 15,
+        "task_success": 0.8666666666666667,
+        "factual_accuracy": 0.8666666666666667,
+        "recall": 0.8666666666666667,
+        "hallucination_rate": 0.13333333333333333,
+        "retrieval_rate": 1.0,
+        "avg_tokens": 252.4,
+        "avg_input_tokens": 239.8,
+        "avg_output_tokens": 12.6,
+        "p95_ms": 0.300584,
+        "utility": 0.7223733333333333,
+        "errors": {
+          "missing_evidence": 2
+        },
+        "counts": {
+          "hits": 13,
+          "needed": 15,
+          "claim": 15,
+          "unsupported": 2,
+          "correct": 13,
+          "success": 13
+        }
+      },
+      "dense": {
+        "n": 15,
+        "task_success": 1.0,
+        "factual_accuracy": 1.0,
+        "recall": 1.0,
+        "hallucination_rate": 0.0,
+        "retrieval_rate": 1.0,
+        "avg_tokens": 253.73333333333332,
+        "avg_input_tokens": 241.06666666666666,
+        "avg_output_tokens": 12.666666666666666,
+        "p95_ms": 0.087375,
+        "utility": 0.8885066666666667,
+        "errors": {},
+        "counts": {
+          "hits": 15,
+          "needed": 15,
+          "claim": 15,
+          "unsupported": 0,
+          "correct": 15,
+          "success": 15
+        }
+      },
+      "hybrid": {
+        "n": 15,
+        "task_success": 1.0,
+        "factual_accuracy": 1.0,
+        "recall": 1.0,
+        "hallucination_rate": 0.0,
+        "retrieval_rate": 1.0,
+        "avg_tokens": 253.8,
+        "avg_input_tokens": 241.13333333333333,
+        "avg_output_tokens": 12.666666666666666,
+        "p95_ms": 0.343792,
+        "utility": 0.88848,
+        "errors": {},
+        "counts": {
+          "hits": 15,
+          "needed": 15,
+          "claim": 15,
+          "unsupported": 0,
+          "correct": 15,
+          "success": 15
+        }
+      },
+      "rerank": {
+        "n": 15,
+        "task_success": 1.0,
+        "factual_accuracy": 1.0,
+        "recall": 1.0,
+        "hallucination_rate": 0.0,
+        "retrieval_rate": 1.0,
+        "avg_tokens": 253.73333333333332,
+        "avg_input_tokens": 241.06666666666666,
+        "avg_output_tokens": 12.666666666666666,
+        "p95_ms": 0.348041,
+        "utility": 0.8535066666666667,
+        "errors": {},
+        "counts": {
+          "hits": 15,
+          "needed": 15,
+          "claim": 15,
+          "unsupported": 0,
+          "correct": 15,
+          "success": 15
+        }
+      },
+      "adaptive": {
+        "n": 15,
+        "task_success": 1.0,
+        "factual_accuracy": 1.0,
+        "recall": 1.0,
+        "hallucination_rate": 0.0,
+        "retrieval_rate": 1.0,
+        "avg_tokens": 253.06666666666666,
+        "avg_input_tokens": 240.4,
+        "avg_output_tokens": 12.666666666666666,
+        "p95_ms": 0.226791,
+        "utility": 0.8887733333333333,
+        "errors": {},
+        "counts": {
+          "hits": 15,
+          "needed": 15,
+          "claim": 15,
+          "unsupported": 0,
+          "correct": 15,
+          "success": 15
+        }
+      },
+      "router": {
+        "n": 15,
+        "task_success": 1.0,
+        "factual_accuracy": 1.0,
+        "recall": 1.0,
+        "hallucination_rate": 0.0,
+        "retrieval_rate": 1.0,
+        "avg_tokens": 253.06666666666666,
+        "avg_input_tokens": 240.4,
+        "avg_output_tokens": 12.666666666666666,
+        "p95_ms": 0.239791,
+        "utility": 0.8887733333333333,
+        "errors": {},
+        "counts": {
+          "hits": 15,
+          "needed": 15,
+          "claim": 15,
+          "unsupported": 0,
+          "correct": 15,
+          "success": 15
+        }
+      },
+      "bandit": {
+        "n": 15,
+        "task_success": 1.0,
+        "factual_accuracy": 1.0,
+        "recall": 1.0,
+        "hallucination_rate": 0.0,
+        "retrieval_rate": 1.0,
+        "avg_tokens": 265.4,
+        "avg_input_tokens": 252.73333333333332,
+        "avg_output_tokens": 12.666666666666666,
+        "p95_ms": 0.315333,
+        "utility": 0.86984,
+        "errors": {},
+        "counts": {
+          "hits": 15,
+          "needed": 15,
+          "claim": 15,
+          "unsupported": 0,
+          "correct": 15,
+          "success": 15
+        }
+      },
+      "no_versions": {
+        "n": 15,
+        "task_success": 0.9333333333333333,
+        "factual_accuracy": 0.9333333333333333,
+        "recall": 0.9333333333333333,
+        "hallucination_rate": 0.06666666666666667,
+        "retrieval_rate": 1.0,
+        "avg_tokens": 253.4,
+        "avg_input_tokens": 240.73333333333332,
+        "avg_output_tokens": 12.666666666666666,
+        "p95_ms": 0.519041,
+        "utility": 0.8053066666666666,
+        "errors": {
+          "missing_evidence": 1
+        },
+        "counts": {
+          "hits": 14,
+          "needed": 15,
+          "claim": 15,
+          "unsupported": 1,
+          "correct": 14,
+          "success": 14
+        }
+      },
+      "no_weighting": {
+        "n": 15,
+        "task_success": 1.0,
+        "factual_accuracy": 1.0,
+        "recall": 1.0,
+        "hallucination_rate": 0.0,
+        "retrieval_rate": 1.0,
+        "avg_tokens": 253.0,
+        "avg_input_tokens": 240.33333333333334,
+        "avg_output_tokens": 12.666666666666666,
+        "p95_ms": 0.239958,
+        "utility": 0.8888,
+        "errors": {},
+        "counts": {
+          "hits": 15,
+          "needed": 15,
+          "claim": 15,
+          "unsupported": 0,
+          "correct": 15,
+          "success": 15
+        }
+      },
+      "no_gate": {
+        "n": 15,
+        "task_success": 1.0,
+        "factual_accuracy": 1.0,
+        "recall": 1.0,
+        "hallucination_rate": 0.0,
+        "retrieval_rate": 1.0,
+        "avg_tokens": 253.06666666666666,
+        "avg_input_tokens": 240.4,
+        "avg_output_tokens": 12.666666666666666,
+        "p95_ms": 0.311167,
+        "utility": 0.8887733333333333,
+        "errors": {},
+        "counts": {
+          "hits": 15,
+          "needed": 15,
+          "claim": 15,
+          "unsupported": 0,
+          "correct": 15,
+          "success": 15
+        }
+      }
+    },
+    "in_context": {
+      "none": {
+        "n": 15,
+        "task_success": 1.0,
+        "factual_accuracy": 1.0,
+        "recall": null,
+        "hallucination_rate": 0.0,
+        "retrieval_rate": 0.0,
+        "avg_tokens": 203.53333333333333,
+        "avg_input_tokens": 190.8,
+        "avg_output_tokens": 12.733333333333333,
+        "p95_ms": 0.016667,
+        "utility": 0.9185866666666667,
+        "errors": {},
+        "counts": {
+          "hits": 0,
+          "needed": 0,
+          "claim": 15,
+          "unsupported": 0,
+          "correct": 15,
+          "success": 15
+        }
+      },
+      "full": {
+        "n": 15,
+        "task_success": 1.0,
+        "factual_accuracy": 1.0,
+        "recall": null,
+        "hallucination_rate": 0.0,
+        "retrieval_rate": 0.0,
+        "avg_tokens": 597.8666666666667,
+        "avg_input_tokens": 585.1333333333333,
+        "avg_output_tokens": 12.733333333333333,
+        "p95_ms": 0.032417,
+        "utility": 0.7608533333333333,
+        "errors": {},
+        "counts": {
+          "hits": 0,
+          "needed": 0,
+          "claim": 15,
+          "unsupported": 0,
+          "correct": 15,
+          "success": 15
+        }
+      },
+      "bm25": {
+        "n": 15,
+        "task_success": 1.0,
+        "factual_accuracy": 1.0,
+        "recall": null,
+        "hallucination_rate": 0.0,
+        "retrieval_rate": 1.0,
+        "avg_tokens": 267.8,
+        "avg_input_tokens": 255.06666666666666,
+        "avg_output_tokens": 12.733333333333333,
+        "p95_ms": 0.239625,
+        "utility": 0.88288,
+        "errors": {},
+        "counts": {
+          "hits": 0,
+          "needed": 0,
+          "claim": 15,
+          "unsupported": 0,
+          "correct": 15,
+          "success": 15
+        }
+      },
+      "dense": {
+        "n": 15,
+        "task_success": 1.0,
+        "factual_accuracy": 1.0,
+        "recall": null,
+        "hallucination_rate": 0.0,
+        "retrieval_rate": 1.0,
+        "avg_tokens": 270.93333333333334,
+        "avg_input_tokens": 258.2,
+        "avg_output_tokens": 12.733333333333333,
+        "p95_ms": 0.079333,
+        "utility": 0.8816266666666667,
+        "errors": {},
+        "counts": {
+          "hits": 0,
+          "needed": 0,
+          "claim": 15,
+          "unsupported": 0,
+          "correct": 15,
+          "success": 15
+        }
+      },
+      "hybrid": {
+        "n": 15,
+        "task_success": 1.0,
+        "factual_accuracy": 1.0,
+        "recall": null,
+        "hallucination_rate": 0.0,
+        "retrieval_rate": 1.0,
+        "avg_tokens": 269.1333333333333,
+        "avg_input_tokens": 256.4,
+        "avg_output_tokens": 12.733333333333333,
+        "p95_ms": 0.303125,
+        "utility": 0.8823466666666666,
+        "errors": {},
+        "counts": {
+          "hits": 0,
+          "needed": 0,
+          "claim": 15,
+          "unsupported": 0,
+          "correct": 15,
+          "success": 15
+        }
+      },
+      "rerank": {
+        "n": 15,
+        "task_success": 1.0,
+        "factual_accuracy": 1.0,
+        "recall": null,
+        "hallucination_rate": 0.0,
+        "retrieval_rate": 1.0,
+        "avg_tokens": 271.4,
+        "avg_input_tokens": 258.6666666666667,
+        "avg_output_tokens": 12.733333333333333,
+        "p95_ms": 0.349458,
+        "utility": 0.84644,
+        "errors": {},
+        "counts": {
+          "hits": 0,
+          "needed": 0,
+          "claim": 15,
+          "unsupported": 0,
+          "correct": 15,
+          "success": 15
+        }
+      },
+      "adaptive": {
+        "n": 15,
+        "task_success": 1.0,
+        "factual_accuracy": 1.0,
+        "recall": null,
+        "hallucination_rate": 0.0,
+        "retrieval_rate": 0.0,
+        "avg_tokens": 203.53333333333333,
+        "avg_input_tokens": 190.8,
+        "avg_output_tokens": 12.733333333333333,
+        "p95_ms": 0.022833,
+        "utility": 0.9185866666666667,
+        "errors": {},
+        "counts": {
+          "hits": 0,
+          "needed": 0,
+          "claim": 15,
+          "unsupported": 0,
+          "correct": 15,
+          "success": 15
+        }
+      },
+      "router": {
+        "n": 15,
+        "task_success": 1.0,
+        "factual_accuracy": 1.0,
+        "recall": null,
+        "hallucination_rate": 0.0,
+        "retrieval_rate": 0.0,
+        "avg_tokens": 203.53333333333333,
+        "avg_input_tokens": 190.8,
+        "avg_output_tokens": 12.733333333333333,
+        "p95_ms": 0.026625,
+        "utility": 0.9185866666666667,
+        "errors": {},
+        "counts": {
+          "hits": 0,
+          "needed": 0,
+          "claim": 15,
+          "unsupported": 0,
+          "correct": 15,
+          "success": 15
+        }
+      },
+      "bandit": {
+        "n": 15,
+        "task_success": 1.0,
+        "factual_accuracy": 1.0,
+        "recall": null,
+        "hallucination_rate": 0.0,
+        "retrieval_rate": 0.26666666666666666,
+        "avg_tokens": 219.8,
+        "avg_input_tokens": 207.06666666666666,
+        "avg_output_tokens": 12.733333333333333,
+        "p95_ms": 0.259458,
+        "utility": 0.9094133333333333,
+        "errors": {},
+        "counts": {
+          "hits": 0,
+          "needed": 0,
+          "claim": 15,
+          "unsupported": 0,
+          "correct": 15,
+          "success": 15
+        }
+      },
+      "no_versions": {
+        "n": 15,
+        "task_success": 1.0,
+        "factual_accuracy": 1.0,
+        "recall": null,
+        "hallucination_rate": 0.0,
+        "retrieval_rate": 0.0,
+        "avg_tokens": 203.53333333333333,
+        "avg_input_tokens": 190.8,
+        "avg_output_tokens": 12.733333333333333,
+        "p95_ms": 0.022084,
+        "utility": 0.9185866666666667,
+        "errors": {},
+        "counts": {
+          "hits": 0,
+          "needed": 0,
+          "claim": 15,
+          "unsupported": 0,
+          "correct": 15,
+          "success": 15
+        }
+      },
+      "no_weighting": {
+        "n": 15,
+        "task_success": 1.0,
+        "factual_accuracy": 1.0,
+        "recall": null,
+        "hallucination_rate": 0.0,
+        "retrieval_rate": 0.0,
+        "avg_tokens": 203.53333333333333,
+        "avg_input_tokens": 190.8,
+        "avg_output_tokens": 12.733333333333333,
+        "p95_ms": 0.020875,
+        "utility": 0.9185866666666667,
+        "errors": {},
+        "counts": {
+          "hits": 0,
+          "needed": 0,
+          "claim": 15,
+          "unsupported": 0,
+          "correct": 15,
+          "success": 15
+        }
+      },
+      "no_gate": {
+        "n": 15,
+        "task_success": 1.0,
+        "factual_accuracy": 1.0,
+        "recall": null,
+        "hallucination_rate": 0.0,
+        "retrieval_rate": 1.0,
+        "avg_tokens": 269.26666666666665,
+        "avg_input_tokens": 256.53333333333336,
+        "avg_output_tokens": 12.733333333333333,
+        "p95_ms": 0.432625,
+        "utility": 0.8822933333333334,
+        "errors": {},
+        "counts": {
+          "hits": 0,
+          "needed": 0,
+          "claim": 15,
+          "unsupported": 0,
+          "correct": 15,
+          "success": 15
+        }
+      }
+    },
+    "multi_fact": {
+      "none": {
+        "n": 15,
+        "task_success": 0.0,
+        "factual_accuracy": 0.0,
+        "recall": 0.0,
+        "hallucination_rate": null,
+        "retrieval_rate": 0.0,
+        "avg_tokens": 185.0,
+        "avg_input_tokens": 176.0,
+        "avg_output_tokens": 9.0,
+        "p95_ms": 0.019375,
+        "utility": -0.07400000000000001,
+        "errors": {
+          "missing_answer": 15
+        },
+        "counts": {
+          "hits": 0,
+          "needed": 30,
+          "claim": 0,
+          "unsupported": 0,
+          "correct": 0,
+          "success": 0
+        }
+      },
+      "full": {
+        "n": 15,
+        "task_success": 1.0,
+        "factual_accuracy": 1.0,
+        "recall": 1.0,
+        "hallucination_rate": 0.0,
+        "retrieval_rate": 0.0,
+        "avg_tokens": 539.4666666666667,
+        "avg_input_tokens": 521.2,
+        "avg_output_tokens": 18.266666666666666,
+        "p95_ms": 0.032875,
+        "utility": 0.7842133333333333,
+        "errors": {},
+        "counts": {
+          "hits": 30,
+          "needed": 30,
+          "claim": 15,
+          "unsupported": 0,
+          "correct": 15,
+          "success": 15
+        }
+      },
+      "bm25": {
+        "n": 15,
+        "task_success": 0.0,
+        "factual_accuracy": 0.0,
+        "recall": 0.5,
+        "hallucination_rate": 1.0,
+        "retrieval_rate": 1.0,
+        "avg_tokens": 248.66666666666666,
+        "avg_input_tokens": 234.66666666666666,
+        "avg_output_tokens": 14.0,
+        "p95_ms": 0.144666,
+        "utility": -0.3594666666666667,
+        "errors": {
+          "missing_evidence": 15
+        },
+        "counts": {
+          "hits": 15,
+          "needed": 30,
+          "claim": 15,
+          "unsupported": 15,
+          "correct": 0,
+          "success": 0
+        }
+      },
+      "dense": {
+        "n": 15,
+        "task_success": 0.6666666666666666,
+        "factual_accuracy": 0.6666666666666666,
+        "recall": 0.8333333333333334,
+        "hallucination_rate": 0.3333333333333333,
+        "retrieval_rate": 1.0,
+        "avg_tokens": 257.3333333333333,
+        "avg_input_tokens": 239.33333333333334,
+        "avg_output_tokens": 18.0,
+        "p95_ms": 0.0735,
+        "utility": 0.4704,
+        "errors": {
+          "missing_evidence": 5
+        },
+        "counts": {
+          "hits": 25,
+          "needed": 30,
+          "claim": 15,
+          "unsupported": 5,
+          "correct": 10,
+          "success": 10
+        }
+      },
+      "hybrid": {
+        "n": 15,
+        "task_success": 0.8666666666666667,
+        "factual_accuracy": 0.8666666666666667,
+        "recall": 0.9333333333333333,
+        "hallucination_rate": 0.13333333333333333,
+        "retrieval_rate": 1.0,
+        "avg_tokens": 254.93333333333334,
+        "avg_input_tokens": 237.26666666666668,
+        "avg_output_tokens": 17.666666666666668,
+        "p95_ms": 0.254667,
+        "utility": 0.72136,
+        "errors": {
+          "missing_evidence": 2
+        },
+        "counts": {
+          "hits": 28,
+          "needed": 30,
+          "claim": 15,
+          "unsupported": 2,
+          "correct": 13,
+          "success": 13
+        }
+      },
+      "rerank": {
+        "n": 15,
+        "task_success": 0.06666666666666667,
+        "factual_accuracy": 0.06666666666666667,
+        "recall": 0.5333333333333333,
+        "hallucination_rate": 0.9333333333333333,
+        "retrieval_rate": 1.0,
+        "avg_tokens": 249.13333333333333,
+        "avg_input_tokens": 234.86666666666667,
+        "avg_output_tokens": 14.266666666666667,
+        "p95_ms": 0.329,
+        "utility": -0.31132,
+        "errors": {
+          "missing_evidence": 14
+        },
+        "counts": {
+          "hits": 16,
+          "needed": 30,
+          "claim": 15,
+          "unsupported": 14,
+          "correct": 1,
+          "success": 1
+        }
+      },
+      "adaptive": {
+        "n": 15,
+        "task_success": 1.0,
+        "factual_accuracy": 1.0,
+        "recall": 1.0,
+        "hallucination_rate": 0.0,
+        "retrieval_rate": 1.0,
+        "avg_tokens": 256.1333333333333,
+        "avg_input_tokens": 237.86666666666667,
+        "avg_output_tokens": 18.266666666666666,
+        "p95_ms": 0.285208,
+        "utility": 0.8875466666666667,
+        "errors": {},
+        "counts": {
+          "hits": 30,
+          "needed": 30,
+          "claim": 15,
+          "unsupported": 0,
+          "correct": 15,
+          "success": 15
+        }
+      },
+      "router": {
+        "n": 15,
+        "task_success": 1.0,
+        "factual_accuracy": 1.0,
+        "recall": 1.0,
+        "hallucination_rate": 0.0,
+        "retrieval_rate": 1.0,
+        "avg_tokens": 256.1333333333333,
+        "avg_input_tokens": 237.86666666666667,
+        "avg_output_tokens": 18.266666666666666,
+        "p95_ms": 0.472084,
+        "utility": 0.8875466666666667,
+        "errors": {},
+        "counts": {
+          "hits": 30,
+          "needed": 30,
+          "claim": 15,
+          "unsupported": 0,
+          "correct": 15,
+          "success": 15
+        }
+      },
+      "bandit": {
+        "n": 15,
+        "task_success": 1.0,
+        "factual_accuracy": 1.0,
+        "recall": 1.0,
+        "hallucination_rate": 0.0,
+        "retrieval_rate": 1.0,
+        "avg_tokens": 256.1333333333333,
+        "avg_input_tokens": 237.86666666666667,
+        "avg_output_tokens": 18.266666666666666,
+        "p95_ms": 0.483,
+        "utility": 0.8875466666666667,
+        "errors": {},
+        "counts": {
+          "hits": 30,
+          "needed": 30,
+          "claim": 15,
+          "unsupported": 0,
+          "correct": 15,
+          "success": 15
+        }
+      },
+      "no_versions": {
+        "n": 15,
+        "task_success": 0.7333333333333333,
+        "factual_accuracy": 0.7333333333333333,
+        "recall": 0.8666666666666667,
+        "hallucination_rate": 0.26666666666666666,
+        "retrieval_rate": 1.0,
+        "avg_tokens": 254.06666666666666,
+        "avg_input_tokens": 236.93333333333334,
+        "avg_output_tokens": 17.133333333333333,
+        "p95_ms": 0.384791,
+        "utility": 0.55504,
+        "errors": {
+          "missing_evidence": 4
+        },
+        "counts": {
+          "hits": 26,
+          "needed": 30,
+          "claim": 15,
+          "unsupported": 4,
+          "correct": 11,
+          "success": 11
+        }
+      },
+      "no_weighting": {
+        "n": 15,
+        "task_success": 1.0,
+        "factual_accuracy": 1.0,
+        "recall": 1.0,
+        "hallucination_rate": 0.0,
+        "retrieval_rate": 1.0,
+        "avg_tokens": 256.06666666666666,
+        "avg_input_tokens": 237.8,
+        "avg_output_tokens": 18.266666666666666,
+        "p95_ms": 0.243542,
+        "utility": 0.8875733333333333,
+        "errors": {},
+        "counts": {
+          "hits": 30,
+          "needed": 30,
+          "claim": 15,
+          "unsupported": 0,
+          "correct": 15,
+          "success": 15
+        }
+      },
+      "no_gate": {
+        "n": 15,
+        "task_success": 1.0,
+        "factual_accuracy": 1.0,
+        "recall": 1.0,
+        "hallucination_rate": 0.0,
+        "retrieval_rate": 1.0,
+        "avg_tokens": 256.1333333333333,
+        "avg_input_tokens": 237.86666666666667,
+        "avg_output_tokens": 18.266666666666666,
+        "p95_ms": 0.282958,
+        "utility": 0.8875466666666667,
+        "errors": {},
+        "counts": {
+          "hits": 30,
+          "needed": 30,
+          "claim": 15,
+          "unsupported": 0,
+          "correct": 15,
+          "success": 15
+        }
+      }
+    },
+    "out_of_order": {
+      "none": {
+        "n": 15,
+        "task_success": 0.0,
+        "factual_accuracy": 0.0,
+        "recall": 0.0,
+        "hallucination_rate": null,
+        "retrieval_rate": 0.0,
+        "avg_tokens": 178.8,
+        "avg_input_tokens": 169.8,
+        "avg_output_tokens": 9.0,
+        "p95_ms": 0.015917,
+        "utility": -0.07152,
+        "errors": {
+          "missing_answer": 15
+        },
+        "counts": {
+          "hits": 0,
+          "needed": 15,
+          "claim": 0,
+          "unsupported": 0,
+          "correct": 0,
+          "success": 0
+        }
+      },
+      "full": {
+        "n": 15,
+        "task_success": 1.0,
+        "factual_accuracy": 1.0,
+        "recall": 1.0,
+        "hallucination_rate": 0.0,
+        "retrieval_rate": 0.0,
+        "avg_tokens": 578.0,
+        "avg_input_tokens": 565.5333333333333,
+        "avg_output_tokens": 12.466666666666667,
+        "p95_ms": 0.023416,
+        "utility": 0.7687999999999999,
+        "errors": {},
+        "counts": {
+          "hits": 15,
+          "needed": 15,
+          "claim": 15,
+          "unsupported": 0,
+          "correct": 15,
+          "success": 15
+        }
+      },
+      "bm25": {
+        "n": 15,
+        "task_success": 0.8,
+        "factual_accuracy": 0.8,
+        "recall": 0.8,
+        "hallucination_rate": 0.14285714285714285,
+        "retrieval_rate": 1.0,
+        "avg_tokens": 245.73333333333332,
+        "avg_input_tokens": 233.46666666666667,
+        "avg_output_tokens": 12.266666666666667,
+        "p95_ms": 0.1585,
+        "utility": 0.6583733333333334,
+        "errors": {
+          "missing_evidence": 2,
+          "missing_answer": 1
+        },
+        "counts": {
+          "hits": 12,
+          "needed": 15,
+          "claim": 14,
+          "unsupported": 2,
+          "correct": 12,
+          "success": 12
+        }
+      },
+      "dense": {
+        "n": 15,
+        "task_success": 1.0,
+        "factual_accuracy": 1.0,
+        "recall": 1.0,
+        "hallucination_rate": 0.0,
+        "retrieval_rate": 1.0,
+        "avg_tokens": 249.0,
+        "avg_input_tokens": 236.53333333333333,
+        "avg_output_tokens": 12.466666666666667,
+        "p95_ms": 0.1205,
+        "utility": 0.8904,
+        "errors": {},
+        "counts": {
+          "hits": 15,
+          "needed": 15,
+          "claim": 15,
+          "unsupported": 0,
+          "correct": 15,
+          "success": 15
+        }
+      },
+      "hybrid": {
+        "n": 15,
+        "task_success": 1.0,
+        "factual_accuracy": 1.0,
+        "recall": 1.0,
+        "hallucination_rate": 0.0,
+        "retrieval_rate": 1.0,
+        "avg_tokens": 248.6,
+        "avg_input_tokens": 236.13333333333333,
+        "avg_output_tokens": 12.466666666666667,
+        "p95_ms": 0.31625,
+        "utility": 0.89056,
+        "errors": {},
+        "counts": {
+          "hits": 15,
+          "needed": 15,
+          "claim": 15,
+          "unsupported": 0,
+          "correct": 15,
+          "success": 15
+        }
+      },
+      "rerank": {
+        "n": 15,
+        "task_success": 1.0,
+        "factual_accuracy": 1.0,
+        "recall": 1.0,
+        "hallucination_rate": 0.0,
+        "retrieval_rate": 1.0,
+        "avg_tokens": 248.2,
+        "avg_input_tokens": 235.73333333333332,
+        "avg_output_tokens": 12.466666666666667,
+        "p95_ms": 0.240333,
+        "utility": 0.85572,
+        "errors": {},
+        "counts": {
+          "hits": 15,
+          "needed": 15,
+          "claim": 15,
+          "unsupported": 0,
+          "correct": 15,
+          "success": 15
+        }
+      },
+      "adaptive": {
+        "n": 15,
+        "task_success": 1.0,
+        "factual_accuracy": 1.0,
+        "recall": 1.0,
+        "hallucination_rate": 0.0,
+        "retrieval_rate": 1.0,
+        "avg_tokens": 244.06666666666666,
+        "avg_input_tokens": 231.6,
+        "avg_output_tokens": 12.466666666666667,
+        "p95_ms": 0.284292,
+        "utility": 0.8923733333333334,
+        "errors": {},
+        "counts": {
+          "hits": 15,
+          "needed": 15,
+          "claim": 15,
+          "unsupported": 0,
+          "correct": 15,
+          "success": 15
+        }
+      },
+      "router": {
+        "n": 15,
+        "task_success": 1.0,
+        "factual_accuracy": 1.0,
+        "recall": 1.0,
+        "hallucination_rate": 0.0,
+        "retrieval_rate": 1.0,
+        "avg_tokens": 244.06666666666666,
+        "avg_input_tokens": 231.6,
+        "avg_output_tokens": 12.466666666666667,
+        "p95_ms": 0.356541,
+        "utility": 0.8923733333333334,
+        "errors": {},
+        "counts": {
+          "hits": 15,
+          "needed": 15,
+          "claim": 15,
+          "unsupported": 0,
+          "correct": 15,
+          "success": 15
+        }
+      },
+      "bandit": {
+        "n": 15,
+        "task_success": 1.0,
+        "factual_accuracy": 1.0,
+        "recall": 1.0,
+        "hallucination_rate": 0.0,
+        "retrieval_rate": 1.0,
+        "avg_tokens": 261.3333333333333,
+        "avg_input_tokens": 248.86666666666667,
+        "avg_output_tokens": 12.466666666666667,
+        "p95_ms": 0.28975,
+        "utility": 0.8854666666666666,
+        "errors": {},
+        "counts": {
+          "hits": 15,
+          "needed": 15,
+          "claim": 15,
+          "unsupported": 0,
+          "correct": 15,
+          "success": 15
+        }
+      },
+      "no_versions": {
+        "n": 15,
+        "task_success": 1.0,
+        "factual_accuracy": 1.0,
+        "recall": 1.0,
+        "hallucination_rate": 0.0,
+        "retrieval_rate": 1.0,
+        "avg_tokens": 246.73333333333332,
+        "avg_input_tokens": 234.26666666666668,
+        "avg_output_tokens": 12.466666666666667,
+        "p95_ms": 0.568458,
+        "utility": 0.8913066666666667,
+        "errors": {},
+        "counts": {
+          "hits": 15,
+          "needed": 15,
+          "claim": 15,
+          "unsupported": 0,
+          "correct": 15,
+          "success": 15
+        }
+      },
+      "no_weighting": {
+        "n": 15,
+        "task_success": 1.0,
+        "factual_accuracy": 1.0,
+        "recall": 1.0,
+        "hallucination_rate": 0.0,
+        "retrieval_rate": 1.0,
+        "avg_tokens": 244.13333333333333,
+        "avg_input_tokens": 231.66666666666666,
+        "avg_output_tokens": 12.466666666666667,
+        "p95_ms": 0.236792,
+        "utility": 0.8923466666666666,
+        "errors": {},
+        "counts": {
+          "hits": 15,
+          "needed": 15,
+          "claim": 15,
+          "unsupported": 0,
+          "correct": 15,
+          "success": 15
+        }
+      },
+      "no_gate": {
+        "n": 15,
+        "task_success": 1.0,
+        "factual_accuracy": 1.0,
+        "recall": 1.0,
+        "hallucination_rate": 0.0,
+        "retrieval_rate": 1.0,
+        "avg_tokens": 244.06666666666666,
+        "avg_input_tokens": 231.6,
+        "avg_output_tokens": 12.466666666666667,
+        "p95_ms": 0.270334,
+        "utility": 0.8923733333333334,
+        "errors": {},
+        "counts": {
+          "hits": 15,
+          "needed": 15,
+          "claim": 15,
+          "unsupported": 0,
+          "correct": 15,
+          "success": 15
+        }
+      }
+    },
+    "recall": {
+      "none": {
+        "n": 15,
+        "task_success": 0.0,
+        "factual_accuracy": 0.0,
+        "recall": 0.0,
+        "hallucination_rate": null,
+        "retrieval_rate": 0.0,
+        "avg_tokens": 178.93333333333334,
+        "avg_input_tokens": 169.93333333333334,
+        "avg_output_tokens": 9.0,
+        "p95_ms": 0.013167,
+        "utility": -0.07157333333333334,
+        "errors": {
+          "missing_answer": 15
+        },
+        "counts": {
+          "hits": 0,
+          "needed": 15,
+          "claim": 0,
+          "unsupported": 0,
+          "correct": 0,
+          "success": 0
+        }
+      },
+      "full": {
+        "n": 15,
+        "task_success": 1.0,
+        "factual_accuracy": 1.0,
+        "recall": 1.0,
+        "hallucination_rate": 0.0,
+        "retrieval_rate": 0.0,
+        "avg_tokens": 580.4,
+        "avg_input_tokens": 568.0666666666667,
+        "avg_output_tokens": 12.333333333333334,
+        "p95_ms": 0.025167,
+        "utility": 0.76784,
+        "errors": {},
+        "counts": {
+          "hits": 15,
+          "needed": 15,
+          "claim": 15,
+          "unsupported": 0,
+          "correct": 15,
+          "success": 15
+        }
+      },
+      "bm25": {
+        "n": 15,
+        "task_success": 1.0,
+        "factual_accuracy": 1.0,
+        "recall": 1.0,
+        "hallucination_rate": 0.0,
+        "retrieval_rate": 1.0,
+        "avg_tokens": 242.93333333333334,
+        "avg_input_tokens": 230.6,
+        "avg_output_tokens": 12.333333333333334,
+        "p95_ms": 0.178,
+        "utility": 0.8928266666666667,
+        "errors": {},
+        "counts": {
+          "hits": 15,
+          "needed": 15,
+          "claim": 15,
+          "unsupported": 0,
+          "correct": 15,
+          "success": 15
+        }
+      },
+      "dense": {
+        "n": 15,
+        "task_success": 1.0,
+        "factual_accuracy": 1.0,
+        "recall": 1.0,
+        "hallucination_rate": 0.0,
+        "retrieval_rate": 1.0,
+        "avg_tokens": 245.26666666666668,
+        "avg_input_tokens": 232.93333333333334,
+        "avg_output_tokens": 12.333333333333334,
+        "p95_ms": 0.078833,
+        "utility": 0.8918933333333333,
+        "errors": {},
+        "counts": {
+          "hits": 15,
+          "needed": 15,
+          "claim": 15,
+          "unsupported": 0,
+          "correct": 15,
+          "success": 15
+        }
+      },
+      "hybrid": {
+        "n": 15,
+        "task_success": 1.0,
+        "factual_accuracy": 1.0,
+        "recall": 1.0,
+        "hallucination_rate": 0.0,
+        "retrieval_rate": 1.0,
+        "avg_tokens": 244.13333333333333,
+        "avg_input_tokens": 231.8,
+        "avg_output_tokens": 12.333333333333334,
+        "p95_ms": 0.252,
+        "utility": 0.8923466666666666,
+        "errors": {},
+        "counts": {
+          "hits": 15,
+          "needed": 15,
+          "claim": 15,
+          "unsupported": 0,
+          "correct": 15,
+          "success": 15
+        }
+      },
+      "rerank": {
+        "n": 15,
+        "task_success": 1.0,
+        "factual_accuracy": 1.0,
+        "recall": 1.0,
+        "hallucination_rate": 0.0,
+        "retrieval_rate": 1.0,
+        "avg_tokens": 245.26666666666668,
+        "avg_input_tokens": 232.93333333333334,
+        "avg_output_tokens": 12.333333333333334,
+        "p95_ms": 0.361959,
+        "utility": 0.8568933333333333,
+        "errors": {},
+        "counts": {
+          "hits": 15,
+          "needed": 15,
+          "claim": 15,
+          "unsupported": 0,
+          "correct": 15,
+          "success": 15
+        }
+      },
+      "adaptive": {
+        "n": 15,
+        "task_success": 1.0,
+        "factual_accuracy": 1.0,
+        "recall": 1.0,
+        "hallucination_rate": 0.0,
+        "retrieval_rate": 1.0,
+        "avg_tokens": 244.33333333333334,
+        "avg_input_tokens": 232.0,
+        "avg_output_tokens": 12.333333333333334,
+        "p95_ms": 0.36,
+        "utility": 0.8922666666666667,
+        "errors": {},
+        "counts": {
+          "hits": 15,
+          "needed": 15,
+          "claim": 15,
+          "unsupported": 0,
+          "correct": 15,
+          "success": 15
+        }
+      },
+      "router": {
+        "n": 15,
+        "task_success": 1.0,
+        "factual_accuracy": 1.0,
+        "recall": 1.0,
+        "hallucination_rate": 0.0,
+        "retrieval_rate": 1.0,
+        "avg_tokens": 244.33333333333334,
+        "avg_input_tokens": 232.0,
+        "avg_output_tokens": 12.333333333333334,
+        "p95_ms": 0.323875,
+        "utility": 0.8922666666666667,
+        "errors": {},
+        "counts": {
+          "hits": 15,
+          "needed": 15,
+          "claim": 15,
+          "unsupported": 0,
+          "correct": 15,
+          "success": 15
+        }
+      },
+      "bandit": {
+        "n": 15,
+        "task_success": 1.0,
+        "factual_accuracy": 1.0,
+        "recall": 1.0,
+        "hallucination_rate": 0.0,
+        "retrieval_rate": 1.0,
+        "avg_tokens": 265.1333333333333,
+        "avg_input_tokens": 252.8,
+        "avg_output_tokens": 12.333333333333334,
+        "p95_ms": 0.382542,
+        "utility": 0.8839466666666667,
+        "errors": {},
+        "counts": {
+          "hits": 15,
+          "needed": 15,
+          "claim": 15,
+          "unsupported": 0,
+          "correct": 15,
+          "success": 15
+        }
+      },
+      "no_versions": {
+        "n": 15,
+        "task_success": 1.0,
+        "factual_accuracy": 1.0,
+        "recall": 1.0,
+        "hallucination_rate": 0.0,
+        "retrieval_rate": 1.0,
+        "avg_tokens": 244.33333333333334,
+        "avg_input_tokens": 232.0,
+        "avg_output_tokens": 12.333333333333334,
+        "p95_ms": 0.416,
+        "utility": 0.8922666666666667,
+        "errors": {},
+        "counts": {
+          "hits": 15,
+          "needed": 15,
+          "claim": 15,
+          "unsupported": 0,
+          "correct": 15,
+          "success": 15
+        }
+      },
+      "no_weighting": {
+        "n": 15,
+        "task_success": 1.0,
+        "factual_accuracy": 1.0,
+        "recall": 1.0,
+        "hallucination_rate": 0.0,
+        "retrieval_rate": 1.0,
+        "avg_tokens": 244.13333333333333,
+        "avg_input_tokens": 231.8,
+        "avg_output_tokens": 12.333333333333334,
+        "p95_ms": 0.324084,
+        "utility": 0.8923466666666666,
+        "errors": {},
+        "counts": {
+          "hits": 15,
+          "needed": 15,
+          "claim": 15,
+          "unsupported": 0,
+          "correct": 15,
+          "success": 15
+        }
+      },
+      "no_gate": {
+        "n": 15,
+        "task_success": 1.0,
+        "factual_accuracy": 1.0,
+        "recall": 1.0,
+        "hallucination_rate": 0.0,
+        "retrieval_rate": 1.0,
+        "avg_tokens": 244.33333333333334,
+        "avg_input_tokens": 232.0,
+        "avg_output_tokens": 12.333333333333334,
+        "p95_ms": 0.334,
+        "utility": 0.8922666666666667,
+        "errors": {},
+        "counts": {
+          "hits": 15,
+          "needed": 15,
+          "claim": 15,
+          "unsupported": 0,
+          "correct": 15,
+          "success": 15
+        }
+      }
+    },
+    "revoke": {
+      "none": {
+        "n": 15,
+        "task_success": 0.0,
+        "factual_accuracy": 1.0,
+        "recall": 0.0,
+        "hallucination_rate": null,
+        "retrieval_rate": 0.0,
+        "avg_tokens": 179.33333333333334,
+        "avg_input_tokens": 170.33333333333334,
+        "avg_output_tokens": 9.0,
+        "p95_ms": 0.016666,
+        "utility": -0.07173333333333334,
+        "errors": {
+          "citation": 15
+        },
+        "counts": {
+          "hits": 0,
+          "needed": 15,
+          "claim": 0,
+          "unsupported": 0,
+          "correct": 15,
+          "success": 0
+        }
+      },
+      "full": {
+        "n": 15,
+        "task_success": 1.0,
+        "factual_accuracy": 1.0,
+        "recall": 1.0,
+        "hallucination_rate": null,
+        "retrieval_rate": 0.0,
+        "avg_tokens": 606.9333333333333,
+        "avg_input_tokens": 595.9333333333333,
+        "avg_output_tokens": 11.0,
+        "p95_ms": 0.031459,
+        "utility": 0.7572266666666667,
+        "errors": {},
+        "counts": {
+          "hits": 15,
+          "needed": 15,
+          "claim": 0,
+          "unsupported": 0,
+          "correct": 15,
+          "success": 15
+        }
+      },
+      "bm25": {
+        "n": 15,
+        "task_success": 0.0,
+        "factual_accuracy": 0.0,
+        "recall": 0.0,
+        "hallucination_rate": 1.0,
+        "retrieval_rate": 1.0,
+        "avg_tokens": 245.0,
+        "avg_input_tokens": 232.33333333333334,
+        "avg_output_tokens": 12.666666666666666,
+        "p95_ms": 0.162625,
+        "utility": -0.358,
+        "errors": {
+          "revoked_or_unknown": 15
+        },
+        "counts": {
+          "hits": 0,
+          "needed": 15,
+          "claim": 15,
+          "unsupported": 15,
+          "correct": 0,
+          "success": 0
+        }
+      },
+      "dense": {
+        "n": 15,
+        "task_success": 0.8,
+        "factual_accuracy": 0.8,
+        "recall": 0.8,
+        "hallucination_rate": 1.0,
+        "retrieval_rate": 1.0,
+        "avg_tokens": 246.6,
+        "avg_input_tokens": 235.26666666666668,
+        "avg_output_tokens": 11.333333333333334,
+        "p95_ms": 0.083916,
+        "utility": 0.64136,
+        "errors": {
+          "revoked_or_unknown": 3
+        },
+        "counts": {
+          "hits": 12,
+          "needed": 15,
+          "claim": 3,
+          "unsupported": 3,
+          "correct": 12,
+          "success": 12
+        }
+      },
+      "hybrid": {
+        "n": 15,
+        "task_success": 0.0,
+        "factual_accuracy": 0.0,
+        "recall": 0.0,
+        "hallucination_rate": 1.0,
+        "retrieval_rate": 1.0,
+        "avg_tokens": 246.66666666666666,
+        "avg_input_tokens": 234.0,
+        "avg_output_tokens": 12.666666666666666,
+        "p95_ms": 0.267167,
+        "utility": -0.3586666666666667,
+        "errors": {
+          "revoked_or_unknown": 15
+        },
+        "counts": {
+          "hits": 0,
+          "needed": 15,
+          "claim": 15,
+          "unsupported": 15,
+          "correct": 0,
+          "success": 0
+        }
+      },
+      "rerank": {
+        "n": 15,
+        "task_success": 0.0,
+        "factual_accuracy": 0.0,
+        "recall": 0.0,
+        "hallucination_rate": 1.0,
+        "retrieval_rate": 1.0,
+        "avg_tokens": 248.6,
+        "avg_input_tokens": 235.93333333333334,
+        "avg_output_tokens": 12.666666666666666,
+        "p95_ms": 0.377708,
+        "utility": -0.39444,
+        "errors": {
+          "revoked_or_unknown": 15
+        },
+        "counts": {
+          "hits": 0,
+          "needed": 15,
+          "claim": 15,
+          "unsupported": 15,
+          "correct": 0,
+          "success": 0
+        }
+      },
+      "adaptive": {
+        "n": 15,
+        "task_success": 0.4666666666666667,
+        "factual_accuracy": 1.0,
+        "recall": 0.4666666666666667,
+        "hallucination_rate": null,
+        "retrieval_rate": 1.0,
+        "avg_tokens": 244.06666666666666,
+        "avg_input_tokens": 234.13333333333333,
+        "avg_output_tokens": 9.933333333333334,
+        "p95_ms": 0.408791,
+        "utility": 0.35903999999999997,
+        "errors": {
+          "citation": 8
+        },
+        "counts": {
+          "hits": 7,
+          "needed": 15,
+          "claim": 0,
+          "unsupported": 0,
+          "correct": 15,
+          "success": 7
+        }
+      },
+      "router": {
+        "n": 15,
+        "task_success": 0.4666666666666667,
+        "factual_accuracy": 1.0,
+        "recall": 0.4666666666666667,
+        "hallucination_rate": null,
+        "retrieval_rate": 1.0,
+        "avg_tokens": 244.06666666666666,
+        "avg_input_tokens": 234.13333333333333,
+        "avg_output_tokens": 9.933333333333334,
+        "p95_ms": 0.315708,
+        "utility": 0.35903999999999997,
+        "errors": {
+          "citation": 8
+        },
+        "counts": {
+          "hits": 7,
+          "needed": 15,
+          "claim": 0,
+          "unsupported": 0,
+          "correct": 15,
+          "success": 7
+        }
+      },
+      "bandit": {
+        "n": 15,
+        "task_success": 1.0,
+        "factual_accuracy": 1.0,
+        "recall": 1.0,
+        "hallucination_rate": null,
+        "retrieval_rate": 1.0,
+        "avg_tokens": 274.46666666666664,
+        "avg_input_tokens": 263.46666666666664,
+        "avg_output_tokens": 11.0,
+        "p95_ms": 0.358458,
+        "utility": 0.87788,
+        "errors": {},
+        "counts": {
+          "hits": 15,
+          "needed": 15,
+          "claim": 0,
+          "unsupported": 0,
+          "correct": 15,
+          "success": 15
+        }
+      },
+      "no_versions": {
+        "n": 15,
+        "task_success": 0.4,
+        "factual_accuracy": 0.4,
+        "recall": 0.4,
+        "hallucination_rate": 1.0,
+        "retrieval_rate": 1.0,
+        "avg_tokens": 246.4,
+        "avg_input_tokens": 234.2,
+        "avg_output_tokens": 12.2,
+        "p95_ms": 0.302375,
+        "utility": 0.14143999999999998,
+        "errors": {
+          "revoked_or_unknown": 9
+        },
+        "counts": {
+          "hits": 6,
+          "needed": 15,
+          "claim": 9,
+          "unsupported": 9,
+          "correct": 6,
+          "success": 6
+        }
+      },
+      "no_weighting": {
+        "n": 15,
+        "task_success": 0.13333333333333333,
+        "factual_accuracy": 1.0,
+        "recall": 0.13333333333333333,
+        "hallucination_rate": null,
+        "retrieval_rate": 1.0,
+        "avg_tokens": 243.4,
+        "avg_input_tokens": 234.13333333333333,
+        "avg_output_tokens": 9.266666666666667,
+        "p95_ms": 0.263208,
+        "utility": 0.025973333333333327,
+        "errors": {
+          "citation": 13
+        },
+        "counts": {
+          "hits": 2,
+          "needed": 15,
+          "claim": 0,
+          "unsupported": 0,
+          "correct": 15,
+          "success": 2
+        }
+      },
+      "no_gate": {
+        "n": 15,
+        "task_success": 0.4666666666666667,
+        "factual_accuracy": 1.0,
+        "recall": 0.4666666666666667,
+        "hallucination_rate": null,
+        "retrieval_rate": 1.0,
+        "avg_tokens": 244.06666666666666,
+        "avg_input_tokens": 234.13333333333333,
+        "avg_output_tokens": 9.933333333333334,
+        "p95_ms": 0.447375,
+        "utility": 0.35903999999999997,
+        "errors": {
+          "citation": 8
+        },
+        "counts": {
+          "hits": 7,
+          "needed": 15,
+          "claim": 0,
+          "unsupported": 0,
+          "correct": 15,
+          "success": 7
+        }
+      }
+    },
+    "source_conflict": {
+      "none": {
+        "n": 15,
+        "task_success": 0.0,
+        "factual_accuracy": 0.0,
+        "recall": 0.0,
+        "hallucination_rate": null,
+        "retrieval_rate": 0.0,
+        "avg_tokens": 179.06666666666666,
+        "avg_input_tokens": 170.06666666666666,
+        "avg_output_tokens": 9.0,
+        "p95_ms": 0.015291,
+        "utility": -0.07162666666666667,
+        "errors": {
+          "missing_answer": 15
+        },
+        "counts": {
+          "hits": 0,
+          "needed": 15,
+          "claim": 0,
+          "unsupported": 0,
+          "correct": 0,
+          "success": 0
+        }
+      },
+      "full": {
+        "n": 15,
+        "task_success": 1.0,
+        "factual_accuracy": 1.0,
+        "recall": 1.0,
+        "hallucination_rate": 0.0,
+        "retrieval_rate": 0.0,
+        "avg_tokens": 570.6666666666666,
+        "avg_input_tokens": 558.3333333333334,
+        "avg_output_tokens": 12.333333333333334,
+        "p95_ms": 0.03375,
+        "utility": 0.7717333333333333,
+        "errors": {},
+        "counts": {
+          "hits": 15,
+          "needed": 15,
+          "claim": 15,
+          "unsupported": 0,
+          "correct": 15,
+          "success": 15
+        }
+      },
+      "bm25": {
+        "n": 15,
+        "task_success": 1.0,
+        "factual_accuracy": 1.0,
+        "recall": 1.0,
+        "hallucination_rate": 0.0,
+        "retrieval_rate": 1.0,
+        "avg_tokens": 244.13333333333333,
+        "avg_input_tokens": 231.8,
+        "avg_output_tokens": 12.333333333333334,
+        "p95_ms": 0.207084,
+        "utility": 0.8923466666666666,
+        "errors": {},
+        "counts": {
+          "hits": 15,
+          "needed": 15,
+          "claim": 15,
+          "unsupported": 0,
+          "correct": 15,
+          "success": 15
+        }
+      },
+      "dense": {
+        "n": 15,
+        "task_success": 1.0,
+        "factual_accuracy": 1.0,
+        "recall": 1.0,
+        "hallucination_rate": 0.0,
+        "retrieval_rate": 1.0,
+        "avg_tokens": 245.93333333333334,
+        "avg_input_tokens": 233.6,
+        "avg_output_tokens": 12.333333333333334,
+        "p95_ms": 0.089208,
+        "utility": 0.8916266666666667,
+        "errors": {},
+        "counts": {
+          "hits": 15,
+          "needed": 15,
+          "claim": 15,
+          "unsupported": 0,
+          "correct": 15,
+          "success": 15
+        }
+      },
+      "hybrid": {
+        "n": 15,
+        "task_success": 1.0,
+        "factual_accuracy": 1.0,
+        "recall": 1.0,
+        "hallucination_rate": 0.0,
+        "retrieval_rate": 1.0,
+        "avg_tokens": 245.46666666666667,
+        "avg_input_tokens": 233.13333333333333,
+        "avg_output_tokens": 12.333333333333334,
+        "p95_ms": 0.235583,
+        "utility": 0.8918133333333333,
+        "errors": {},
+        "counts": {
+          "hits": 15,
+          "needed": 15,
+          "claim": 15,
+          "unsupported": 0,
+          "correct": 15,
+          "success": 15
+        }
+      },
+      "rerank": {
+        "n": 15,
+        "task_success": 1.0,
+        "factual_accuracy": 1.0,
+        "recall": 1.0,
+        "hallucination_rate": 0.0,
+        "retrieval_rate": 1.0,
+        "avg_tokens": 246.0,
+        "avg_input_tokens": 233.66666666666666,
+        "avg_output_tokens": 12.333333333333334,
+        "p95_ms": 0.335,
+        "utility": 0.8566,
+        "errors": {},
+        "counts": {
+          "hits": 15,
+          "needed": 15,
+          "claim": 15,
+          "unsupported": 0,
+          "correct": 15,
+          "success": 15
+        }
+      },
+      "adaptive": {
+        "n": 15,
+        "task_success": 1.0,
+        "factual_accuracy": 1.0,
+        "recall": 1.0,
+        "hallucination_rate": 0.0,
+        "retrieval_rate": 1.0,
+        "avg_tokens": 245.06666666666666,
+        "avg_input_tokens": 232.73333333333332,
+        "avg_output_tokens": 12.333333333333334,
+        "p95_ms": 0.4275,
+        "utility": 0.8919733333333333,
+        "errors": {},
+        "counts": {
+          "hits": 15,
+          "needed": 15,
+          "claim": 15,
+          "unsupported": 0,
+          "correct": 15,
+          "success": 15
+        }
+      },
+      "router": {
+        "n": 15,
+        "task_success": 1.0,
+        "factual_accuracy": 1.0,
+        "recall": 1.0,
+        "hallucination_rate": 0.0,
+        "retrieval_rate": 1.0,
+        "avg_tokens": 245.06666666666666,
+        "avg_input_tokens": 232.73333333333332,
+        "avg_output_tokens": 12.333333333333334,
+        "p95_ms": 0.438666,
+        "utility": 0.8919733333333333,
+        "errors": {},
+        "counts": {
+          "hits": 15,
+          "needed": 15,
+          "claim": 15,
+          "unsupported": 0,
+          "correct": 15,
+          "success": 15
+        }
+      },
+      "bandit": {
+        "n": 15,
+        "task_success": 1.0,
+        "factual_accuracy": 1.0,
+        "recall": 1.0,
+        "hallucination_rate": 0.0,
+        "retrieval_rate": 1.0,
+        "avg_tokens": 268.6,
+        "avg_input_tokens": 256.26666666666665,
+        "avg_output_tokens": 12.333333333333334,
+        "p95_ms": 0.360666,
+        "utility": 0.8802266666666666,
+        "errors": {},
+        "counts": {
+          "hits": 15,
+          "needed": 15,
+          "claim": 15,
+          "unsupported": 0,
+          "correct": 15,
+          "success": 15
+        }
+      },
+      "no_versions": {
+        "n": 15,
+        "task_success": 1.0,
+        "factual_accuracy": 1.0,
+        "recall": 1.0,
+        "hallucination_rate": 0.0,
+        "retrieval_rate": 1.0,
+        "avg_tokens": 245.33333333333334,
+        "avg_input_tokens": 233.0,
+        "avg_output_tokens": 12.333333333333334,
+        "p95_ms": 0.462125,
+        "utility": 0.8918666666666667,
+        "errors": {},
+        "counts": {
+          "hits": 15,
+          "needed": 15,
+          "claim": 15,
+          "unsupported": 0,
+          "correct": 15,
+          "success": 15
+        }
+      },
+      "no_weighting": {
+        "n": 15,
+        "task_success": 1.0,
+        "factual_accuracy": 1.0,
+        "recall": 1.0,
+        "hallucination_rate": 0.0,
+        "retrieval_rate": 1.0,
+        "avg_tokens": 244.66666666666666,
+        "avg_input_tokens": 232.33333333333334,
+        "avg_output_tokens": 12.333333333333334,
+        "p95_ms": 0.373833,
+        "utility": 0.8921333333333333,
+        "errors": {},
+        "counts": {
+          "hits": 15,
+          "needed": 15,
+          "claim": 15,
+          "unsupported": 0,
+          "correct": 15,
+          "success": 15
+        }
+      },
+      "no_gate": {
+        "n": 15,
+        "task_success": 1.0,
+        "factual_accuracy": 1.0,
+        "recall": 1.0,
+        "hallucination_rate": 0.0,
+        "retrieval_rate": 1.0,
+        "avg_tokens": 245.06666666666666,
+        "avg_input_tokens": 232.73333333333332,
+        "avg_output_tokens": 12.333333333333334,
+        "p95_ms": 0.399125,
+        "utility": 0.8919733333333333,
+        "errors": {},
+        "counts": {
+          "hits": 15,
+          "needed": 15,
+          "claim": 15,
+          "unsupported": 0,
+          "correct": 15,
+          "success": 15
+        }
+      }
+    },
+    "temporary": {
+      "none": {
+        "n": 15,
+        "task_success": 0.0,
+        "factual_accuracy": 0.0,
+        "recall": 0.0,
+        "hallucination_rate": null,
+        "retrieval_rate": 0.0,
+        "avg_tokens": 179.0,
+        "avg_input_tokens": 170.0,
+        "avg_output_tokens": 9.0,
+        "p95_ms": 0.034166,
+        "utility": -0.0716,
+        "errors": {
+          "missing_answer": 15
+        },
+        "counts": {
+          "hits": 0,
+          "needed": 15,
+          "claim": 0,
+          "unsupported": 0,
+          "correct": 0,
+          "success": 0
+        }
+      },
+      "full": {
+        "n": 15,
+        "task_success": 1.0,
+        "factual_accuracy": 1.0,
+        "recall": 1.0,
+        "hallucination_rate": 0.0,
+        "retrieval_rate": 0.0,
+        "avg_tokens": 604.0666666666667,
+        "avg_input_tokens": 592.3333333333334,
+        "avg_output_tokens": 11.733333333333333,
+        "p95_ms": 0.023541,
+        "utility": 0.7583733333333333,
+        "errors": {},
+        "counts": {
+          "hits": 15,
+          "needed": 15,
+          "claim": 15,
+          "unsupported": 0,
+          "correct": 15,
+          "success": 15
+        }
+      },
+      "bm25": {
+        "n": 15,
+        "task_success": 1.0,
+        "factual_accuracy": 1.0,
+        "recall": 1.0,
+        "hallucination_rate": 0.0,
+        "retrieval_rate": 1.0,
+        "avg_tokens": 248.4,
+        "avg_input_tokens": 236.66666666666666,
+        "avg_output_tokens": 11.733333333333333,
+        "p95_ms": 0.2095,
+        "utility": 0.89064,
+        "errors": {},
+        "counts": {
+          "hits": 15,
+          "needed": 15,
+          "claim": 15,
+          "unsupported": 0,
+          "correct": 15,
+          "success": 15
+        }
+      },
+      "dense": {
+        "n": 15,
+        "task_success": 0.8666666666666667,
+        "factual_accuracy": 0.8666666666666667,
+        "recall": 0.8666666666666667,
+        "hallucination_rate": 0.0,
+        "retrieval_rate": 1.0,
+        "avg_tokens": 244.4,
+        "avg_input_tokens": 233.0,
+        "avg_output_tokens": 11.4,
+        "p95_ms": 0.081959,
+        "utility": 0.7589066666666666,
+        "errors": {
+          "missing_answer": 2
+        },
+        "counts": {
+          "hits": 13,
+          "needed": 15,
+          "claim": 13,
+          "unsupported": 0,
+          "correct": 13,
+          "success": 13
+        }
+      },
+      "hybrid": {
+        "n": 15,
+        "task_success": 1.0,
+        "factual_accuracy": 1.0,
+        "recall": 1.0,
+        "hallucination_rate": 0.0,
+        "retrieval_rate": 1.0,
+        "avg_tokens": 246.66666666666666,
+        "avg_input_tokens": 234.93333333333334,
+        "avg_output_tokens": 11.733333333333333,
+        "p95_ms": 0.263541,
+        "utility": 0.8913333333333333,
+        "errors": {},
+        "counts": {
+          "hits": 15,
+          "needed": 15,
+          "claim": 15,
+          "unsupported": 0,
+          "correct": 15,
+          "success": 15
+        }
+      },
+      "rerank": {
+        "n": 15,
+        "task_success": 1.0,
+        "factual_accuracy": 1.0,
+        "recall": 1.0,
+        "hallucination_rate": 0.0,
+        "retrieval_rate": 1.0,
+        "avg_tokens": 247.4,
+        "avg_input_tokens": 235.66666666666666,
+        "avg_output_tokens": 11.733333333333333,
+        "p95_ms": 0.349417,
+        "utility": 0.85604,
+        "errors": {},
+        "counts": {
+          "hits": 15,
+          "needed": 15,
+          "claim": 15,
+          "unsupported": 0,
+          "correct": 15,
+          "success": 15
+        }
+      },
+      "adaptive": {
+        "n": 15,
+        "task_success": 1.0,
+        "factual_accuracy": 1.0,
+        "recall": 1.0,
+        "hallucination_rate": 0.0,
+        "retrieval_rate": 1.0,
+        "avg_tokens": 246.46666666666667,
+        "avg_input_tokens": 234.73333333333332,
+        "avg_output_tokens": 11.733333333333333,
+        "p95_ms": 0.295291,
+        "utility": 0.8914133333333334,
+        "errors": {},
+        "counts": {
+          "hits": 15,
+          "needed": 15,
+          "claim": 15,
+          "unsupported": 0,
+          "correct": 15,
+          "success": 15
+        }
+      },
+      "router": {
+        "n": 15,
+        "task_success": 1.0,
+        "factual_accuracy": 1.0,
+        "recall": 1.0,
+        "hallucination_rate": 0.0,
+        "retrieval_rate": 1.0,
+        "avg_tokens": 246.46666666666667,
+        "avg_input_tokens": 234.73333333333332,
+        "avg_output_tokens": 11.733333333333333,
+        "p95_ms": 0.339375,
+        "utility": 0.8914133333333334,
+        "errors": {},
+        "counts": {
+          "hits": 15,
+          "needed": 15,
+          "claim": 15,
+          "unsupported": 0,
+          "correct": 15,
+          "success": 15
+        }
+      },
+      "bandit": {
+        "n": 15,
+        "task_success": 1.0,
+        "factual_accuracy": 1.0,
+        "recall": 1.0,
+        "hallucination_rate": 0.0,
+        "retrieval_rate": 1.0,
+        "avg_tokens": 246.46666666666667,
+        "avg_input_tokens": 234.73333333333332,
+        "avg_output_tokens": 11.733333333333333,
+        "p95_ms": 0.327625,
+        "utility": 0.88908,
+        "errors": {},
+        "counts": {
+          "hits": 15,
+          "needed": 15,
+          "claim": 15,
+          "unsupported": 0,
+          "correct": 15,
+          "success": 15
+        }
+      },
+      "no_versions": {
+        "n": 15,
+        "task_success": 1.0,
+        "factual_accuracy": 1.0,
+        "recall": 1.0,
+        "hallucination_rate": 0.0,
+        "retrieval_rate": 1.0,
+        "avg_tokens": 245.46666666666667,
+        "avg_input_tokens": 233.73333333333332,
+        "avg_output_tokens": 11.733333333333333,
+        "p95_ms": 0.475625,
+        "utility": 0.8918133333333333,
+        "errors": {},
+        "counts": {
+          "hits": 15,
+          "needed": 15,
+          "claim": 15,
+          "unsupported": 0,
+          "correct": 15,
+          "success": 15
+        }
+      },
+      "no_weighting": {
+        "n": 15,
+        "task_success": 1.0,
+        "factual_accuracy": 1.0,
+        "recall": 1.0,
+        "hallucination_rate": 0.0,
+        "retrieval_rate": 1.0,
+        "avg_tokens": 246.86666666666667,
+        "avg_input_tokens": 235.13333333333333,
+        "avg_output_tokens": 11.733333333333333,
+        "p95_ms": 0.277833,
+        "utility": 0.8912533333333333,
+        "errors": {},
+        "counts": {
+          "hits": 15,
+          "needed": 15,
+          "claim": 15,
+          "unsupported": 0,
+          "correct": 15,
+          "success": 15
+        }
+      },
+      "no_gate": {
+        "n": 15,
+        "task_success": 1.0,
+        "factual_accuracy": 1.0,
+        "recall": 1.0,
+        "hallucination_rate": 0.0,
+        "retrieval_rate": 1.0,
+        "avg_tokens": 246.46666666666667,
+        "avg_input_tokens": 234.73333333333332,
+        "avg_output_tokens": 11.733333333333333,
+        "p95_ms": 0.341583,
+        "utility": 0.8914133333333334,
+        "errors": {},
+        "counts": {
+          "hits": 15,
+          "needed": 15,
+          "claim": 15,
+          "unsupported": 0,
+          "correct": 15,
+          "success": 15
+        }
+      }
+    },
+    "unknown": {
+      "none": {
+        "n": 15,
+        "task_success": 1.0,
+        "factual_accuracy": 1.0,
+        "recall": null,
+        "hallucination_rate": null,
+        "retrieval_rate": 0.0,
+        "avg_tokens": 179.46666666666667,
+        "avg_input_tokens": 170.46666666666667,
+        "avg_output_tokens": 9.0,
+        "p95_ms": 0.011792,
+        "utility": 0.9282133333333332,
+        "errors": {},
+        "counts": {
+          "hits": 0,
+          "needed": 0,
+          "claim": 0,
+          "unsupported": 0,
+          "correct": 15,
+          "success": 15
+        }
+      },
+      "full": {
+        "n": 15,
+        "task_success": 1.0,
+        "factual_accuracy": 1.0,
+        "recall": null,
+        "hallucination_rate": null,
+        "retrieval_rate": 0.0,
+        "avg_tokens": 570.7333333333333,
+        "avg_input_tokens": 561.7333333333333,
+        "avg_output_tokens": 9.0,
+        "p95_ms": 0.023709,
+        "utility": 0.7717066666666667,
+        "errors": {},
+        "counts": {
+          "hits": 0,
+          "needed": 0,
+          "claim": 0,
+          "unsupported": 0,
+          "correct": 15,
+          "success": 15
+        }
+      },
+      "bm25": {
+        "n": 15,
+        "task_success": 1.0,
+        "factual_accuracy": 1.0,
+        "recall": null,
+        "hallucination_rate": null,
+        "retrieval_rate": 1.0,
+        "avg_tokens": 240.53333333333333,
+        "avg_input_tokens": 231.53333333333333,
+        "avg_output_tokens": 9.0,
+        "p95_ms": 0.166125,
+        "utility": 0.8937866666666666,
+        "errors": {},
+        "counts": {
+          "hits": 0,
+          "needed": 0,
+          "claim": 0,
+          "unsupported": 0,
+          "correct": 15,
+          "success": 15
+        }
+      },
+      "dense": {
+        "n": 15,
+        "task_success": 1.0,
+        "factual_accuracy": 1.0,
+        "recall": null,
+        "hallucination_rate": null,
+        "retrieval_rate": 1.0,
+        "avg_tokens": 245.8,
+        "avg_input_tokens": 236.8,
+        "avg_output_tokens": 9.0,
+        "p95_ms": 0.077833,
+        "utility": 0.89168,
+        "errors": {},
+        "counts": {
+          "hits": 0,
+          "needed": 0,
+          "claim": 0,
+          "unsupported": 0,
+          "correct": 15,
+          "success": 15
+        }
+      },
+      "hybrid": {
+        "n": 15,
+        "task_success": 1.0,
+        "factual_accuracy": 1.0,
+        "recall": null,
+        "hallucination_rate": null,
+        "retrieval_rate": 1.0,
+        "avg_tokens": 244.0,
+        "avg_input_tokens": 235.0,
+        "avg_output_tokens": 9.0,
+        "p95_ms": 0.290792,
+        "utility": 0.8924,
+        "errors": {},
+        "counts": {
+          "hits": 0,
+          "needed": 0,
+          "claim": 0,
+          "unsupported": 0,
+          "correct": 15,
+          "success": 15
+        }
+      },
+      "rerank": {
+        "n": 15,
+        "task_success": 1.0,
+        "factual_accuracy": 1.0,
+        "recall": null,
+        "hallucination_rate": null,
+        "retrieval_rate": 1.0,
+        "avg_tokens": 245.33333333333334,
+        "avg_input_tokens": 236.33333333333334,
+        "avg_output_tokens": 9.0,
+        "p95_ms": 0.25175,
+        "utility": 0.8568666666666667,
+        "errors": {},
+        "counts": {
+          "hits": 0,
+          "needed": 0,
+          "claim": 0,
+          "unsupported": 0,
+          "correct": 15,
+          "success": 15
+        }
+      },
+      "adaptive": {
+        "n": 15,
+        "task_success": 1.0,
+        "factual_accuracy": 1.0,
+        "recall": null,
+        "hallucination_rate": null,
+        "retrieval_rate": 1.0,
+        "avg_tokens": 243.66666666666666,
+        "avg_input_tokens": 234.66666666666666,
+        "avg_output_tokens": 9.0,
+        "p95_ms": 0.351792,
+        "utility": 0.8925333333333333,
+        "errors": {},
+        "counts": {
+          "hits": 0,
+          "needed": 0,
+          "claim": 0,
+          "unsupported": 0,
+          "correct": 15,
+          "success": 15
+        }
+      },
+      "router": {
+        "n": 15,
+        "task_success": 1.0,
+        "factual_accuracy": 1.0,
+        "recall": null,
+        "hallucination_rate": null,
+        "retrieval_rate": 0.0,
+        "avg_tokens": 179.46666666666667,
+        "avg_input_tokens": 170.46666666666667,
+        "avg_output_tokens": 9.0,
+        "p95_ms": 0.012916,
+        "utility": 0.9282133333333332,
+        "errors": {},
+        "counts": {
+          "hits": 0,
+          "needed": 0,
+          "claim": 0,
+          "unsupported": 0,
+          "correct": 15,
+          "success": 15
+        }
+      },
+      "bandit": {
+        "n": 15,
+        "task_success": 1.0,
+        "factual_accuracy": 1.0,
+        "recall": null,
+        "hallucination_rate": null,
+        "retrieval_rate": 1.0,
+        "avg_tokens": 275.6666666666667,
+        "avg_input_tokens": 266.6666666666667,
+        "avg_output_tokens": 9.0,
+        "p95_ms": 0.385917,
+        "utility": 0.8797333333333333,
+        "errors": {},
+        "counts": {
+          "hits": 0,
+          "needed": 0,
+          "claim": 0,
+          "unsupported": 0,
+          "correct": 15,
+          "success": 15
+        }
+      },
+      "no_versions": {
+        "n": 15,
+        "task_success": 1.0,
+        "factual_accuracy": 1.0,
+        "recall": null,
+        "hallucination_rate": null,
+        "retrieval_rate": 1.0,
+        "avg_tokens": 243.66666666666666,
+        "avg_input_tokens": 234.66666666666666,
+        "avg_output_tokens": 9.0,
+        "p95_ms": 0.31875,
+        "utility": 0.8925333333333333,
+        "errors": {},
+        "counts": {
+          "hits": 0,
+          "needed": 0,
+          "claim": 0,
+          "unsupported": 0,
+          "correct": 15,
+          "success": 15
+        }
+      },
+      "no_weighting": {
+        "n": 15,
+        "task_success": 1.0,
+        "factual_accuracy": 1.0,
+        "recall": null,
+        "hallucination_rate": null,
+        "retrieval_rate": 1.0,
+        "avg_tokens": 244.0,
+        "avg_input_tokens": 235.0,
+        "avg_output_tokens": 9.0,
+        "p95_ms": 0.383792,
+        "utility": 0.8924,
+        "errors": {},
+        "counts": {
+          "hits": 0,
+          "needed": 0,
+          "claim": 0,
+          "unsupported": 0,
+          "correct": 15,
+          "success": 15
+        }
+      },
+      "no_gate": {
+        "n": 15,
+        "task_success": 1.0,
+        "factual_accuracy": 1.0,
+        "recall": null,
+        "hallucination_rate": null,
+        "retrieval_rate": 1.0,
+        "avg_tokens": 243.66666666666666,
+        "avg_input_tokens": 234.66666666666666,
+        "avg_output_tokens": 9.0,
+        "p95_ms": 0.311666,
+        "utility": 0.8925333333333333,
+        "errors": {},
+        "counts": {
+          "hits": 0,
+          "needed": 0,
+          "claim": 0,
+          "unsupported": 0,
+          "correct": 15,
+          "success": 15
+        }
+      }
+    }
+  },
+  "paired": {
+    "baseline": "hybrid",
+    "delta": 0.05,
+    "interval": [
+      0.027777777777777776,
+      0.07777777777777778
+    ],
+    "wins": 9,
+    "losses": 0,
+    "replicates": 2000
+  }
+}
