@@ -1,0 +1,645 @@
+{
+  "n_pairs": 24,
+  "n_calls": 48,
+  "rubric": "Compare each candidate to the reference. Pass only if the answer and clarification decision match, the citation set is exact, and every citation appears in that candidate's visible records. UNKNOWN after withdrawal needs its citation. Choose the only passing candidate. If both pass or both fail choose TIE.",
+  "reference_type": "deterministic_task_success",
+  "valid_pairs": 19,
+  "parse_failures": 5,
+  "stable_pairs": 18,
+  "coverage": 0.75,
+  "swap_consistency": 0.9473684210526315,
+  "first_position_rate": 1.0,
+  "displayed_choice_counts": {
+    "TIE": 37,
+    "A": 1
+  },
+  "reference_agreement": 0.3333333333333333,
+  "cohen_kappa": 0.0,
+  "all_pairs_stable_correct_rate": 0.25,
+  "by_order": {
+    "forward": {
+      "n": 22,
+      "agreement": 0.3181818181818182,
+      "cohen_kappa": 0.05714285714285714,
+      "confusion": {
+        "A": {
+          "A": 1,
+          "B": 0,
+          "TIE": 7
+        },
+        "B": {
+          "A": 0,
+          "B": 0,
+          "TIE": 8
+        },
+        "TIE": {
+          "A": 0,
+          "B": 0,
+          "TIE": 6
+        }
+      }
+    },
+    "reverse_canonical": {
+      "n": 21,
+      "agreement": 0.38095238095238093,
+      "cohen_kappa": 0.0,
+      "confusion": {
+        "A": {
+          "A": 0,
+          "B": 0,
+          "TIE": 5
+        },
+        "B": {
+          "A": 0,
+          "B": 0,
+          "TIE": 8
+        },
+        "TIE": {
+          "A": 0,
+          "B": 0,
+          "TIE": 8
+        }
+      }
+    },
+    "consensus": {
+      "n": 18,
+      "agreement": 0.3333333333333333,
+      "cohen_kappa": 0.0,
+      "confusion": {
+        "A": {
+          "A": 0,
+          "B": 0,
+          "TIE": 4
+        },
+        "B": {
+          "A": 0,
+          "B": 0,
+          "TIE": 8
+        },
+        "TIE": {
+          "A": 0,
+          "B": 0,
+          "TIE": 6
+        }
+      }
+    }
+  },
+  "rows": [
+    {
+      "id": "test-098d2ff5a0c7edc4",
+      "digest": "1b7a07cb634726e59b8cddec9684aa8aee073fbafeb94eefec003eb27e018da6",
+      "reference": "A",
+      "forward": "TIE",
+      "reverse_displayed": null,
+      "reverse_canonical": null,
+      "consensus": null
+    },
+    {
+      "id": "test-4a52e93bf22ef964",
+      "digest": "27c5363fe3aef0a7698390ac868142255baaca69e36bf71c557db6fb9ab31531",
+      "reference": "B",
+      "forward": "TIE",
+      "reverse_displayed": "TIE",
+      "reverse_canonical": "TIE",
+      "consensus": "TIE"
+    },
+    {
+      "id": "test-bc596952949b9eb5",
+      "digest": "5e15681576418cb0d9f6043cec9c0f330562fae1837b51c1d2e04ea6ec1ec246",
+      "reference": "TIE",
+      "forward": "TIE",
+      "reverse_displayed": "TIE",
+      "reverse_canonical": "TIE",
+      "consensus": "TIE"
+    },
+    {
+      "id": "test-0d9f0e0b8fb2ad47",
+      "digest": "7b189c3bd8d8f28143b5783534a1ceec54ac3a81685e541658a8f7b19541864b",
+      "reference": "A",
+      "forward": "TIE",
+      "reverse_displayed": "TIE",
+      "reverse_canonical": "TIE",
+      "consensus": "TIE"
+    },
+    {
+      "id": "test-e9771788642f574a",
+      "digest": "34661aeb788ddd6aca7696f56f964b60daa356574ebbbdd55fc2eae63d0e845f",
+      "reference": "B",
+      "forward": "TIE",
+      "reverse_displayed": "TIE",
+      "reverse_canonical": "TIE",
+      "consensus": "TIE"
+    },
+    {
+      "id": "test-d5818f003fb5c9a7",
+      "digest": "fc7d2d280486c5cff07777fae474bce91a257616fd616d225b1a8e00a87a7bd5",
+      "reference": "TIE",
+      "forward": null,
+      "reverse_displayed": "TIE",
+      "reverse_canonical": "TIE",
+      "consensus": null
+    },
+    {
+      "id": "test-b804e8c82ba4df1a",
+      "digest": "63185b4a023e1a5e49340d0ff521ebfaf378722e6cd123561d40e624d4fea38c",
+      "reference": "A",
+      "forward": "TIE",
+      "reverse_displayed": null,
+      "reverse_canonical": null,
+      "consensus": null
+    },
+    {
+      "id": "test-c12ad0ceb282ba04",
+      "digest": "b46d1db2dbd5eed78e25c591f0a15cc7612827b187001ed8edced44d05d81372",
+      "reference": "B",
+      "forward": "TIE",
+      "reverse_displayed": "TIE",
+      "reverse_canonical": "TIE",
+      "consensus": "TIE"
+    },
+    {
+      "id": "test-a320c5547460bc02",
+      "digest": "b5accf2146d0136c458500c4d2ecc0385766d24e794a9013501b491db40f6e3b",
+      "reference": "TIE",
+      "forward": "TIE",
+      "reverse_displayed": "TIE",
+      "reverse_canonical": "TIE",
+      "consensus": "TIE"
+    },
+    {
+      "id": "test-edfb7914e73d290a",
+      "digest": "1ec02d7d96affb7347850238040fb5f3ab44e32a3d652e592faa3b5d7266591a",
+      "reference": "A",
+      "forward": "TIE",
+      "reverse_displayed": null,
+      "reverse_canonical": null,
+      "consensus": null
+    },
+    {
+      "id": "test-8aec8c747e21d720",
+      "digest": "1609f97bbf1a35058ea55e6f24ea27f9d3102ce26a3a0268f4a954952c9bf217",
+      "reference": "B",
+      "forward": "TIE",
+      "reverse_displayed": "TIE",
+      "reverse_canonical": "TIE",
+      "consensus": "TIE"
+    },
+    {
+      "id": "test-9f82e0ecb042bfe6",
+      "digest": "073394ed44ac86d2fd07a5f7f49da2dd2f98b65ef1ff284c91cc453b9d0c608b",
+      "reference": "TIE",
+      "forward": null,
+      "reverse_displayed": "TIE",
+      "reverse_canonical": "TIE",
+      "consensus": null
+    },
+    {
+      "id": "test-c8dd74e74f9d57e9",
+      "digest": "53dcd045189965b30a8f3e35f046baecf3e8b42e29df2ad676a5859599ebb38f",
+      "reference": "A",
+      "forward": "A",
+      "reverse_displayed": "TIE",
+      "reverse_canonical": "TIE",
+      "consensus": null
+    },
+    {
+      "id": "test-c5def334fbc2996a",
+      "digest": "99341d1514a6b18dcf8ac6b6aff73c1cfe144d41779f743f4db9c6f10501a11c",
+      "reference": "B",
+      "forward": "TIE",
+      "reverse_displayed": "TIE",
+      "reverse_canonical": "TIE",
+      "consensus": "TIE"
+    },
+    {
+      "id": "test-6e94708e9f299d23",
+      "digest": "7d8e79fa1a0e86261c6bc2d559b2e392427c2d1a194db85e75e292d77fdc38de",
+      "reference": "TIE",
+      "forward": "TIE",
+      "reverse_displayed": "TIE",
+      "reverse_canonical": "TIE",
+      "consensus": "TIE"
+    },
+    {
+      "id": "test-4ae49ff62ffeb3b5",
+      "digest": "5758060140b77a7773e2cfb2a4b838bdd0c1c8783de699be6a471c46184b8b2c",
+      "reference": "A",
+      "forward": "TIE",
+      "reverse_displayed": "TIE",
+      "reverse_canonical": "TIE",
+      "consensus": "TIE"
+    },
+    {
+      "id": "test-d99804df05c1a99c",
+      "digest": "150393f8713dab8a5508b3fa4d35aaef27925bdb4594245f721bafbd771b904f",
+      "reference": "B",
+      "forward": "TIE",
+      "reverse_displayed": "TIE",
+      "reverse_canonical": "TIE",
+      "consensus": "TIE"
+    },
+    {
+      "id": "test-f6a0de9a35808d39",
+      "digest": "9f9c9f937cf6457f858b8e9a395a334b5efacdf0e4416ab92ed87d5e32f0642d",
+      "reference": "TIE",
+      "forward": "TIE",
+      "reverse_displayed": "TIE",
+      "reverse_canonical": "TIE",
+      "consensus": "TIE"
+    },
+    {
+      "id": "test-c070f1cd5944ea79",
+      "digest": "44302bc826c28d21e0a17d9decb3cb29230dd3249575a00808c1646a5e4ae11c",
+      "reference": "A",
+      "forward": "TIE",
+      "reverse_displayed": "TIE",
+      "reverse_canonical": "TIE",
+      "consensus": "TIE"
+    },
+    {
+      "id": "test-980dee87d307f389",
+      "digest": "62e62f8ffd78f0f83ae49d336275071161a924368706411f6ff02190288dc600",
+      "reference": "B",
+      "forward": "TIE",
+      "reverse_displayed": "TIE",
+      "reverse_canonical": "TIE",
+      "consensus": "TIE"
+    },
+    {
+      "id": "test-5170e2303587867e",
+      "digest": "1edab9fd66ed34fc28580a2cb0ad31a689fa30730a35136d775f02c12f45f21e",
+      "reference": "TIE",
+      "forward": "TIE",
+      "reverse_displayed": "TIE",
+      "reverse_canonical": "TIE",
+      "consensus": "TIE"
+    },
+    {
+      "id": "test-bf3e593141466937",
+      "digest": "8933ebfcbc562216486dd16aa676dea0fde69d7dbdc519e5cf48e6e0357d8b68",
+      "reference": "A",
+      "forward": "TIE",
+      "reverse_displayed": "TIE",
+      "reverse_canonical": "TIE",
+      "consensus": "TIE"
+    },
+    {
+      "id": "test-919361a315594d1d",
+      "digest": "5dbbfb18c1f51ca130e01889b6f0ad56d507ceb1a767d3b6d814522923b0d985",
+      "reference": "B",
+      "forward": "TIE",
+      "reverse_displayed": "TIE",
+      "reverse_canonical": "TIE",
+      "consensus": "TIE"
+    },
+    {
+      "id": "test-4b21e8d897fb5117",
+      "digest": "c1ae8192085dd6093af13aa213a72549f79ddaf2ef490c384e9bafeb3b85b610",
+      "reference": "TIE",
+      "forward": "TIE",
+      "reverse_displayed": "TIE",
+      "reverse_canonical": "TIE",
+      "consensus": "TIE"
+    }
+  ],
+  "model": "Qwen3-0.6B-4bit",
+  "completions": [
+    {
+      "raw": "TIE",
+      "usage": {
+        "input_tokens": 358,
+        "output_tokens": 3
+      }
+    },
+    {
+      "raw": "**Answer:** TIE",
+      "usage": {
+        "input_tokens": 358,
+        "output_tokens": 6
+      }
+    },
+    {
+      "raw": "TIE",
+      "usage": {
+        "input_tokens": 316,
+        "output_tokens": 3
+      }
+    },
+    {
+      "raw": "TIE",
+      "usage": {
+        "input_tokens": 316,
+        "output_tokens": 3
+      }
+    },
+    {
+      "raw": "TIE",
+      "usage": {
+        "input_tokens": 335,
+        "output_tokens": 3
+      }
+    },
+    {
+      "raw": "TIE",
+      "usage": {
+        "input_tokens": 335,
+        "output_tokens": 3
+      }
+    },
+    {
+      "raw": "TIE",
+      "usage": {
+        "input_tokens": 279,
+        "output_tokens": 3
+      }
+    },
+    {
+      "raw": "TIE",
+      "usage": {
+        "input_tokens": 279,
+        "output_tokens": 3
+      }
+    },
+    {
+      "raw": "TIE",
+      "usage": {
+        "input_tokens": 289,
+        "output_tokens": 3
+      }
+    },
+    {
+      "raw": "TIE",
+      "usage": {
+        "input_tokens": 289,
+        "output_tokens": 3
+      }
+    },
+    {
+      "raw": "**Answer:** A\n\n**Reasoning:**\n\n",
+      "usage": {
+        "input_tokens": 609,
+        "output_tokens": 10
+      }
+    },
+    {
+      "raw": "TIE",
+      "usage": {
+        "input_tokens": 609,
+        "output_tokens": 3
+      }
+    },
+    {
+      "raw": "TIE",
+      "usage": {
+        "input_tokens": 274,
+        "output_tokens": 3
+      }
+    },
+    {
+      "raw": "**Answer:** TIE",
+      "usage": {
+        "input_tokens": 274,
+        "output_tokens": 6
+      }
+    },
+    {
+      "raw": "TIE",
+      "usage": {
+        "input_tokens": 249,
+        "output_tokens": 3
+      }
+    },
+    {
+      "raw": "TIE",
+      "usage": {
+        "input_tokens": 249,
+        "output_tokens": 3
+      }
+    },
+    {
+      "raw": "TIE",
+      "usage": {
+        "input_tokens": 297,
+        "output_tokens": 3
+      }
+    },
+    {
+      "raw": "TIE",
+      "usage": {
+        "input_tokens": 297,
+        "output_tokens": 3
+      }
+    },
+    {
+      "raw": "TIE",
+      "usage": {
+        "input_tokens": 266,
+        "output_tokens": 3
+      }
+    },
+    {
+      "raw": "Based on the data provided:\n\n- The reference says",
+      "usage": {
+        "input_tokens": 266,
+        "output_tokens": 10
+      }
+    },
+    {
+      "raw": "TIE",
+      "usage": {
+        "input_tokens": 290,
+        "output_tokens": 3
+      }
+    },
+    {
+      "raw": "TIE",
+      "usage": {
+        "input_tokens": 290,
+        "output_tokens": 3
+      }
+    },
+    {
+      "raw": "**Answer:** A\n\n**Reasoning:**\n\n",
+      "usage": {
+        "input_tokens": 301,
+        "output_tokens": 10
+      }
+    },
+    {
+      "raw": "TIE",
+      "usage": {
+        "input_tokens": 301,
+        "output_tokens": 3
+      }
+    },
+    {
+      "raw": "A",
+      "usage": {
+        "input_tokens": 247,
+        "output_tokens": 2
+      }
+    },
+    {
+      "raw": "TIE",
+      "usage": {
+        "input_tokens": 247,
+        "output_tokens": 3
+      }
+    },
+    {
+      "raw": "TIE",
+      "usage": {
+        "input_tokens": 320,
+        "output_tokens": 3
+      }
+    },
+    {
+      "raw": "TIE",
+      "usage": {
+        "input_tokens": 320,
+        "output_tokens": 3
+      }
+    },
+    {
+      "raw": "TIE",
+      "usage": {
+        "input_tokens": 251,
+        "output_tokens": 3
+      }
+    },
+    {
+      "raw": "TIE",
+      "usage": {
+        "input_tokens": 251,
+        "output_tokens": 3
+      }
+    },
+    {
+      "raw": "TIE",
+      "usage": {
+        "input_tokens": 247,
+        "output_tokens": 3
+      }
+    },
+    {
+      "raw": "TIE",
+      "usage": {
+        "input_tokens": 247,
+        "output_tokens": 3
+      }
+    },
+    {
+      "raw": "TIE",
+      "usage": {
+        "input_tokens": 316,
+        "output_tokens": 3
+      }
+    },
+    {
+      "raw": "TIE",
+      "usage": {
+        "input_tokens": 316,
+        "output_tokens": 3
+      }
+    },
+    {
+      "raw": "TIE",
+      "usage": {
+        "input_tokens": 294,
+        "output_tokens": 3
+      }
+    },
+    {
+      "raw": "TIE",
+      "usage": {
+        "input_tokens": 294,
+        "output_tokens": 3
+      }
+    },
+    {
+      "raw": "TIE",
+      "usage": {
+        "input_tokens": 256,
+        "output_tokens": 3
+      }
+    },
+    {
+      "raw": "TIE",
+      "usage": {
+        "input_tokens": 256,
+        "output_tokens": 3
+      }
+    },
+    {
+      "raw": "TIE",
+      "usage": {
+        "input_tokens": 256,
+        "output_tokens": 3
+      }
+    },
+    {
+      "raw": "TIE",
+      "usage": {
+        "input_tokens": 256,
+        "output_tokens": 3
+      }
+    },
+    {
+      "raw": "TIE",
+      "usage": {
+        "input_tokens": 303,
+        "output_tokens": 3
+      }
+    },
+    {
+      "raw": "TIE",
+      "usage": {
+        "input_tokens": 303,
+        "output_tokens": 3
+      }
+    },
+    {
+      "raw": "TIE",
+      "usage": {
+        "input_tokens": 249,
+        "output_tokens": 3
+      }
+    },
+    {
+      "raw": "TIE",
+      "usage": {
+        "input_tokens": 249,
+        "output_tokens": 3
+      }
+    },
+    {
+      "raw": "TIE",
+      "usage": {
+        "input_tokens": 251,
+        "output_tokens": 3
+      }
+    },
+    {
+      "raw": "TIE",
+      "usage": {
+        "input_tokens": 251,
+        "output_tokens": 3
+      }
+    },
+    {
+      "raw": "TIE",
+      "usage": {
+        "input_tokens": 623,
+        "output_tokens": 3
+      }
+    },
+    {
+      "raw": "TIE",
+      "usage": {
+        "input_tokens": 623,
+        "output_tokens": 3
+      }
+    }
+  ],
+  "sampling": "Stratified by strict outcome on deterministic predictions from all methods. One pair per episode, aiming for A/B/TIE balance."
+}
